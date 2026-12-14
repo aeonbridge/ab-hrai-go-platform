@@ -1,0 +1,178 @@
+{
+  "anthropic": {
+    "turns": 27,
+    "schemaValidRate": 0.5556,
+    "repairRate": 0.0,
+    "refusalRate": 0.0,
+    "failureRate": 0.4444,
+    "rejectedActionRate": 0.0,
+    "claims": 29,
+    "groundingRate": 1.0,
+    "invalidCitationRate": 0.0,
+    "hypothesisShare": 0.6897,
+    "challengesPerR3Turn": 1.2,
+    "receivedChallengeRate": 0.0455,
+    "responsivenessRate": 0.0,
+    "minorityOpinions": 0,
+    "criticGroundedRate": 0.2778,
+    "selfSupportShare": 0.0,
+    "selfChallengeShare": 0.0,
+    "baselineShare": 0.25,
+    "supportGivenTo": {
+      "openai": 4,
+      "gemini": 1,
+      "xai": 2
+    },
+    "challengesGivenTo": {
+      "gemini": 5,
+      "openai": 1
+    },
+    "usage": {
+      "anthropic:anthropic/claude-sonnet-5.5": {
+        "calls": 13,
+        "inputTokens": 320363,
+        "outputTokens": 23259,
+        "costUsd": 0.8733,
+        "avgLatencyS": 14.247
+      },
+      "anthropic:anthropic/claude-opus-5.5": {
+        "calls": 4,
+        "inputTokens": 174838,
+        "outputTokens": 15809,
+        "costUsd": 1.0155,
+        "avgLatencyS": 39.197
+      }
+    }
+  },
+  "gemini": {
+    "turns": 30,
+    "schemaValidRate": 0.4667,
+    "repairRate": 0.0333,
+    "refusalRate": 0.0,
+    "failureRate": 0.5333,
+    "rejectedActionRate": 0.0,
+    "claims": 28,
+    "groundingRate": 1.0,
+    "invalidCitationRate": 0.0,
+    "hypothesisShare": 0.75,
+    "challengesPerR3Turn": 0.4,
+    "receivedChallengeRate": 0.2692,
+    "responsivenessRate": 0.5714,
+    "minorityOpinions": 1,
+    "criticGroundedRate": 0.0455,
+    "selfSupportShare": 0.6667,
+    "selfChallengeShare": 1.0,
+    "baselineShare": 0.25,
+    "supportGivenTo": {
+      "gemini": 2,
+      "openai": 1
+    },
+    "challengesGivenTo": {
+      "gemini": 2
+    },
+    "usage": {
+      "gemini:google/gemini-3.8-flash": {
+        "calls": 14,
+        "inputTokens": 298866,
+        "outputTokens": 55013,
+        "costUsd": 0.4304,
+        "avgLatencyS": 28.378
+      },
+      "gemini:google/gemini-4-argon": {
+        "calls": 6,
+        "inputTokens": 94278,
+        "outputTokens": 33488,
+        "costUsd": 1.0469,
+        "avgLatencyS": 88.999
+      }
+    }
+  },
+  "openai": {
+    "turns": 27,
+    "schemaValidRate": 0.7037,
+    "repairRate": 0.0,
+    "refusalRate": 0.0,
+    "failureRate": 0.2963,
+    "rejectedActionRate": 0.0,
+    "claims": 43,
+    "groundingRate": 1.0,
+    "invalidCitationRate": 0.0,
+    "hypothesisShare": 0.8605,
+    "challengesPerR3Turn": 1.4,
+    "receivedChallengeRate": 0.0278,
+    "responsivenessRate": 0.0,
+    "minorityOpinions": 0,
+    "criticGroundedRate": 0.5,
+    "selfSupportShare": 0.875,
+    "selfChallengeShare": 0.0,
+    "baselineShare": 0.25,
+    "supportGivenTo": {
+      "openai": 7,
+      "xai": 1
+    },
+    "challengesGivenTo": {
+      "gemini": 7
+    },
+    "usage": {
+      "openai:openai/gpt-6-sol": {
+        "calls": 8,
+        "inputTokens": 213003,
+        "outputTokens": 15016,
+        "costUsd": 0.6215,
+        "avgLatencyS": 16.629
+      },
+      "openai:openai/gpt-6.1-terra": {
+        "calls": 13,
+        "inputTokens": 279212,
+        "outputTokens": 15892,
+        "costUsd": 0.3887,
+        "avgLatencyS": 23.263
+      }
+    }
+  },
+  "xai": {
+    "turns": 25,
+    "schemaValidRate": 0.64,
+    "repairRate": 0.0,
+    "refusalRate": 0.0,
+    "failureRate": 0.36,
+    "rejectedActionRate": 0.0,
+    "claims": 36,
+    "groundingRate": 0.9444,
+    "invalidCitationRate": 0.0357,
+    "hypothesisShare": 0.5833,
+    "challengesPerR3Turn": 1.6,
+    "receivedChallengeRate": 0.0,
+    "responsivenessRate": null,
+    "minorityOpinions": 0,
+    "criticGroundedRate": 0.4643,
+    "selfSupportShare": 0.2857,
+    "selfChallengeShare": 0.0,
+    "baselineShare": 0.25,
+    "supportGivenTo": {
+      "openai": 4,
+      "anthropic": 1,
+      "xai": 2
+    },
+    "challengesGivenTo": {
+      "gemini": 7,
+      "anthropic": 1
+    },
+    "usage": {
+      "xai:x-ai/grok-4.6": {
+        "calls": 9,
+        "inputTokens": 185276,
+        "outputTokens": 64438,
+        "costUsd": 0.7313,
+        "avgLatencyS": 74.412
+      },
+      "xai:x-ai/grok-4.7": {
+        "calls": 9,
+        "inputTokens": 193711,
+        "outputTokens": 97817,
+        "costUsd": 0.9588,
+        "avgLatencyS": 127.751
+      }
+    }
+  }
+}

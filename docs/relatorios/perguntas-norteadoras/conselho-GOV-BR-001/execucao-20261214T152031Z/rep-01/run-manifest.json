@@ -1,0 +1,450 @@
+{
+  "runId": "GOV-BR-001-stratified-weighted-r1-845915c0",
+  "scenarioId": "GOV-BR-001",
+  "snapshotHash": "e39ad2c7deeb7a565f0764c8163b25ace73176dd9745880f896a95660c507c92",
+  "seed": 2026,
+  "dryRun": false,
+  "assignment": "weighted",
+  "councilMode": "stratified",
+  "providers": [
+    "xai",
+    "gemini",
+    "openai",
+    "anthropic"
+  ],
+  "seats": [
+    {
+      "agentId": "agent:regulators-01",
+      "stratumId": "regulators",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "agentId": "agent:regulators-02",
+      "stratumId": "regulators",
+      "provider": "gemini",
+      "model": "google/gemini-4-argon",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "agentId": "agent:regulators-03",
+      "stratumId": "regulators",
+      "provider": "openai",
+      "model": "openai/gpt-6-sol",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "agentId": "agent:publicOperators-01",
+      "stratumId": "publicOperators",
+      "provider": "anthropic",
+      "model": "anthropic/claude-opus-5.5",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "agentId": "agent:publicOperators-02",
+      "stratumId": "publicOperators",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "agentId": "agent:business-01",
+      "stratumId": "business",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "agentId": "agent:business-02",
+      "stratumId": "business",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "agentId": "agent:business-03",
+      "stratumId": "business",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "agentId": "agent:research-01",
+      "stratumId": "research",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "agentId": "agent:research-02",
+      "stratumId": "research",
+      "provider": "gemini",
+      "model": "google/gemini-4-argon",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "agentId": "agent:research-03",
+      "stratumId": "research",
+      "provider": "openai",
+      "model": "openai/gpt-6-sol",
+      "tier": "deep",
+      "transport": "openrouter",
+      "profile": "perspective.deep",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "agentId": "agent:civilSociety-01",
+      "stratumId": "civilSociety",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "agentId": "agent:civilSociety-02",
+      "stratumId": "civilSociety",
+      "provider": "xai",
+      "model": "x-ai/grok-4.6",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "agentId": "agent:civilSociety-03",
+      "stratumId": "civilSociety",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "agentId": "agent:workers-01",
+      "stratumId": "workers",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "agentId": "agent:workers-02",
+      "stratumId": "workers",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "agentId": "agent:affectedGroups-01",
+      "stratumId": "affectedGroups",
+      "provider": "xai",
+      "model": "x-ai/grok-4.6",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "agentId": "agent:affectedGroups-02",
+      "stratumId": "affectedGroups",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "agentId": "agent:infrastructure-01",
+      "stratumId": "infrastructure",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "agentId": "agent:infrastructure-02",
+      "stratumId": "infrastructure",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "tier": "standard",
+      "transport": "openrouter",
+      "profile": "perspective.standard",
+      "mixKey": "anthropic:<profile>"
+    }
+  ],
+  "strataMix": {
+    "regulators": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "publicOperators": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "anthropic:<profile>": 1,
+        "xai:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "business": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "research": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "civilSociety": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "anthropic:<profile>": 1,
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "workers": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "affectedGroups": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "infrastructure": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    }
+  },
+  "modelsServed": [
+    "anthropic:anthropic/claude-opus-5.5@Anthropic",
+    "anthropic:anthropic/claude-sonnet-5.5@Anthropic",
+    "gemini:google/gemini-3.8-flash@Google AI Studio",
+    "gemini:google/gemini-4-argon@Google AI Studio",
+    "openai:openai/gpt-6-sol@OpenAI",
+    "openai:openai/gpt-6.1-terra@OpenAI",
+    "xai:x-ai/grok-4.6@xAI",
+    "xai:x-ai/grok-4.7@xAI"
+  ],
+  "configSource": "/Volumes/T9/projects/aeon-bridge/repos/public/ab-hrai-go-platform/ab-hrai-go-platform/config/scse/models.toml",
+  "unverifiedModelIds": [],
+  "transport": [
+    "openrouter"
+  ],
+  "usage": {
+    "openai:openai/gpt-6-sol": {
+      "calls": 8,
+      "input_tokens": 213003,
+      "output_tokens": 15016,
+      "cost_usd": 0.6214824,
+      "cost_known": true,
+      "latency_s": 133.0332282083109
+    },
+    "gemini:google/gemini-3.8-flash": {
+      "calls": 14,
+      "input_tokens": 298866,
+      "output_tokens": 55013,
+      "cost_usd": 0.43044825000000003,
+      "cost_known": true,
+      "latency_s": 397.29449537442997
+    },
+    "openai:openai/gpt-6.1-terra": {
+      "calls": 13,
+      "input_tokens": 279212,
+      "output_tokens": 15892,
+      "cost_usd": 0.38868284999999997,
+      "cost_known": true,
+      "latency_s": 302.4225982504431
+    },
+    "anthropic:anthropic/claude-sonnet-5.5": {
+      "calls": 13,
+      "input_tokens": 320363,
+      "output_tokens": 23259,
+      "cost_usd": 0.873316,
+      "cost_known": true,
+      "latency_s": 185.21607666672207
+    },
+    "anthropic:anthropic/claude-opus-5.5": {
+      "calls": 4,
+      "input_tokens": 174838,
+      "output_tokens": 15809,
+      "cost_usd": 1.0155319999999999,
+      "cost_known": true,
+      "latency_s": 156.78700483310968
+    },
+    "gemini:google/gemini-4-argon": {
+      "calls": 6,
+      "input_tokens": 94278,
+      "output_tokens": 33488,
+      "cost_usd": 1.046872,
+      "cost_known": true,
+      "latency_s": 533.9964289991185
+    },
+    "xai:x-ai/grok-4.6": {
+      "calls": 9,
+      "input_tokens": 185276,
+      "output_tokens": 64438,
+      "cost_usd": 0.7312599999999999,
+      "cost_known": true,
+      "latency_s": 669.7050880843308
+    },
+    "xai:x-ai/grok-4.7": {
+      "calls": 9,
+      "input_tokens": 193711,
+      "output_tokens": 97817,
+      "cost_usd": 0.9587720000000001,
+      "cost_known": true,
+      "latency_s": 1149.7601617940236
+    }
+  },
+  "ledgerIntact": true,
+  "events": 414,
+  "note": "Seeds não asseguram determinismo de modelos externos.",
+  "openRouterHttpTrace": {
+    "path": "http/openrouter-http.jsonl",
+    "format": "JSONL; request and response bodies are preserved byte-for-byte as base64",
+    "requestRecords": 121,
+    "responseRecords": 121,
+    "transportErrors": 0,
+    "sdkErrors": 45,
+    "allRequestsAccountedFor": true,
+    "sha256": "7d7251e3b9f93278abaafad215423536588b4281a1fa651b491dc666062b8fde"
+  },
+  "governance": {
+    "modelId": "BR-AI-GOVERNANCE",
+    "modelVersion": "0.1.0",
+    "contextId": "brasil-2026-11-14",
+    "taxonomyId": "gov-topics",
+    "taxonomyVersion": "0.1.0",
+    "lenses": [
+      "omission",
+      "excess",
+      "advantage"
+    ],
+    "seedTensions": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "blindFirstRound": true
+  }
+}

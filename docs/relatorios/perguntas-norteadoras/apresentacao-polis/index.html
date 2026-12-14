@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRAI-GO no Polis</title>
+<meta name="claude:search" content="Apresentação em slides, navegável por setas ou rolagem, sobre o repositório HRAI-GO de governança de IA para o Brasil e a verificação das suas três perguntas norteadoras num contexto do Polis. Mostra a resposta inicial, o mapa de saliência, as rodadas de perguntas por lente, uma sala 3D que reproduz os eventos da execução do conselho sintético de 14/12/2026, as perspectivas consolidadas por lente, as 28 propostas de mudança, lacunas, dissenso, limites de confiança e um apêndice com todas as perguntas. Visual escuro com dourado, no estilo de uma câmara de deliberação.">
+<style>
+
+/* Identidade visual: tema "câmara" do design system HRAI-GO (design-system/ e web/assets/tokens.css). */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:dark;
+--bg:#070C16;--sf:#0C1525;--sb:#142036;--mu:#1C2B45;
+--t1:#EAF0F7;--t2:#C9D3E0;--t3:#9DACBF;
+--br:#E8A33D;--br2:#F0B556;--obg:#241707;--ofg:#F5D49A;
+--cv:#5FD3C6;--cbg:#0A2320;--cfg:#8FE0D6;--cb:#38C2B4;
+--ir:#B49DFB;--ibg:#1C1535;--ifg:#C9B6FD;--ib:#A78BFA;
+--cr:#FF9A80;--crbg:#2A1712;--crfg:#FFB39F;--crb:#FF7A59;
+--disp:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;scroll-snap-type:y mandatory;overflow-y:auto;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t1);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+:focus-visible{outline:2px solid var(--br);outline-offset:2px}
+section{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.2vh,26px);padding:clamp(56px,8vh,92px) max(6vw,20px) clamp(64px,9vh,96px);border-bottom:1px solid var(--sb);overflow:hidden}
+section::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 85% 10%,rgba(232,163,61,.07),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(56,194,180,.05),transparent 70%);pointer-events:none}
+section>*{position:relative;max-width:1240px;width:100%;margin-inline:auto}
+.eb{font:500 13px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--br)}
+h1,h2{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,76px);line-height:1}
+h2{font-size:clamp(28px,3.6vw,48px);line-height:1.05}
+h3{font:700 clamp(18px,1.6vw,22px)/1.2 var(--disp);margin:0 0 8px}
+p{margin:0;color:var(--t2);max-width:72ch}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--t2)}
+b,strong{color:var(--t1);font-weight:600}
+.g{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.c{background:rgba(12,21,37,.82);border:1px solid var(--mu);border-radius:18px;padding:18px 20px}
+.c .k{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+.c p{font-size:16px}
+.c.och{background:var(--obg);border-color:var(--br)}.c.och .k{color:var(--ofg)}
+.c.iri{background:var(--ibg);border-color:var(--ib)}.c.iri .k{color:var(--ifg)}
+.c.civ{background:var(--cbg);border-color:var(--cb)}.c.civ .k{color:var(--cfg)}
+.c.crm{background:var(--crbg);border-color:var(--crb)}.c.crm .k{color:var(--crfg)}
+.num{font:800 clamp(40px,5vw,72px)/.95 var(--disp);color:var(--br);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.c.iri .num{color:var(--ifg)}.c.crm .num{color:var(--crfg)}.c.civ .num{color:var(--cfg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.st{display:flex;align-items:baseline;gap:8px;border:1px solid var(--mu);border-radius:999px;padding:8px 16px;background:var(--sf);font-size:15px;color:var(--t2)}
+.st b{font:700 20px/1 var(--disp);color:var(--br)}
+.st.crm{border-color:var(--crb)}.st.crm b{color:var(--crfg)}.st.iri{border-color:var(--ib)}.st.iri b{color:var(--ifg)}
+.tag{display:inline-block;font:500 12px/1 var(--mono);padding:5px 9px;border-radius:999px;border:1px solid var(--mu);color:var(--t2);white-space:nowrap}
+.tag.iri{border-color:var(--ib);color:var(--ifg);background:var(--ibg)}.tag.civ{border-color:var(--cb);color:var(--cfg);background:var(--cbg)}.tag.crm{border-color:var(--crb);color:var(--crfg);background:var(--crbg)}.tag.och{border-color:var(--br);color:var(--ofg);background:var(--obg)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) auto;gap:16px;align-items:center;background:rgba(12,21,37,.82);border:1px solid var(--mu);border-radius:14px;padding:14px 18px}
+.row .l{font:500 13px/1.3 var(--mono);color:var(--br);letter-spacing:.06em;text-transform:uppercase}
+.row.iri{border-color:var(--ib)}.row.iri .l{color:var(--ifg)}
+.row p{font-size:16px;color:var(--t1)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.flow .c{flex:1 1 150px;padding:14px 16px}
+.flow .c h3{font-size:18px}
+.flow .c p{font-size:14.5px}
+.foot{position:absolute;left:max(6vw,20px);right:max(6vw,20px);bottom:22px;display:flex;justify-content:space-between;gap:16px;font:400 12.5px/1.3 var(--mono);color:var(--t3);max-width:none;margin:0}
+.foot .m{display:flex;align-items:center;gap:8px;font:700 14px/1 var(--disp);color:var(--t1)}
+.foot .m i{width:14px;height:14px;border-radius:50%;border:2px solid var(--br);box-shadow:0 0 10px rgba(232,163,61,.55)}
+.foot .src{flex:1;text-align:center}
+.quote{font:500 clamp(22px,2.4vw,32px)/1.25 var(--disp);color:var(--t1);border-left:3px solid var(--br);padding-left:20px;max-width:60ch}
+.big-q{font:800 clamp(30px,4.2vw,56px)/1.05 var(--disp);color:var(--ifg);letter-spacing:-.02em;max-width:22ch}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:15px}
+.bar .tr{height:18px;border-radius:9px;background:var(--sb);overflow:hidden;display:flex}
+.bar .tr span{display:block;height:100%}
+.bar .v{font:500 14px/1 var(--mono);text-align:right;color:var(--t2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{font:500 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t3);text-align:left;padding:8px 12px;border-bottom:1px solid var(--mu)}
+td{padding:11px 12px;border-bottom:1px solid var(--sb);vertical-align:top;color:var(--t2)}
+td:first-child{font:600 15px/1.3 var(--mono);color:var(--br2);white-space:nowrap}
+.scroll{overflow-x:auto}
+.ring{width:100%;max-width:560px;height:auto;display:block}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+ol.big{margin:0;padding:0;list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:12px}
+ol.big li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline;font-size:18px;color:var(--t2)}
+ol.big li::before{content:counter(n);font:800 28px/1 var(--disp);color:var(--br)}
+ul.b{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;color:var(--t2)}
+ul.b li::marker{color:var(--br)}
+.muted{color:var(--t3);font-size:14px}
+.nav{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:5}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--mu);background:rgba(12,21,37,.85);color:var(--t1);font:600 18px/1 var(--sans);cursor:pointer}
+.nav button:hover{border-color:var(--br)}
+.hint{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font:400 12px/1 var(--mono);color:var(--t3);z-index:4;pointer-events:none;opacity:.8}
+@media (max-width:900px){
+ html{scroll-snap-type:none}
+ section{min-height:auto;padding:72px 18px 76px}
+ .g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .split{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .nav,.hint{display:none}
+ .foot .src{display:none}
+}
+@media (max-width:560px){.g2,.g3,.g4,.g5{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ @page{size:16in 9in;margin:0}
+ html{scroll-snap-type:none}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section{height:9in;min-height:0;page-break-after:always;break-after:page;border:0}
+ .nav,.hint{display:none}
+}
+
+/* v2: tensões, saliência, sala 3D, apêndice e diálogo */
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tn{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--t3);background:rgba(12,21,37,.6);border:1px solid var(--sb);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.tn .i{font:800 18px/1 var(--disp);color:var(--t3)}
+.tn span.t{font-size:15px}
+.tn.on{color:var(--t1);border-color:var(--br);background:rgba(36,23,7,.7)}
+.tn.on .i{color:var(--br)}
+.tn[aria-expanded=true]{grid-template-columns:44px minmax(0,1fr) auto}
+.tn .dsc{grid-column:2/-1;font-size:14px;color:var(--t2);display:none}
+.tn[aria-expanded=true] .dsc{display:block}
+.bars{display:flex;flex-direction:column;gap:5px}
+.sb{display:grid;grid-template-columns:minmax(110px,210px) minmax(0,1fr) 40px;gap:10px;align-items:center;font:inherit;color:var(--t2);background:none;border:0;padding:3px 4px;border-radius:8px;cursor:pointer;text-align:left;min-height:30px}
+.sb:hover,.sb.sel{background:var(--sf)}
+.sb .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb .tr{height:14px;border-radius:7px;background:var(--sb);overflow:hidden}
+.sb .tr i{display:block;height:100%;border-radius:7px;transform-origin:left center}
+.sb .v{font:500 13px/1 var(--mono);text-align:right}
+.sb.dim{opacity:.28}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1.2 var(--sans);color:var(--t2);background:var(--sf);border:1px solid var(--mu);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:38px}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true]{color:var(--t1);border-color:var(--br);background:var(--obg)}
+.room{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.stage{position:relative;min-height:clamp(320px,56vh,600px);border:1px solid var(--mu);border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,#0f1b30,#070C16 75%);touch-action:pan-y;cursor:grab}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--t3);font:400 14px/1.4 var(--mono)}
+.stage-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;z-index:2}
+.btn{font:600 14px/1 var(--sans);color:var(--t1);background:rgba(12,21,37,.9);border:1px solid var(--br);border-radius:999px;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn:hover{background:var(--obg)}
+.evt{flex-basis:100%;font-size:13.5px;line-height:1.35;color:var(--t1);text-shadow:0 1px 4px #000;min-height:2.7em;max-width:62ch}
+.rnd{font:500 13px/1.3 var(--mono);color:var(--ofg);text-shadow:0 1px 4px #000}
+.side{display:flex;flex-direction:column;gap:12px}
+.side .chip{font-size:12.5px;padding:7px 11px}
+#seatp ul.b{font-size:14.5px;gap:4px}
+#seatp .k2{font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:10px 0 4px}
+.rr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:baseline;border-left:2px solid var(--mu);padding:6px 0 6px 14px}
+.rr b{font:800 20px/1 var(--disp);color:var(--br)}
+.rr p{font-size:15.5px}
+.rr.on{border-color:var(--br);background:linear-gradient(90deg,rgba(232,163,61,.12),transparent)}
+.qc{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--t1);background:rgba(12,21,37,.82);border:1px solid var(--mu);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.qc:hover{border-color:var(--ib)}
+.qc b{font:600 15px/1.3 var(--sans)}
+.qc .tag{align-self:flex-start}
+.apx .g4 .c{cursor:pointer}
+.apx h2 .rc{color:var(--br)}
+.ax{display:flex;flex-direction:column;gap:6px}
+.ax a{color:var(--t1);text-decoration:none}
+dialog{max-width:min(760px,92vw);max-height:86vh;overflow:auto;background:var(--sf);color:var(--t1);border:1px solid var(--ib);border-radius:20px;padding:26px 28px}
+dialog::backdrop{background:rgba(4,7,13,.78)}
+dialog h3{font-size:clamp(20px,2.2vw,26px);margin:8px 0 12px;padding-right:36px}
+dialog p{font-size:16px;margin-bottom:14px}
+dialog .dq{color:var(--t1);font-size:17px}
+dialog .k{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ifg);margin-bottom:6px}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--mu);background:var(--sb);color:var(--t1);font:400 24px/1 var(--sans);cursor:pointer}
+@media (max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}.room{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.sb{grid-template-columns:minmax(90px,140px) minmax(0,1fr) 36px}}
+@media print{.stage-bar{display:none}[style*="opacity"]{opacity:1!important;transform:none!important}section *{opacity:1!important}dialog{display:none}}
+</style>
+</head>
+<body>
+
+<section id="capa">
+ <div class="eb">HRAI-GO · Ética em Inteligência Artificial · CIn-UFPE</div>
+ <h1>Uma resposta inicial, e depois as perguntas que ela não fez.</h1>
+ <p class="lead">As três perguntas norteadoras do HRAI-GO, respondidas pelo grafo, tensionadas num contexto do Polis e levadas ao conselho sintético do próprio HRAI-GO.</p>
+ <div class="stats"><span class="st"><b data-n="3">3</b> perguntas norteadoras</span><span class="st"><b data-n="5">5</b> jurisdições no corpus</span><span class="st"><b data-n="31">31</b> perguntas do Polis</span><span class="st iri"><b data-n="27">27</b> especulativas</span><span class="st"><b data-n="20">20</b> assentos no conselho</span></div>
+ <p class="muted">Jefferson Wellington da Cunha · patrocínio <a href="https://aeonbridge.com/">AeonBridge Co.</a> · dezembro de 2026</p>
+</section>
+
+<section id="problema">
+ <div class="eb">O problema</div>
+ <h2>Os marcos de IA repetem os mesmos princípios. Falta saber o que cabe no Brasil.</h2>
+ <div class="split">
+  <ul class="b">
+   <li>Transparência, justiça e responsabilização aparecem em quase todo marco. Repetir princípio é fácil.</li>
+   <li>Copiar o desenho de outra jurisdição traz junto obrigações que o Estado brasileiro pode não conseguir cumprir.</li>
+   <li>A proposta: comparar o Brasil com outras jurisdições sem usar nenhuma como régua, e testar a resposta com perguntas que ela mesma não fez.</li>
+  </ul>
+  <div class="c och"><div class="k">O caso</div><h3>PL 2338/2023 e o Plano Brasileiro de IA</h3><p>O texto do Senado do projeto de lei de IA e o PBIA (R$ 23,03 bi), lidos ao lado de instrumentos de União Europeia, China, Estados Unidos e Reino Unido.</p></div>
+ </div>
+</section>
+
+<section id="perguntas">
+ <div class="eb">Ponto de partida</div>
+ <h2>Três perguntas norteadoras, e as duas últimas dependem da primeira</h2>
+ <p class="quote">QN2 e QN3 só valem se apontarem a especificidade de QN1 em que se apoiam.</p>
+ <div class="g g3">
+  <div class="c"><div class="k">QN1</div><h3>Especificidades</h3><p>Quais são as especificidades do Brasil frente às outras jurisdições?</p></div>
+  <div class="c"><div class="k">QN2</div><h3>Considerado e não deveria</h3><p>O que está sendo considerado e não deveria, à luz da QN1?</p></div>
+  <div class="c"><div class="k">QN3</div><h3>Não considerado e deveria</h3><p>O que não está sendo considerado e deveria, à luz da QN1?</p></div>
+ </div>
+</section>
+
+<section id="ciclo">
+ <div class="eb">O modelo do trabalho</div>
+ <h2>Um ciclo que começa no corpus e volta ao relatório</h2>
+ <div class="split">
+  <svg class="ring" viewBox="0 0 560 420" role="img" aria-label="Ciclo de seis etapas: corpus, grafo, resposta inicial, Polis, lentes e conselho, decisão humana registrada, que volta ao corpus como nova versão do relatório">
+   <circle id="orbit" cx="280" cy="210" r="150" fill="none" stroke="#1C2B45" stroke-width="2" stroke-dasharray="4 6"/>
+   <circle id="spark" r="6" fill="#F0B556" cx="280" cy="60"/>
+   <g id="nodes"></g>
+   <text x="280" y="204" text-anchor="middle" fill="#9DACBF" font-family="IBM Plex Mono" font-size="13">cada decisão vira</text>
+   <text x="280" y="224" text-anchor="middle" fill="#9DACBF" font-family="IBM Plex Mono" font-size="13">a próxima versão</text>
+  </svg>
+  <div class="rows">
+   <p><b>Corpus e grafo:</b> o texto do Senado, o PBIA e instrumentos de quatro jurisdições, lidos por uma ontologia comum.</p>
+   <p><b>Resposta inicial:</b> o grafo responde QN1, QN2 e QN3, cada valor com fonte ou com a marca “não codificado”.</p>
+   <p><b>Polis e conselho:</b> o contexto transforma a resposta em tensões e perguntas; o conselho sintético revisa o modelo de governança.</p>
+   <p><b>Decisão humana:</b> o autor aceita, recusa ou adia cada ponto, e a decisão fica registrada.</p>
+  </div>
+ </div>
+</section>
+
+<section id="ontologia">
+ <div class="eb">Ontologia base</div>
+ <h2>A ontologia compara sem usar nenhum país como régua</h2>
+ <div class="flow">
+  <div class="c"><h3>Instrumento</h3><p>Lei, plano, guia ou estratégia</p></div>
+  <div class="c"><h3>Artigo</h3><p>O trecho exato do texto</p></div>
+  <div class="c"><h3>Obrigação</h3><p>Quem precisa fazer o quê</p></div>
+  <div class="c och"><h3>Capacidade exigida</h3><p>Pessoal, orçamento e instituição para cumprir</p></div>
+ </div>
+ <div class="g g2">
+  <div class="c"><div class="k">Regra 1</div><p>Cada valor comparado aponta a fonte ou diz “não codificado”.</p></div>
+  <div class="c"><div class="k">Regra 2</div><p>Todo item de QN2 e QN3 cita a especificidade de QN1 em que se apoia.</p></div>
+ </div>
+</section>
+
+<section id="qn1">
+ <div class="eb">Resposta inicial · QN1</div>
+ <h2>Oito especificidades do Brasil, a maioria ainda sem comparação codificada</h2>
+ <div class="g g3">
+  <div class="c"><div class="k">Exclusivas</div><ul class="b"><li>Nuvem soberana e supercomputador (PBIA)</li><li>LLM em português com dados nacionais</li><li>Responsabilidade civil pelo CDC</li></ul></div>
+  <div class="c"><div class="k">De contexto</div><ul class="b"><li>Matriz 88,2% renovável (2024)</li><li>Déficit de 530 mil profissionais de TIC</li><li>Dados do SUS em escala</li><li>Governança: 0,45% do PBIA</li></ul></div>
+  <div class="c"><div class="k">De intensidade</div><ul class="b"><li>SIA coordenando os reguladores existentes, com orçamento pequeno</li></ul></div>
+ </div>
+ <p class="muted">Na maioria das comparações com UE, China, EUA e Reino Unido o corpus não tem valor equivalente. O PBIA cita 89,2% de renováveis, que é dado de 2023; o BEN 2025 (EPE/MME) dá 88,2% para 2024.</p>
+</section>
+
+<section id="qn2">
+ <div class="eb">Resposta inicial · QN2</div>
+ <h2>Duas obrigações importadas sem o pessoal e o orçamento para cumpri-las</h2>
+ <div class="g g2">
+  <div class="c"><div class="num"><span data-n="530">530</span> mil</div><p style="margin-top:10px">profissionais de TIC em déficit (2021-2025), enquanto o <b>art. 25</b> exige avaliação de impacto obrigatória.</p></div>
+  <div class="c"><div class="num"><span data-n="0.45" data-d="2">0,45</span>%</div><p style="margin-top:10px">do PBIA vai para governança (R$ 103,25 mi de R$ 23,03 bi), enquanto os <b>arts. 34 e 49</b> pedem fiscalização e acreditação.</p></div>
+ </div>
+ <p class="lead">Uma obrigação que ninguém consegue fiscalizar vira papel, e o custo cai sobre quem não pode contratar consultoria.</p>
+</section>
+
+<section id="qn3">
+ <div class="eb">Resposta inicial · QN3</div>
+ <h2>O SIA nasce sem orçamento, e o treino com dados do SUS fica sem regra</h2>
+ <div class="g g2">
+  <div class="c crm"><div class="num">0 artigos</div><p style="margin-top:10px">dos arts. 45 a 49 vinculam orçamento ao SIA. A ANPD tem limite de R$ 15,6 mi para 2026 e pediu R$ 38,9 mi.</p></div>
+  <div class="c crm"><div class="num">SUS</div><p style="margin-top:10px">é o maior ativo de dados de saúde do país e a maior exposição de dados sensíveis em uso estatal, sem regra para treino de modelos.</p></div>
+ </div>
+ <p class="muted">Orçamento da ANPD: Convergência Digital, 04/11/2025, com base em ofício da ANPD de 24/10/2025.</p>
+</section>
+
+<section id="pipeline">
+ <div class="eb">Pipeline de construção do contexto</div>
+ <h2>Da resposta inicial às perguntas, em ordem de dependência</h2>
+ <div class="flow" id="pipe"></div>
+ <p class="muted">A etapa em vermelho ainda não aconteceu: nenhuma pergunta foi avaliada, por pessoas ou por simulação de arquétipos do Polis.</p>
+</section>
+
+<section id="blocos">
+ <div class="eb">Composição do contexto</div>
+ <h2>Seis blocos respondem perguntas sobre a situação; as lentes leram dois</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>Bloco</th><th>Pergunta que responde</th><th>Neste contexto</th></tr></thead>
+  <tbody id="tb"></tbody>
+ </table></div>
+ <p class="muted">O modo “Completo”, que manda todos os blocos às lentes, estava indisponível no servidor. As rodadas usaram o modo “Atual”: síntese (B0) e entidades (B3).</p>
+</section>
+
+<section id="snapshot">
+ <div class="eb">Contexto real · snapshot</div>
+ <h2>Governança de IA no Brasil como estratégia de nação</h2>
+ <div class="split">
+  <div class="rows">
+   <div class="c"><div class="k">Pedido original</div><p>Governança de IA como estratégia de nação, não só escolha de princípios, a partir do relatório das perguntas norteadoras do HRAI-GO.</p></div>
+   <div class="c"><div class="k">Semente</div><p>O texto do relatório da resposta inicial (QN1, QN2 e QN3), carregado como recurso, com busca estrutural na web.</p></div>
+   <div class="c"><div class="k">Versão</div><p>v1, pronta em 12/12/2026. Setor cadastrado como “Outra”.</p></div>
+  </div>
+  <div class="stats" style="align-content:center">
+   <span class="st"><b data-n="10">10</b> tensões</span><span class="st"><b data-n="17">17</b> entidades salientes</span><span class="st"><b data-n="105">105</b> fontes</span><span class="st"><b data-n="43">43</b> domínios</span><span class="st crm"><b>0</b> localidades</span>
+  </div>
+ </div>
+</section>
+
+<section id="tensoes">
+ <div class="eb">Tensões-chave · rodadas</div>
+ <h2>Dez tensões no contexto; quatro foram a rodada de perguntas</h2>
+ <div class="tl" id="tl"></div>
+ <div class="stats"><span class="st"><b data-n="31">31</b> perguntas geradas</span><span class="st iri"><b data-n="27">27</b> especulativas</span><span class="st crm"><b>0</b> respondentes humanos</span></div>
+ <p class="muted">Toque numa tensão para ler a descrição do contexto. Todas as 31 perguntas estão no apêndice A.</p>
+</section>
+
+<section id="saliencia">
+ <div class="eb">Bloco B3 · mapa de saliência</div>
+ <h2>Dezessete entidades, e o peso está nos reguladores e no planejamento</h2>
+ <div class="split sal">
+  <div class="bars" id="sal" role="list"></div>
+  <div class="rows">
+   <div class="chips" id="cores" role="group" aria-label="Filtrar por núcleo"></div>
+   <div class="c" id="salp" aria-live="polite"><div class="k">Entidade</div><p>Toque numa barra para ver o papel da entidade no contexto.</p></div>
+   <p class="muted">Pontuação de saliência de 0 a 1 dada pelo Polis. As quatro pessoas do contexto aparecem só pelo cargo, como o contexto as descreve; não conferi os cargos.</p>
+  </div>
+ </div>
+</section>
+
+<section id="lentes">
+ <div class="eb">O L das lentes</div>
+ <h2>Cinco lentes, cinco tipos de pergunta sobre o mesmo contexto</h2>
+ <div class="g g5" id="lg"></div>
+ <p class="muted">O peso das rodadas foi na Especulativa, que gera hipóteses de alta divergência: 27 das 31 perguntas.</p>
+</section>
+
+<section id="rodada-t2">
+ <div class="eb">Rodada de avaliação · T2</div>
+ <h2>Investimento em capacidade versus capacidade de governança: uma pergunta por lente</h2>
+ <div class="rows" id="t2"></div>
+ <p class="muted">Os R$ 19,57 mi de orçamento da ANPD em 2025 vieram do modelo, citando o Portal da Transparência, e não foram confirmados. O número verificado é o limite de 2026 (slide de QN3).</p>
+</section>
+
+<section id="destaque">
+ <div class="eb">Destaque · lente Especulativa · hipótese gerada por modelo</div>
+ <p class="big-q">“E se o ativo da soberania não for ter a nuvem, mas controlar contratos e manutenção?”</p>
+ <div class="g g2">
+  <div class="c iri"><div class="k">Por que importa</div><p>QN1 trata a nuvem soberana do PBIA como especificidade. A pergunta muda o critério: soberania é conseguir sair, substituir e auditar componentes sem colapso, o que leva a compra pública para contratos, interoperabilidade e manutenção.</p></div>
+  <div class="c"><div class="k">O que não está óbvio</div><p>A hipótese aparece em T1, T3 e T5, que repetem quase os mesmos seis temas qualquer que seja a tensão pedida. Isso não indica consenso: o agente recicla o panorama do contexto.</p></div>
+ </div>
+ <div class="g g4" id="dims"></div>
+</section>
+
+<section id="mapa">
+ <div class="eb">De volta às perguntas norteadoras</div>
+ <h2>Quatro perguntas “E se?” que a resposta inicial ainda não fez</h2>
+ <div class="rows" id="eses"></div>
+ <p class="lead">Na QN2, o Polis troca “não deveria” por “não assim”: avaliação escalonada por porte, setor e risco, com auditoria amostral.</p>
+</section>
+
+<section id="conselho">
+ <div class="eb">Conselho sintético do HRAI-GO · cenário GOV-BR-001</div>
+ <h2>Vinte assentos em oito estratos revisam o modelo de governança</h2>
+ <div class="room">
+  <div class="stage" id="sala" tabindex="0" aria-label="Sala 3D do conselho. Arraste para girar; toque num assento para ver a carta dele.">
+   <div class="stage-msg" id="salamsg">Carregando a sala 3D…</div>
+   <div class="stage-bar"><button class="btn" id="play" type="button">Percorrer as rodadas</button><span class="rnd" id="rnd"></span><span class="evt" id="evt"></span></div>
+  </div>
+  <div class="side">
+   <div class="chips" id="strata" role="group" aria-label="Estratos do conselho"></div>
+   <div class="c" id="seatp" aria-live="polite"><div class="k">Assento</div><p>Toque num assento ou num estrato para ver a carta: posições documentadas, interesses, pontos cegos e conflito de interesse.</p></div>
+  </div>
+ </div>
+ <p class="muted">Cada assento é uma perspectiva sintética e não representa pessoa, órgão ou grupo real. Povos indígenas e comunidades tradicionais ficaram fora por falta de fonte documental. A cor do anel no chão indica o provedor. A animação reproduz, na ordem registrada, os eventos da execução de 14/12/2026: cada feixe é uma tese, um apoio, uma contestação, uma emenda ou uma revisão do crítico. Um assento que pisca em vermelho perdeu o turno por falta de crédito no OpenRouter.</p>
+</section>
+
+<section id="protocolo">
+ <div class="eb">Conselho · protocolo</div>
+ <h2>Sete rodadas, e a primeira acontece sem o modelo à vista</h2>
+ <div class="split">
+  <div class="rows" id="rr"></div>
+  <div class="rows">
+   <div class="c crm"><div class="k">Omissão · QN3</div><p>O que o modelo deveria considerar e não considera.</p></div>
+   <div class="c och"><div class="k">Excesso · QN2</div><p>O que o modelo considera e não deveria.</p></div>
+   <div class="c civ"><div class="k">Vantagem · QN1</div><p>Que especificidade brasileira deveria orientar o desenho.</p></div>
+   <p class="muted">Quatro provedores por OpenRouter, cinco assentos cada. Na execução de 14/12 o teto foi US$ 9 e o custo registrado, US$ 6,07. A coluna à esquerda mostra quantos assentos responderam em cada rodada. O conselho propõe; quem decide é o autor.</p>
+  </div>
+ </div>
+</section>
+
+<section id="resultado">
+ <div class="eb">Conselho · execução de 14/12/2026</div>
+ <h2>O conselho rodou até a R7, mas só as duas primeiras rodadas estão completas</h2>
+ <div class="g g4" id="cons"></div>
+ <div class="split" style="margin-top:22px;align-items:start">
+  <div class="scroll"><table id="parttb"></table></div>
+  <div class="rows">
+   <div class="c crm"><div class="k">45 turnos perdidos por crédito</div><p>Todos os turnos sem resposta foram erros HTTP 402 do OpenRouter: a conta não tinha crédito livre para as chamadas em paralelo. Nenhum caiu por recusa ou por JSON inválido. R1 e R2 são a base firme; de R4 a R7, de 1 a 5 assentos responderam.</p></div>
+   <p class="muted" id="runmeta"></p>
+  </div>
+ </div>
+</section>
+
+<section id="lentes-conselho">
+ <div class="eb">Conselho · perspectivas consolidadas por lente</div>
+ <h2>Contestação acessível no serviço público é a única proposta apoiada pelos quatro provedores</h2>
+ <div class="g g3" id="lensc"></div>
+ <p class="muted">Apoio é a contagem interna de assentos sintéticos que endossaram a proposta, nunca percentual de pessoas. GM-xx são componentes do modelo de governança do HRAI-GO.</p>
+</section>
+
+<section id="propostas">
+ <div class="eb">Conselho · as 28 propostas de mudança</div>
+ <h2>O que o conselho propõe mudar no modelo</h2>
+ <div class="scroll"><table id="proptb"></table></div>
+</section>
+
+<section id="dissenso">
+ <div class="eb">Conselho · lacunas, dissenso e estresse de contexto</div>
+ <h2>Três temas que ninguém no modelo cobre, e uma minoria que vê vantagem onde outros veem restrição</h2>
+ <div class="g g3" id="dissc"></div>
+</section>
+
+<section id="confianca">
+ <div class="eb">Conselho · por que desconfiar</div>
+ <h2>Dois terços das afirmações revisadas extrapolam as fontes</h2>
+ <div class="split" style="align-items:start">
+  <div class="scroll"><table id="provtb"></table></div>
+  <div class="g" id="confc" style="grid-template-columns:minmax(0,1fr)"></div>
+ </div>
+</section>
+
+<section id="limites">
+ <div class="eb">Limites desta verificação</div>
+ <h2>Simulação não é consulta, e “não codificado” não é “não tem”</h2>
+ <div class="g g3" id="lim"></div>
+</section>
+
+<section id="correcoes">
+ <div class="eb">O que a verificação corrigiu</div>
+ <h2>Três números do relatório, conferidos na fonte</h2>
+ <div class="scroll"><table>
+  <thead><tr><th>Número</th><th>No relatório</th><th>Depois da conferência</th></tr></thead>
+  <tbody>
+   <tr><td>Renováveis</td><td>89,2% em 2023, segundo o PBIA</td><td>88,2% em 2024, segundo o BEN 2025 (EPE/MME)</td></tr>
+   <tr><td>Governança</td><td>0,45% do PBIA</td><td>Correto: 103,25 de 23.030 dá 0,448%. A saída do Polis arredondou para 0,4%.</td></tr>
+   <tr><td>ANPD</td><td>Sem valor anual</td><td>Limite de R$ 15,6 mi para 2026, contra R$ 38,9 mi pedidos (Convergência Digital, 04/11/2025)</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="futuros">
+ <div class="eb">Trabalhos futuros</div>
+ <h2>Cinco frentes a partir daqui</h2>
+ <ol class="big">
+  <li><span><b>Executar o conselho do HRAI-GO.</b> Rodar o GOV-BR-001 com os quatro provedores e consolidar as perspectivas por lente e por estrato.</span></li>
+  <li><span><b>Avaliar com pessoas reais.</b> Levar as perguntas especulativas a respondentes, nas rodadas V-20 a V-22.</span></li>
+  <li><span><b>Usar o modo Completo.</b> Mandar às lentes cadeia de valor, território, sinais e pessoas, e preencher as localidades.</span></li>
+  <li><span><b>Equilibrar o corpus.</b> Incluir os planos de investimento de UE, EUA e Reino Unido.</span></li>
+  <li><span><b>Fechar o relatório.</b> Aplicar as correções de números e registrar a decisão sobre cada pergunta “E se?”.</span></li>
+ </ol>
+</section>
+
+<section id="fechamento">
+ <div class="eb">Fechamento</div>
+ <h1>Governança ética de IA não é só escolher princípios: é garantir quem os cumpra.</h1>
+ <ol class="big">
+  <li><span>A resposta inicial mostra obrigações importadas sem capacidade para cumpri-las.</span></li>
+  <li><span>As perguntas “E se?” mudam o que conta como especificidade, a começar pela soberania.</span></li>
+  <li><span>Tudo o que veio do Polis e do conselho é hipótese gerada por modelo.</span></li>
+  <li><span>O próximo passo é ouvir pessoas reais e fechar as lacunas do corpus.</span></li>
+ </ol>
+</section>
+
+<section id="apendice" class="apx">
+ <div class="eb">Apêndice A · todas as perguntas do Polis</div>
+ <h2>31 perguntas em quatro rodadas</h2>
+ <p class="lead">Cada rodada pediu perguntas sobre uma tensão. Toque numa pergunta para ler o texto inteiro, por que importa e o insight oculto.</p>
+ <div class="g g4" id="apxidx"></div>
+ <p class="muted">Texto como o Polis gerou, sem os marcadores de citação. Todas são hipóteses de modelo; nenhuma foi avaliada.</p>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+ <form method="dialog"><button class="x" aria-label="Fechar">×</button></form>
+ <div class="eb" id="dlgk"></div>
+ <h3 id="dlgt"></h3>
+ <p id="dlgq" class="dq"></p>
+ <div class="k">Por que importa</div><p id="dlgw"></p>
+ <div class="k">Insight oculto</div><p id="dlgh"></p>
+</dialog>
+
+<nav class="nav" aria-label="Navegação"><button id="up" aria-label="Slide anterior">↑</button><button id="dn" aria-label="Próximo slide">↓</button></nav>
+<div class="hint">setas ou rolagem para avançar</div>
+
+<script src="data.js"></script>
+<script src="council.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
