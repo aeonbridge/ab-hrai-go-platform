@@ -1,0 +1,637 @@
+[
+  {
+    "topic": "risk-classification",
+    "label": "Classificação de risco",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "business",
+      "regulators"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-06",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-07",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "documentedProposedOnly",
+    "gap": false,
+    "fragile": true
+  },
+  {
+    "topic": "impact-assessment",
+    "label": "Avaliação de impacto",
+    "expectedBySeats": 5,
+    "expectedByStrata": [
+      "affectedGroups",
+      "civilSociety",
+      "workers"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-10",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "inferredOnly",
+    "gap": false,
+    "fragile": true
+  },
+  {
+    "topic": "oversight-institutions",
+    "label": "Instituições de supervisão",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "business",
+      "regulators"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-01",
+        "legalStatus": "policy",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-05",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-14",
+        "legalStatus": "effective",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-15",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "enforcement-capacity",
+    "label": "Capacidade de fiscalização",
+    "expectedBySeats": 5,
+    "expectedByStrata": [
+      "civilSociety",
+      "publicOperators",
+      "regulators"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-05",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-13",
+        "legalStatus": "effective",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-14",
+        "legalStatus": "effective",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "rights-redress",
+    "label": "Direitos e contestação",
+    "expectedBySeats": 10,
+    "expectedByStrata": [
+      "affectedGroups",
+      "civilSociety",
+      "publicOperators",
+      "regulators",
+      "workers"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-03",
+        "legalStatus": "effective",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-07",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-10",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-13",
+        "legalStatus": "effective",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "liability",
+    "label": "Responsabilização",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "business",
+      "publicOperators"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-11",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "documentedProposedOnly",
+    "gap": false,
+    "fragile": true
+  },
+  {
+    "topic": "transparency",
+    "label": "Transparência e registro",
+    "expectedBySeats": 4,
+    "expectedByStrata": [
+      "affectedGroups",
+      "civilSociety"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-03",
+        "legalStatus": "effective",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-10",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-16",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-21",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "public-sector-use",
+    "label": "IA no setor público",
+    "expectedBySeats": 5,
+    "expectedByStrata": [
+      "affectedGroups",
+      "publicOperators",
+      "regulators"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-01",
+        "legalStatus": "policy",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-19",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-20",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "compute-infrastructure",
+    "label": "Infraestrutura computacional",
+    "expectedBySeats": 7,
+    "expectedByStrata": [
+      "business",
+      "infrastructure",
+      "research"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-17",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-18",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "energy-environment",
+    "label": "Energia e meio ambiente",
+    "expectedBySeats": 2,
+    "expectedByStrata": [
+      "infrastructure"
+    ],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": true,
+    "fragile": false
+  },
+  {
+    "topic": "data-governance",
+    "label": "Governança de dados",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "research"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-03",
+        "legalStatus": "effective",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-13",
+        "legalStatus": "effective",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "data-sovereignty",
+    "label": "Soberania de dados",
+    "expectedBySeats": 1,
+    "expectedByStrata": [
+      "infrastructure"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-17",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "language-culture",
+    "label": "Língua e cultura",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [
+      {
+        "componentId": "GM-18",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "workforce-skills",
+    "label": "Formação e capacitação",
+    "expectedBySeats": 2,
+    "expectedByStrata": [
+      "workers"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-01",
+        "legalStatus": "policy",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-19",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "labor-relations",
+    "label": "Trabalho",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "business",
+      "workers"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-09",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedProposedOnly",
+    "gap": false,
+    "fragile": true
+  },
+  {
+    "topic": "innovation-sandbox",
+    "label": "Inovação e sandbox",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [
+      {
+        "componentId": "GM-12",
+        "legalStatus": "proposed",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "inferredOnly",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "sme-competition",
+    "label": "Concorrência e pequenas empresas",
+    "expectedBySeats": 2,
+    "expectedByStrata": [
+      "business"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-22",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "open-source-science",
+    "label": "Ciência e modelos abertos",
+    "expectedBySeats": 1,
+    "expectedByStrata": [
+      "research"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-21",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "standards-certification",
+    "label": "Normas e certificação",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "international-alignment",
+    "label": "Alinhamento internacional",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [
+      {
+        "componentId": "GM-01",
+        "legalStatus": "policy",
+        "basis": "inferred"
+      }
+    ],
+    "coverageStrength": "inferredOnly",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "security-defense",
+    "label": "Segurança e defesa",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [
+      {
+        "componentId": "GM-01",
+        "legalStatus": "policy",
+        "basis": "inferred"
+      },
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-09",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedProposedOnly",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "info-integrity",
+    "label": "Integridade da informação",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "copyright-ip",
+    "label": "Direitos autorais",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [
+      {
+        "componentId": "GM-04",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-08",
+        "legalStatus": "proposed",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedProposedOnly",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "children-vulnerable",
+    "label": "Crianças e vulneráveis",
+    "expectedBySeats": 0,
+    "expectedByStrata": [],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "regional-inequality",
+    "label": "Desigualdade regional",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "affectedGroups",
+      "infrastructure"
+    ],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": true,
+    "fragile": false
+  },
+  {
+    "topic": "participation",
+    "label": "Participação social",
+    "expectedBySeats": 3,
+    "expectedByStrata": [
+      "civilSociety"
+    ],
+    "coveredBy": [],
+    "coverageStrength": "none",
+    "gap": true,
+    "fragile": false
+  },
+  {
+    "topic": "funding-continuity",
+    "label": "Financiamento e continuidade",
+    "expectedBySeats": 10,
+    "expectedByStrata": [
+      "business",
+      "infrastructure",
+      "publicOperators",
+      "regulators",
+      "research"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-02",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-22",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  },
+  {
+    "topic": "monitoring-learning",
+    "label": "Monitoramento e revisão",
+    "expectedBySeats": 4,
+    "expectedByStrata": [
+      "regulators",
+      "research"
+    ],
+    "coveredBy": [
+      {
+        "componentId": "GM-15",
+        "legalStatus": "policy",
+        "basis": "documented"
+      },
+      {
+        "componentId": "GM-16",
+        "legalStatus": "policy",
+        "basis": "documented"
+      }
+    ],
+    "coverageStrength": "documentedInForce",
+    "gap": false,
+    "fragile": false
+  }
+]

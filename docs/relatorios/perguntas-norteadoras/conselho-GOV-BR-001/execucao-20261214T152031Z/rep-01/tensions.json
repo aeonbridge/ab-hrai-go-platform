@@ -1,0 +1,53 @@
+[
+  {
+    "id": "T001",
+    "description": "Tese de affectedGroups (C0096-R2) contestada por 1 assento(s) de publicOperators; 0 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0096-R2"
+    ],
+    "counterClaimIds": [
+      "C0172-R3"
+    ]
+  },
+  {
+    "id": "T002",
+    "description": "Tese de research (C0099-R2) contestada por 1 assento(s) de infrastructure; 1 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0099-R2"
+    ],
+    "counterClaimIds": [
+      "C0165-R3"
+    ]
+  },
+  {
+    "id": "T003",
+    "description": "Tese de research (C0100-R2) contestada por 1 assento(s) de research; 0 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0100-R2"
+    ],
+    "counterClaimIds": [
+      "C0162-R3"
+    ]
+  },
+  {
+    "id": "T004",
+    "description": "Tese de business (C0107-R2) contestada por 1 assento(s) de civilSociety; 0 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0107-R2",
+      "C0187-R5"
+    ],
+    "counterClaimIds": [
+      "C0173-R3"
+    ]
+  },
+  {
+    "id": "T005",
+    "description": "Tese de publicOperators (C0136-R2) contestada por 1 assento(s) de affectedGroups; 0 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0136-R2"
+    ],
+    "counterClaimIds": [
+      "C0175-R3"
+    ]
+  }
+]
