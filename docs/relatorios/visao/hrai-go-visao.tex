@@ -15,7 +15,7 @@
 \titulo{Observatório HRAI-GO}
 \subtitulo{descrição metodológica e aplicação}
 \codigo{RT-VIS-03}
-\versao{17 nov. 2026}
+\versao{14 dez. 2026}
 \data{2026}
 \tipotrabalho{Relatório técnico}
 \palavraschave{Governança de inteligência artificial. Observatório regulatório. Ontologia. Deliberação humana. Critério de aceite.}
@@ -28,7 +28,7 @@
 \imprimirfolhaderostorelatorio
 
 \begin{resumorelatorio}
-O HRAI-GO (Human-centred Regulatory AI, Governance Observatory) é um observatório público de governança de inteligência artificial (IA). Seu objetivo é responder a três perguntas norteadoras: quais especificidades do Brasil em relação às demais jurisdições analisadas devem nortear um modelo de governança de IA com foco estratégico para o Brasil como nação, e não apenas uma proposta regulatória baseada em princípios e valores afins; o que está sendo considerado e não deveria; e o que não está sendo considerado e deveria. A primeira define o ângulo de análise, e as outras duas são respondidas à luz dela. Ao fim do \emph{bootstrap}, a própria plataforma entrega uma resposta inicial a cada pergunta. O observatório representa os modelos de regulação de IA do Brasil e de outras jurisdições numa ontologia com proveniência até a fonte e os compara por uma taxonomia publicada e revisada por pares, estendida e declarada. Raciocina sobre eles com regras auditáveis que nunca emitem veredicto jurídico e põe o resultado diante de pessoas, ao vivo, num processo de deliberação em que perspectivas sintéticas ampliam o que é considerado sem nunca decidir. Cada elemento que o observatório mostra pode ser clicado e responde ``o que é, de onde veio e por que está aqui''. Este relatório descreve o método e a aplicação, e serve como critério de aceite da plataforma. Ele está escrito no presente, como estado-alvo verificável, e é a referência de aceite da especificação ESP-ONT-02. O método cobre o corpus com proveniência, a extração candidata com revisão humana, a taxonomia de base com sete extensões, a correspondência entre dispositivos, a identificação das especificidades do Brasil frente às demais jurisdições, o raciocínio rastreável, as nove perguntas de competência, as afirmações com contra-evidência, a deliberação humana com o Shadow Council e o monitoramento contínuo. A aplicação descreve uma sessão pública ao vivo, o comparador Brasil $\times$ AI Act, a reação a mudanças de texto e a base de conhecimento. Os números marcados como meta não são medições; o único resultado medido é a classificação das 12 teses de um estudo comparativo externo. A plataforma está pronta quando todos os itens do checklist de aceitação estiverem marcados.
+O HRAI-GO (Human-centred Regulatory AI, Governance Observatory) é um observatório público de governança de inteligência artificial (IA). Seu objetivo é responder a três perguntas norteadoras: quais especificidades do Brasil em relação às demais jurisdições analisadas devem nortear um modelo de governança de IA com foco estratégico para o Brasil como nação, e não apenas uma proposta regulatória baseada em princípios e valores afins; o que está sendo considerado e não deveria; e o que não está sendo considerado e deveria. A primeira define o ângulo de análise, e as outras duas são respondidas à luz dela. Ao fim do \emph{bootstrap}, a própria plataforma entrega uma resposta inicial a cada pergunta. O observatório representa os modelos de regulação de IA do Brasil e de outras jurisdições numa ontologia com proveniência até a fonte e os compara por uma taxonomia publicada e revisada por pares, estendida e declarada. Raciocina sobre eles com regras auditáveis que nunca emitem veredicto jurídico e põe o resultado diante de pessoas, ao vivo, num processo de deliberação em que perspectivas sintéticas ampliam o que é considerado sem nunca decidir. Cada elemento que o observatório mostra pode ser clicado e responde ``o que é, de onde veio e por que está aqui''. Este relatório descreve o método e a aplicação, e serve como critério de aceite da plataforma. Ele está escrito no presente, como estado-alvo verificável, e é a referência de aceite da especificação ESP-ONT-02. O método cobre o corpus com proveniência, a extração candidata com revisão humana, a taxonomia de base com sete extensões, a correspondência entre dispositivos, a identificação das especificidades do Brasil frente às demais jurisdições, o raciocínio rastreável, as nove perguntas de competência, as afirmações com contra-evidência, a deliberação humana com o Shadow Council e o monitoramento contínuo. A aplicação descreve uma sessão pública ao vivo, o comparador Brasil $\times$ AI Act, a reação a mudanças de texto e a base de conhecimento. Os números marcados como meta não são medições; os resultados medidos são a classificação das 12 teses de um estudo comparativo externo e a comparação entre as oito especificidades obtidas do grafo e as três a que uma execução do conselho sintético deu mais peso, ainda por verificar. A plataforma está pronta quando todos os itens do checklist de aceitação estiverem marcados.
 \end{resumorelatorio}
 
 \pdfbookmark[0]{\listtablename}{lot}
@@ -347,6 +347,32 @@ O \emph{bootstrap} termina quando a plataforma, usada sobre o próprio corpus, p
 \end{enumerate}
 Cada item mostra o seu estado: \emph{com evidência}, \emph{contestado} ou \emph{sem evidência no corpus}. A resposta é marcada como \emph{inicial}: ela abre a deliberação com o Shadow Council e é revista a cada nova versão do corpus. Os itens só entram no relatório publicado depois de uma decisão humana registrada.
 
+\section{Especificidades do grafo e do conselho sintético}\label{sec:grafoconselho}
+Ao contrário do restante do capítulo, esta seção relata um resultado, medido em 14/12/2026. O grafo produziu oito especificidades do Brasil. O conselho sintético deu mais peso a outras três, por verificar.
+
+As oito do grafo, aprovadas pelo autor e sujeitas a mudança, são: soberania computacional com orçamento público; modelos de linguagem em português com dados nacionais; matriz elétrica majoritariamente renovável; orçamento de governança de 0,45\% do PBIA; déficit estimado de 530 mil profissionais de TIC; dados de saúde em escala no SUS; supervisão por um sistema que coordena reguladores existentes; e responsabilidade civil pelas regras do Código de Defesa do Consumidor e do Código Civil.
+
+O conselho partiu de outra lista, com 14 traços de contexto escritos no cenário GOV-BR-001. Na segunda rodada, 20 assentos sintéticos produziram 77 teses, das quais 19 na lente de vantagem. A Tabela~\ref{tab:grafoconselho} mostra os três traços mais citados. Nenhum deles está entre as oito especificidades do grafo.
+
+\begin{table}[htb]
+\caption{Traços a que o conselho sintético deu mais peso}\label{tab:grafoconselho}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{42mm} >{\raggedright\arraybackslash}p{20mm} >{\raggedright\arraybackslash}p{22mm} L}
+\toprule
+Traço & Teses que o citam (de 77) & Na lente de vantagem (de 19) & Base atual no cenário\\
+\midrule
+Controle externo e cultura de contestação & 17 & 8 & afirmação, com remissão a uma fonte do TCU por verificar\\
+Infraestrutura pública digital (gov.br e Pix) & 15 & 9 & afirmação, apoiada em pacote do mundo fictício\\
+Desigualdade regional e digital & 14 & 3 & afirmação, apoiada em pacote do mundo fictício\\
+\bottomrule
+\end{tabularx}
+\fonte{Elaborado pelos autores (2026), a partir da execução 20261214T174641Z-curador-det.}
+\end{table}
+
+Os três traços são candidatos, não especificidades. Para entrar na resposta à QN1, cada um precisa passar pelo passo M5 (seção~\ref{sec:especificidades}): evidência brasileira com fonte e ano-base, comparação com as demais jurisdições do corpus e decisão humana registrada. Até lá, nenhum item da QN2 ou da QN3 pode se apoiar neles.
+
+O resultado tem quatro limites. O conselho escolheu dentro de uma lista dada e não descobriu os traços. Três especificidades do grafo não constavam dessa lista, de modo que o conselho não as avaliou: a responsabilidade civil, o déficit de profissionais e a parcela de governança do PBIA. A contagem mede citações em uma única execução, não importância. E o crítico automático classificou 108 das 152 afirmações como além das fontes.
+
 %=====================================================================
 \chapter{Como o ``H'' é garantido}
 
@@ -386,9 +412,9 @@ Mesmo implementado por inteiro, o HRAI-GO tem limites, declarados na própria in
 
 O critério final de sucesso do HRAI-GO é responder, ainda que de forma inicial, às três perguntas norteadoras do capítulo~\ref{cap:motivacao}, com a QN1 como âncora: as especificidades do Brasil orientam o que se julga indevidamente considerado (QN2) e o que se julga ausente (QN3). Sem essa âncora, a comparação se reduz à aderência ao AI Act e a princípios compartilhados, e deixa de servir a um modelo de governança estratégico para o país.
 
-Este relatório é uma referência de aceite, não um relato de resultados. Ele descreve o HRAI-GO como a plataforma deve existir quando a especificação ESP-ONT-02 estiver implementada, e cada afirmação sobre o que a plataforma faz corresponde a um requisito e a uma verificação do checklist do apêndice~\ref{ap:checklist}.
+Este relatório é uma referência de aceite, não um relato de resultados, com exceção da seção~\ref{sec:grafoconselho}. Ele descreve o HRAI-GO como a plataforma deve existir quando a especificação ESP-ONT-02 estiver implementada, e cada afirmação sobre o que a plataforma faz corresponde a um requisito e a uma verificação do checklist do apêndice~\ref{ap:checklist}.
 
-Os números marcados como meta não são medições. O resultado já medido em 17/11/2026 é a classificação das 12 teses do estudo comparativo externo: 4 contestadas, 6 com evidência e 2 sem evidência no corpus. Mesmo implementado por inteiro, o observatório mantém os limites declarados no capítulo~\ref{cap:limites}. A plataforma está pronta quando todos os itens do checklist estiverem marcados.
+Os números marcados como meta não são medições. Há dois resultados medidos. O primeiro, de 17/11/2026, é a classificação das 12 teses do estudo comparativo externo: 4 contestadas, 6 com evidência e 2 sem evidência no corpus. O segundo, de 14/12/2026, é a comparação da seção~\ref{sec:grafoconselho}: o grafo deu oito especificidades do Brasil, e o conselho sintético deu mais peso a outras três, por verificar. Mesmo implementado por inteiro, o observatório mantém os limites declarados no capítulo~\ref{cap:limites}. A plataforma está pronta quando todos os itens do checklist estiverem marcados.
 
 % ============================================================ ELEMENTOS PÓS-TEXTUAIS
 \postextual

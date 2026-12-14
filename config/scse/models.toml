@@ -41,6 +41,7 @@ repair_attempts = 1
 "perspective.standard" = "standard"  # demais estratos
 critic = "standard"                  # crítica cruzada (provider diferente do autor)
 synthesizer = "deep"                 # descrições de tensões e próximas ações
+curator = "light"                    # agrupamento do contexto curado (--curator model)
 smoke = "light"                      # `scse models ping`
 
 # --------------------------------------------------------------- OpenRouter

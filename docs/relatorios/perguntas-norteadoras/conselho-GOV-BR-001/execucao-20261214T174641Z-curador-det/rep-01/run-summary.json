@@ -1,0 +1,17 @@
+{
+  "publicClaims": 283,
+  "activeClaims": 271,
+  "challenges": 39,
+  "withdrawn": 0,
+  "revised": 12,
+  "amendments": 75,
+  "branchClaims": 80,
+  "tensions": 1,
+  "minorityOpinions": 1,
+  "evidenceRequests": 10,
+  "insufficientGrounding": 0,
+  "tensionStratumPairs": [
+    "research<-infrastructure"
+  ],
+  "stoppedReason": null
+}

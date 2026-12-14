@@ -1,4 +1,4 @@
-> Cópia em Markdown do roteiro da palestra de 17/12 (Claude Doc "HRAI-GO: governança de IA para o Brasil como nação (apresentação, 17/12)", versão de 12/12/2026). **Correção desta cópia (14/12/2026):** o Doc ainda diz 24 perguntas, 20 especulativas, e que a rodada de soberania computacional falhou; aqui estão os números certos, 31 e 27. O deck no Google Slides tem o mesmo erro (ver `README.md`).
+> Cópia em Markdown do roteiro da palestra de 17/12 (Claude Doc "HRAI-GO: governança de IA para o Brasil como nação (apresentação, 17/12)", versão de 12/12/2026). **Correção desta cópia (14/12/2026):** o Doc ainda diz 24 perguntas, 20 especulativas, e que a rodada de soberania computacional falhou; aqui estão os números certos, 31 e 27. O deck no Google Slides tem o mesmo erro; a lista do que mudar está em `slides-mudancas.md`. **Atualização do conselho (14/12/2026, tarde):** o slide 9 usa a execução completa do GOV-BR-001 (`../conselho-GOV-BR-001/README.md`), não o piloto nem o ensaio com 14 participantes.
 
 # HRAI-GO: governança de IA para o Brasil como nação
 
@@ -9,7 +9,7 @@ Dec 12, 2026 · @Jefferson Cunha
 Apresentação final da disciplina Ética em Inteligência Artificial (CIn-UFPE), 15 minutos, sobre a plataforma HRAI-GO e o que ela responde às três perguntas norteadoras do relatório técnico RT-VIS-03.
 
 - **Público:** professor e turma da disciplina; supõe familiaridade com ética de IA, não com ontologias nem com o PL 2338/2023.
-- **Formato:** 10 slides, cerca de 90 segundos cada; tempos indicados por slide.
+- **Formato:** 10 slides em 14 minutos; tempos indicados por slide. Os tempos são estimados: ninguém cronometrou a fala ainda.
 - **Fonte dos números:** o relatório de resposta inicial do repositório (aprovado pelo autor, D-11, sujeito a mudança). Não reconferi PBIA, EPE ou o texto do Senado nas fontes primárias.
 - **Polis:** contexto criado em 12/12 com o escopo do HRAI-GO e o relatório QN como recurso; as perguntas especulativas vêm da lente "E se?". São geradas por modelo, não por pessoas.
 - **Estrutura:** segue a proposta original da disciplina (o que fiz, ontologia base, perguntas BR x outras jurisdições, Shadow Council com decisão humana).
@@ -28,14 +28,14 @@ Os três números que sustentam a tese, todos do relatório QN:
 | --- | --- | --- |
 | 1. Problema | Por que não basta copiar princípios? | 1,5 min |
 | 2. Método | Como comparar jurisdições sem usar o AI Act como régua? | 3 min |
-| 3. Resultados | O que o grafo responde a QN1, QN2 e QN3? | 4,5 min |
-| 4. E se? | O que a resposta inicial ainda não viu? | 3 min |
-| 5. Shadow Council | Onde a máquina para e a decisão humana começa? | 2 min |
-| 6. Fechamento | O que muda para o Brasil e para a ética de IA? | 1 min |
+| 3. Resultados | O que o grafo responde a QN1, QN2 e QN3? | 4 min |
+| 4. E se? | O que a resposta inicial ainda não viu? | 1,5 min |
+| 5. Conselho sintético | O que muda quando modelos se contestam, e onde começa a decisão humana? | 2,5 min |
+| 6. Fechamento | O que muda para o Brasil e para a ética de IA? | 1,5 min |
 
 ## Roteiro slide a slide
 
-Dez slides em 14 minutos, com 1 minuto de folga para perguntas no meio.
+Dez slides em 14 minutos, com 1 minuto de folga. Se atrasar, corte o slide 4 para uma frase e deixe só duas perguntas no slide 8.
 
 1. **Título (0:30).** Na tela: "HRAI-GO: governança de IA para o Brasil como nação", nome, disciplina.
    - Fala: "Vou mostrar uma plataforma que tenta responder uma pergunta simples: o que o Brasil tem de específico que um marco de IA deveria levar em conta?"
@@ -49,19 +49,24 @@ Dez slides em 14 minutos, com 1 minuto de folga para perguntas no meio.
 4. **Ontologia base (1:30).** Na tela: diagrama simples, instrumento → artigo → obrigação → capacidade exigida; as 3 QN ligadas às perguntas de competência.
    - A ontologia permite comparar sem tomar nenhum país como régua: cada valor comparado aponta a fonte, ou diz "não codificado".
    - Regra de leitura: todo item de QN2 e QN3 precisa citar a especificidade de QN1 em que se apoia.
-5. **QN1, especificidades (1:30).** Na tela: as 8 especificidades em 3 grupos: exclusivas do Brasil (soberania computacional, LLM em português, responsabilidade via CDC), de contexto (matriz 88,2% (2024) renovável, déficit de TIC, SUS, orçamento de governança), de intensidade (SIA coordenando reguladores).
+5. **QN1, especificidades (1:20).** Na tela: as 8 especificidades em 3 grupos: exclusivas do Brasil (soberania computacional, LLM em português, responsabilidade via CDC), de contexto (matriz 88,2% (2024) renovável, déficit de TIC, SUS, orçamento de governança), de intensidade (SIA coordenando reguladores).
    - Diga logo: a maior parte das comparações aparece como "não codificado". É um limite do corpus, não uma conclusão.
-6. **QN2, considerado e não deveria (1:30).** Na tela: dois cartões. Avaliação de impacto obrigatória (art. 25) × déficit de 530 mil profissionais. Fiscalização e acreditação (arts. 34 e 49) × 0,45% do PBIA.
+6. **QN2, considerado e não deveria (1:20).** Na tela: dois cartões. Avaliação de impacto obrigatória (art. 25) × déficit de 530 mil profissionais. Fiscalização e acreditação (arts. 34 e 49) × 0,45% do PBIA.
    - O ponto ético: uma obrigação que não pode ser fiscalizada vira papel, e o custo recai sobre quem não consegue contratar consultoria.
-7. **QN3, não considerado e deveria (1:30).** Na tela: SIA sem fonte estável de financiamento; treino de modelos com dados do SUS sem regra específica.
+7. **QN3, não considerado e deveria (1:20).** Na tela: SIA sem fonte estável de financiamento; treino de modelos com dados do SUS sem regra específica.
    - O SUS é ao mesmo tempo o maior ativo de dados de saúde do país e a maior exposição de dados sensíveis em uso estatal.
    - Transição: "Até aqui é o que o grafo responde. Agora, o que ele ainda não perguntou."
-8. **E se? (2:00).** Na tela: 3 a 4 perguntas especulativas do Polis, escolhidas na seção de verificação abaixo, cada uma ligada à QN que tensiona.
+8. **E se? (1:30).** Na tela: 31 perguntas, 27 especulativas, 0 respondentes; 3 a 4 perguntas especulativas do Polis, escolhidas na seção de verificação abaixo, cada uma ligada à QN que tensiona.
    - Explique a lente: perguntas "e se?" geradas para alta divergência, não respostas.
    - Feche com a pergunta que mais incomoda a resposta inicial.
-9. **Shadow Council e decisão humana (1:30).** Na tela: conselho de agentes com papéis diferentes → divergências → registro de decisão humana.
-   - O conselho propõe e discorda; a pessoa decide e a decisão fica registrada (D-11 é exemplo).
-   - Diga que o ensaio rodou com 14 participantes fictícios e que o ensaio com pessoas reais está pendente.
+9. **Conselho sintético e decisão humana (2:30).** Na tela: a sala 3D de `../apresentacao-polis/` (seção "Vinte assentos em oito estratos"), depois três números: 39 contestações, 12 teses revistas, 108 de 152 afirmações além das fontes.
+   - Deixe a sala rodar uns 15 segundos: "Vinte assentos sintéticos, quatro provedores, sete rodadas. Entre as rodadas, o motor recolhe as respostas e manda o contexto da próxima."
+   - **O que a contestação mudou:** um assento propôs o gov.br como canal único de contestação. Outros lembraram quem não tem acesso digital. Ele refez: o gov.br vira o protocolo, não a porta. Foram 12 teses revistas depois de contestadas.
+   - **A frase do slide:** "O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar." São controle externo e cultura de contestação, gov.br e Pix, e desigualdade regional. O conselho escolheu entre 14 traços que eu pus no cenário; não descobriu estes três.
+   - **O que mexe na nossa resposta:** dois assentos aceitaram que a matriz renovável, sozinha, não é vantagem brasileira, porque outros países podem replicar. Isso questiona um item da QN1 que eu aprovei.
+   - **A proposta mais apoiada:** contestação presencial, por telefone e em linguagem simples onde o acesso digital é desigual (6 de 20 assentos, de 3 provedores).
+   - **O freio:** outro modelo auditou as afirmações e achou que 108 de 152, sete em cada dez, vão além das fontes. "Por isso o conselho propõe e eu decido, e a decisão fica registrada."
+   - Diga que os assentos e os números do mundo são fictícios, que houve uma réplica só e que o ensaio com pessoas reais está pendente.
 10. **Limites e fechamento (1:30).** Na tela: três limites ("não codificado", corpus desigual, simulação ≠ consulta) e a tese em uma frase.
     - Frase final: "Governança ética de IA não é só escolher bons princípios. É garantir que exista quem os cumpra."
 
@@ -123,12 +128,18 @@ Numa disciplina de ética, professor e turma vai atacar o método antes dos resu
 - **O corpus é desigual.** Para China há só as medidas de IA generativa e fontes secundárias; os textos chineses faltantes estão em aberto (D-12). Planos de investimento dos EUA, Reino Unido e UE não estão no corpus.
 - **A régua implícita volta pela porta dos fundos.** A regra de leitura proíbe usar o AI Act como régua, mas QN2.1 compara o art. 25 com o art. 27 do AI Act. Defenda: a comparação mostra uma importação, não um padrão a seguir.
 - **O limiar de 5% é decisão do autor.** O 0,45% só parece pequeno contra um limiar escolhido por você (D-09). Tenha a justificativa pronta ou apresente como hipótese.
-- **Ensaio simulado não é consulta pública.** O Shadow Council rodou com 14 participantes fictícios; o ensaio com pessoas reais e o DecisionRecord humano (V-20 a V-22) estão pendentes.
+- **Conselho simulado não é consulta pública.** Rodou com 20 assentos gerados por modelos; o ensaio com pessoas reais e o DecisionRecord humano (V-20 a V-22) estão pendentes.
 - **Perguntas geradas por modelo herdam o viés do modelo.** O Polis amplia o espaço de perguntas, mas os arquétipos e a lente especulativa refletem o modelo que os gera. Elas servem para levantar hipóteses, não para validá-las.
 - **QN3 está limitada.** A cobertura (PC4) depende do escopo de cobertura ainda não aprovado (D-10, P-03); os dois itens de QN3 são leitura do autor sobre o grafo, não detecção automática.
+
+- **Modelos que se contestam também cedem fácil.** 12 de 12 teses contestadas na R3 foram revistas. Pode ser deliberação, pode ser complacência; com uma réplica não dá para separar.
+- **O crítico é modelo.** Ele acha que 71% das afirmações extrapolam as fontes, mas ninguém conferiu esses veredictos à mão.
 
 **Perguntas prováveis da turma, com resposta curta:**
 
 1. "Por que não usar o AI Act como referência, se é o marco mais completo?" Porque completude não é aderência; a pergunta é o que cabe na capacidade brasileira.
 2. "Quem decide o que entra na resposta?" O autor, com registro de decisão (D-11); a plataforma propõe, a pessoa decide, e a decisão fica rastreável.
 3. "Isso não é só uma opinião com grafo em volta?" Cada item de QN2 e QN3 cita a especificidade e o artigo em que se apoia; dá para discordar de um item apontando a aresta do grafo.
+4. "Quanto custa rodar esse conselho?" A execução completa custou US$ 11,89 no OpenRouter, para 129 chamadas. Resumir o contexto entre rodadas encolheu o que cada assento lê em cerca de 40%, mas o total ficou acima dos US$ 9,4 previstos, porque 44% da conta é o que os modelos escrevem e raciocinam.
+5. "As três do conselho entram na QN1?" Ainda não. Falta fonte real, comparação com as outras jurisdições e decisão registrada. Dois dos três traços se apoiam em dados do mundo fictício do cenário.
+6. "Se rodar de novo, dá a mesma coisa?" Não sei. Frente ao piloto incompleto, 20 das 28 propostas reapareceram, com os mesmos modelos. Falta replicar.

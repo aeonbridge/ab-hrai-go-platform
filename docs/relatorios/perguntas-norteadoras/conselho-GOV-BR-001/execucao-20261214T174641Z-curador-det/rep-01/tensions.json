@@ -1,0 +1,13 @@
+[
+  {
+    "id": "T001",
+    "description": "Tese de research (C0205-R4) contestada por 1 assento(s) de infrastructure; 0 apoio(s) sintético(s).",
+    "supportingClaimIds": [
+      "C0205-R4",
+      "C0260-R5"
+    ],
+    "counterClaimIds": [
+      "C0244-R5"
+    ]
+  }
+]

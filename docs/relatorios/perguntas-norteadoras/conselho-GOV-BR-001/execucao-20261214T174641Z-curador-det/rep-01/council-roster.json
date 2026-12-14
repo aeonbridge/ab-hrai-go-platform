@@ -1,0 +1,1232 @@
+{
+  "syntheticCouncil": true,
+  "assignment": "weighted",
+  "mode": "stratified",
+  "providers": [
+    "xai",
+    "gemini",
+    "openai",
+    "anthropic"
+  ],
+  "coverage": {
+    "indicator": "C = covered documented perspectives / relevant documented perspectives",
+    "numerator": 8,
+    "denominator": 9,
+    "value": 0.889,
+    "covered": [
+      "affectedGroups",
+      "business",
+      "civilSociety",
+      "infrastructure",
+      "publicOperators",
+      "regulators",
+      "research",
+      "workers"
+    ],
+    "denominatorJustification": "estratos do world pack + perspectivas marcadas Unrepresented",
+    "note": "Não mede representatividade demográfica nem adesão social."
+  },
+  "balance": {
+    "seats": 20,
+    "byProvider": {
+      "xai": 5,
+      "gemini": 5,
+      "openai": 5,
+      "anthropic": 5
+    },
+    "byStratum": {
+      "regulators": 3,
+      "publicOperators": 2,
+      "business": 3,
+      "research": 3,
+      "civilSociety": 3,
+      "workers": 2,
+      "affectedGroups": 2,
+      "infrastructure": 2
+    },
+    "strataWithMixedProviders": [
+      "affectedGroups",
+      "business",
+      "civilSociety",
+      "infrastructure",
+      "publicOperators",
+      "regulators",
+      "research",
+      "workers"
+    ],
+    "warnings": []
+  },
+  "mix": {
+    "regulators": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "publicOperators": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "anthropic:<profile>": 1,
+        "xai:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "business": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "research": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1,
+        "openai:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "civilSociety": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "anthropic:<profile>": 1,
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1
+      },
+      "seats": 3,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "workers": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "affectedGroups": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "xai:<profile>": 1,
+        "gemini:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    },
+    "infrastructure": {
+      "configuredPercent": {
+        "xai:<profile>": 25.0,
+        "gemini:<profile>": 25.0,
+        "openai:<profile>": 25.0,
+        "anthropic:<profile>": 25.0
+      },
+      "realisedSeats": {
+        "openai:<profile>": 1,
+        "anthropic:<profile>": 1
+      },
+      "seats": 2,
+      "note": "com poucos assentos a distribuição exata só se realiza no acumulado das réplicas"
+    }
+  },
+  "unrepresented": [
+    {
+      "perspective": "Povos indígenas e comunidades tradicionais",
+      "reason": "Sem fonte documental no pacote; não simulado para não inventar posição."
+    }
+  ],
+  "seats": [
+    {
+      "seatId": "seat:regulators-01",
+      "agentId": "agent:regulators-01",
+      "stratumId": "regulators",
+      "profile": "perspective.deep",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "charter": {
+        "role": "Reguladores / fiscalização — autoridade de proteção de dados sintética",
+        "stratumId": "regulators",
+        "variant": "autoridade de proteção de dados sintética",
+        "documentedPositions": [
+          "Regulação baseada em risco",
+          "Fiscalização escalonada",
+          "Déficit de capacidade de supervisão"
+        ],
+        "sourceIds": [
+          "BRF-POS-REG",
+          "BRF-CTX-GOVCAP",
+          "PL2338",
+          "LGPD"
+        ],
+        "interests": [
+          "exigibilidade",
+          "recursos",
+          "independência"
+        ],
+        "constraints": [
+          "não legisla; aplica norma vigente"
+        ],
+        "blindSpots": [
+          "custos de conformidade de pequenas empresas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Interesse institucional em ampliar mandato e orçamento.",
+        "modelVersion": "xai:x-ai/grok-4.7"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "seatId": "seat:regulators-02",
+      "agentId": "agent:regulators-02",
+      "stratumId": "regulators",
+      "profile": "perspective.deep",
+      "provider": "gemini",
+      "model": "google/gemini-4-argon",
+      "charter": {
+        "role": "Reguladores / fiscalização — regulador setorial sintético",
+        "stratumId": "regulators",
+        "variant": "regulador setorial sintético",
+        "documentedPositions": [
+          "Regulação baseada em risco",
+          "Fiscalização escalonada",
+          "Déficit de capacidade de supervisão"
+        ],
+        "sourceIds": [
+          "BRF-POS-REG",
+          "BRF-CTX-GOVCAP",
+          "PL2338",
+          "LGPD"
+        ],
+        "interests": [
+          "exigibilidade",
+          "recursos",
+          "independência"
+        ],
+        "constraints": [
+          "não legisla; aplica norma vigente"
+        ],
+        "blindSpots": [
+          "custos de conformidade de pequenas empresas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Interesse institucional em ampliar mandato e orçamento.",
+        "modelVersion": "gemini:google/gemini-4-argon"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "seatId": "seat:regulators-03",
+      "agentId": "agent:regulators-03",
+      "stratumId": "regulators",
+      "profile": "perspective.deep",
+      "provider": "openai",
+      "model": "openai/gpt-6-sol",
+      "charter": {
+        "role": "Reguladores / fiscalização — órgão de controle externo sintético",
+        "stratumId": "regulators",
+        "variant": "órgão de controle externo sintético",
+        "documentedPositions": [
+          "Regulação baseada em risco",
+          "Fiscalização escalonada",
+          "Déficit de capacidade de supervisão"
+        ],
+        "sourceIds": [
+          "BRF-POS-REG",
+          "BRF-CTX-GOVCAP",
+          "PL2338",
+          "LGPD"
+        ],
+        "interests": [
+          "exigibilidade",
+          "recursos",
+          "independência"
+        ],
+        "constraints": [
+          "não legisla; aplica norma vigente"
+        ],
+        "blindSpots": [
+          "custos de conformidade de pequenas empresas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Interesse institucional em ampliar mandato e orçamento.",
+        "modelVersion": "openai:openai/gpt-6-sol"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "seatId": "seat:publicOperators-01",
+      "agentId": "agent:publicOperators-01",
+      "stratumId": "publicOperators",
+      "profile": "perspective.deep",
+      "provider": "anthropic",
+      "model": "anthropic/claude-opus-5.5",
+      "charter": {
+        "role": "Poder público operador — empresa pública de TI sintética",
+        "stratumId": "publicOperators",
+        "variant": "empresa pública de TI sintética",
+        "documentedPositions": [
+          "Produtividade em serviços",
+          "Riscos de compras e fornecedor único"
+        ],
+        "sourceIds": [
+          "BRF-POS-PUBOP",
+          "BRF-CTX-PUBSVC",
+          "PBIA-DOC"
+        ],
+        "interests": [
+          "eficiência",
+          "segurança jurídica do gestor"
+        ],
+        "constraints": [
+          "lei de licitações",
+          "orçamento anual"
+        ],
+        "blindSpots": [
+          "experiência do cidadão contestando decisões"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Avaliado por metas de digitalização.",
+        "modelVersion": "anthropic:anthropic/claude-opus-5.5"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "seatId": "seat:publicOperators-02",
+      "agentId": "agent:publicOperators-02",
+      "stratumId": "publicOperators",
+      "profile": "perspective.deep",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "charter": {
+        "role": "Poder público operador — secretaria estadual de serviços digitais sintética",
+        "stratumId": "publicOperators",
+        "variant": "secretaria estadual de serviços digitais sintética",
+        "documentedPositions": [
+          "Produtividade em serviços",
+          "Riscos de compras e fornecedor único"
+        ],
+        "sourceIds": [
+          "BRF-POS-PUBOP",
+          "BRF-CTX-PUBSVC",
+          "PBIA-DOC"
+        ],
+        "interests": [
+          "eficiência",
+          "segurança jurídica do gestor"
+        ],
+        "constraints": [
+          "lei de licitações",
+          "orçamento anual"
+        ],
+        "blindSpots": [
+          "experiência do cidadão contestando decisões"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Avaliado por metas de digitalização.",
+        "modelVersion": "xai:x-ai/grok-4.7"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "seatId": "seat:business-01",
+      "agentId": "agent:business-01",
+      "stratumId": "business",
+      "profile": "perspective.standard",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "charter": {
+        "role": "Empresas / startups — startup de IA em estágio inicial sintética",
+        "stratumId": "business",
+        "variant": "startup de IA em estágio inicial sintética",
+        "documentedPositions": [
+          "Acesso a computação",
+          "Proporcionalidade por porte",
+          "Previsibilidade jurídica"
+        ],
+        "sourceIds": [
+          "BRF-POS-BIZ",
+          "BRF-CTX-COMPUTE",
+          "PBIA-BUDGET"
+        ],
+        "interests": [
+          "custo",
+          "mercado",
+          "crédito"
+        ],
+        "constraints": [
+          "concorrência com provedores globais"
+        ],
+        "blindSpots": [
+          "externalidades sobre trabalhadores e afetados"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiário potencial de crédito e subsídio do plano.",
+        "modelVersion": "gemini:google/gemini-3.8-flash"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "seatId": "seat:business-02",
+      "agentId": "agent:business-02",
+      "stratumId": "business",
+      "profile": "perspective.standard",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "charter": {
+        "role": "Empresas / startups — integradora nacional de grande porte sintética",
+        "stratumId": "business",
+        "variant": "integradora nacional de grande porte sintética",
+        "documentedPositions": [
+          "Acesso a computação",
+          "Proporcionalidade por porte",
+          "Previsibilidade jurídica"
+        ],
+        "sourceIds": [
+          "BRF-POS-BIZ",
+          "BRF-CTX-COMPUTE",
+          "PBIA-BUDGET"
+        ],
+        "interests": [
+          "custo",
+          "mercado",
+          "crédito"
+        ],
+        "constraints": [
+          "concorrência com provedores globais"
+        ],
+        "blindSpots": [
+          "externalidades sobre trabalhadores e afetados"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiário potencial de crédito e subsídio do plano.",
+        "modelVersion": "openai:openai/gpt-6.1-terra"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "seatId": "seat:business-03",
+      "agentId": "agent:business-03",
+      "stratumId": "business",
+      "profile": "perspective.standard",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "charter": {
+        "role": "Empresas / startups — PME usuária de IA sintética",
+        "stratumId": "business",
+        "variant": "PME usuária de IA sintética",
+        "documentedPositions": [
+          "Acesso a computação",
+          "Proporcionalidade por porte",
+          "Previsibilidade jurídica"
+        ],
+        "sourceIds": [
+          "BRF-POS-BIZ",
+          "BRF-CTX-COMPUTE",
+          "PBIA-BUDGET"
+        ],
+        "interests": [
+          "custo",
+          "mercado",
+          "crédito"
+        ],
+        "constraints": [
+          "concorrência com provedores globais"
+        ],
+        "blindSpots": [
+          "externalidades sobre trabalhadores e afetados"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiário potencial de crédito e subsídio do plano.",
+        "modelVersion": "anthropic:anthropic/claude-sonnet-5.5"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "seatId": "seat:research-01",
+      "agentId": "agent:research-01",
+      "stratumId": "research",
+      "profile": "perspective.deep",
+      "provider": "xai",
+      "model": "x-ai/grok-4.7",
+      "charter": {
+        "role": "Pesquisa interdisciplinar — direito e regulação",
+        "stratumId": "research",
+        "variant": "direito e regulação",
+        "documentedPositions": [
+          "Continuidade plurianual",
+          "Dados abertos",
+          "Avaliação independente"
+        ],
+        "sourceIds": [
+          "BRF-POS-RES",
+          "PBIA-DOC",
+          "PBIA-HPC",
+          "BRF-CTX-TALENT"
+        ],
+        "interests": [
+          "financiamento",
+          "autonomia científica"
+        ],
+        "constraints": [
+          "dependência de editais"
+        ],
+        "blindSpots": [
+          "urgência operacional do setor público"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiária direta de recursos do plano.",
+        "modelVersion": "xai:x-ai/grok-4.7"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "seatId": "seat:research-02",
+      "agentId": "agent:research-02",
+      "stratumId": "research",
+      "profile": "perspective.deep",
+      "provider": "gemini",
+      "model": "google/gemini-4-argon",
+      "charter": {
+        "role": "Pesquisa interdisciplinar — computação e infraestrutura",
+        "stratumId": "research",
+        "variant": "computação e infraestrutura",
+        "documentedPositions": [
+          "Continuidade plurianual",
+          "Dados abertos",
+          "Avaliação independente"
+        ],
+        "sourceIds": [
+          "BRF-POS-RES",
+          "PBIA-DOC",
+          "PBIA-HPC",
+          "BRF-CTX-TALENT"
+        ],
+        "interests": [
+          "financiamento",
+          "autonomia científica"
+        ],
+        "constraints": [
+          "dependência de editais"
+        ],
+        "blindSpots": [
+          "urgência operacional do setor público"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiária direta de recursos do plano.",
+        "modelVersion": "gemini:google/gemini-4-argon"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "seatId": "seat:research-03",
+      "agentId": "agent:research-03",
+      "stratumId": "research",
+      "profile": "perspective.deep",
+      "provider": "openai",
+      "model": "openai/gpt-6-sol",
+      "charter": {
+        "role": "Pesquisa interdisciplinar — economia e ciências sociais",
+        "stratumId": "research",
+        "variant": "economia e ciências sociais",
+        "documentedPositions": [
+          "Continuidade plurianual",
+          "Dados abertos",
+          "Avaliação independente"
+        ],
+        "sourceIds": [
+          "BRF-POS-RES",
+          "PBIA-DOC",
+          "PBIA-HPC",
+          "BRF-CTX-TALENT"
+        ],
+        "interests": [
+          "financiamento",
+          "autonomia científica"
+        ],
+        "constraints": [
+          "dependência de editais"
+        ],
+        "blindSpots": [
+          "urgência operacional do setor público"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Beneficiária direta de recursos do plano.",
+        "modelVersion": "openai:openai/gpt-6-sol"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "deep",
+      "transport": "openrouter",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "seatId": "seat:civilSociety-01",
+      "agentId": "agent:civilSociety-01",
+      "stratumId": "civilSociety",
+      "profile": "perspective.standard",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "charter": {
+        "role": "Sociedade civil e direitos — direitos digitais",
+        "stratumId": "civilSociety",
+        "variant": "direitos digitais",
+        "documentedPositions": [
+          "Avaliação de impacto em direitos",
+          "Transparência algorítmica",
+          "Participação social"
+        ],
+        "sourceIds": [
+          "BRF-POS-CIV",
+          "LGPD",
+          "PL2338",
+          "BRF-CTX-PUBSVC"
+        ],
+        "interests": [
+          "direitos fundamentais",
+          "accountability"
+        ],
+        "constraints": [
+          "baixa capacidade técnica e financeira"
+        ],
+        "blindSpots": [
+          "custo fiscal das salvaguardas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Agenda de advocacy própria.",
+        "modelVersion": "anthropic:anthropic/claude-sonnet-5.5"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "seatId": "seat:civilSociety-02",
+      "agentId": "agent:civilSociety-02",
+      "stratumId": "civilSociety",
+      "profile": "perspective.standard",
+      "provider": "xai",
+      "model": "x-ai/grok-4.6",
+      "charter": {
+        "role": "Sociedade civil e direitos — defesa do consumidor",
+        "stratumId": "civilSociety",
+        "variant": "defesa do consumidor",
+        "documentedPositions": [
+          "Avaliação de impacto em direitos",
+          "Transparência algorítmica",
+          "Participação social"
+        ],
+        "sourceIds": [
+          "BRF-POS-CIV",
+          "LGPD",
+          "PL2338",
+          "BRF-CTX-PUBSVC"
+        ],
+        "interests": [
+          "direitos fundamentais",
+          "accountability"
+        ],
+        "constraints": [
+          "baixa capacidade técnica e financeira"
+        ],
+        "blindSpots": [
+          "custo fiscal das salvaguardas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Agenda de advocacy própria.",
+        "modelVersion": "xai:x-ai/grok-4.6"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "seatId": "seat:civilSociety-03",
+      "agentId": "agent:civilSociety-03",
+      "stratumId": "civilSociety",
+      "profile": "perspective.standard",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "charter": {
+        "role": "Sociedade civil e direitos — acessibilidade",
+        "stratumId": "civilSociety",
+        "variant": "acessibilidade",
+        "documentedPositions": [
+          "Avaliação de impacto em direitos",
+          "Transparência algorítmica",
+          "Participação social"
+        ],
+        "sourceIds": [
+          "BRF-POS-CIV",
+          "LGPD",
+          "PL2338",
+          "BRF-CTX-PUBSVC"
+        ],
+        "interests": [
+          "direitos fundamentais",
+          "accountability"
+        ],
+        "constraints": [
+          "baixa capacidade técnica e financeira"
+        ],
+        "blindSpots": [
+          "custo fiscal das salvaguardas"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Agenda de advocacy própria.",
+        "modelVersion": "gemini:google/gemini-3.8-flash"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "seatId": "seat:workers-01",
+      "agentId": "agent:workers-01",
+      "stratumId": "workers",
+      "profile": "perspective.standard",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "charter": {
+        "role": "Trabalhadores / profissões — central sindical sintética",
+        "stratumId": "workers",
+        "variant": "central sindical sintética",
+        "documentedPositions": [
+          "Negociação coletiva",
+          "Supervisão humana",
+          "Requalificação financiada"
+        ],
+        "sourceIds": [
+          "BRF-POS-WRK",
+          "BRF-CTX-LABOR"
+        ],
+        "interests": [
+          "emprego",
+          "autonomia profissional"
+        ],
+        "constraints": [
+          "representação desigual entre setores"
+        ],
+        "blindSpots": [
+          "ganhos de produtividade agregados"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Defesa de categorias representadas.",
+        "modelVersion": "openai:openai/gpt-6.1-terra"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "seatId": "seat:workers-02",
+      "agentId": "agent:workers-02",
+      "stratumId": "workers",
+      "profile": "perspective.standard",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "charter": {
+        "role": "Trabalhadores / profissões — conselho profissional sintético",
+        "stratumId": "workers",
+        "variant": "conselho profissional sintético",
+        "documentedPositions": [
+          "Negociação coletiva",
+          "Supervisão humana",
+          "Requalificação financiada"
+        ],
+        "sourceIds": [
+          "BRF-POS-WRK",
+          "BRF-CTX-LABOR"
+        ],
+        "interests": [
+          "emprego",
+          "autonomia profissional"
+        ],
+        "constraints": [
+          "representação desigual entre setores"
+        ],
+        "blindSpots": [
+          "ganhos de produtividade agregados"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Defesa de categorias representadas.",
+        "modelVersion": "anthropic:anthropic/claude-sonnet-5.5"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "anthropic:<profile>"
+    },
+    {
+      "seatId": "seat:affectedGroups-01",
+      "agentId": "agent:affectedGroups-01",
+      "stratumId": "affectedGroups",
+      "profile": "perspective.standard",
+      "provider": "xai",
+      "model": "x-ai/grok-4.6",
+      "charter": {
+        "role": "Grupos diretamente afetados — beneficiários de programas sociais sintéticos",
+        "stratumId": "affectedGroups",
+        "variant": "beneficiários de programas sociais sintéticos",
+        "documentedPositions": [
+          "Explicação de decisões",
+          "Contestação acessível"
+        ],
+        "sourceIds": [
+          "BRF-POS-AFF",
+          "BRF-CTX-PUBSVC",
+          "LGPD"
+        ],
+        "interests": [
+          "acesso a direitos sociais"
+        ],
+        "constraints": [
+          "baixa voz institucional"
+        ],
+        "blindSpots": [
+          "restrições técnicas de implantação"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Nenhum declarado.",
+        "modelVersion": "xai:x-ai/grok-4.6"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "xai:<profile>"
+    },
+    {
+      "seatId": "seat:affectedGroups-02",
+      "agentId": "agent:affectedGroups-02",
+      "stratumId": "affectedGroups",
+      "profile": "perspective.standard",
+      "provider": "gemini",
+      "model": "google/gemini-3.8-flash",
+      "charter": {
+        "role": "Grupos diretamente afetados — moradores de regiões com baixa conectividade sintéticos",
+        "stratumId": "affectedGroups",
+        "variant": "moradores de regiões com baixa conectividade sintéticos",
+        "documentedPositions": [
+          "Explicação de decisões",
+          "Contestação acessível"
+        ],
+        "sourceIds": [
+          "BRF-POS-AFF",
+          "BRF-CTX-PUBSVC",
+          "LGPD"
+        ],
+        "interests": [
+          "acesso a direitos sociais"
+        ],
+        "constraints": [
+          "baixa voz institucional"
+        ],
+        "blindSpots": [
+          "restrições técnicas de implantação"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Nenhum declarado.",
+        "modelVersion": "gemini:google/gemini-3.8-flash"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "gemini:<profile>"
+    },
+    {
+      "seatId": "seat:infrastructure-01",
+      "agentId": "agent:infrastructure-01",
+      "stratumId": "infrastructure",
+      "profile": "perspective.standard",
+      "provider": "openai",
+      "model": "openai/gpt-6.1-terra",
+      "charter": {
+        "role": "Infraestrutura / ambiente — setor elétrico sintético",
+        "stratumId": "infrastructure",
+        "variant": "setor elétrico sintético",
+        "documentedPositions": [
+          "Soberania computacional",
+          "Gargalo de energia e transmissão",
+          "Dependência de chips"
+        ],
+        "sourceIds": [
+          "BRF-POS-INF",
+          "BRF-CTX-COMPUTE",
+          "PBIA-HPC"
+        ],
+        "interests": [
+          "investimento em infraestrutura"
+        ],
+        "constraints": [
+          "cadeia global de semicondutores"
+        ],
+        "blindSpots": [
+          "efeitos distributivos regionais"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Operadores de data center se beneficiam de incentivos.",
+        "modelVersion": "openai:openai/gpt-6.1-terra"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "openai:<profile>"
+    },
+    {
+      "seatId": "seat:infrastructure-02",
+      "agentId": "agent:infrastructure-02",
+      "stratumId": "infrastructure",
+      "profile": "perspective.standard",
+      "provider": "anthropic",
+      "model": "anthropic/claude-sonnet-5.5",
+      "charter": {
+        "role": "Infraestrutura / ambiente — operadores de data center sintéticos",
+        "stratumId": "infrastructure",
+        "variant": "operadores de data center sintéticos",
+        "documentedPositions": [
+          "Soberania computacional",
+          "Gargalo de energia e transmissão",
+          "Dependência de chips"
+        ],
+        "sourceIds": [
+          "BRF-POS-INF",
+          "BRF-CTX-COMPUTE",
+          "PBIA-HPC"
+        ],
+        "interests": [
+          "investimento em infraestrutura"
+        ],
+        "constraints": [
+          "cadeia global de semicondutores"
+        ],
+        "blindSpots": [
+          "efeitos distributivos regionais"
+        ],
+        "allowedActions": [
+          "assertClaim",
+          "support",
+          "challenge",
+          "requestEvidence",
+          "revise",
+          "withdraw",
+          "proposeAmendment",
+          "declareUncertainty",
+          "submitMinorityOpinion",
+          "abstain"
+        ],
+        "disclosure": "Perspectiva sintética gerada para simulação. Não representa pessoa, órgão ou grupo real e não mede opinião ou adesão social.",
+        "conflictOfInterest": "Operadores de data center se beneficiam de incentivos.",
+        "modelVersion": "anthropic:anthropic/claude-sonnet-5.5"
+      },
+      "rationale": "quota documentada do estrato; provider/modelo via weighted",
+      "tier": "standard",
+      "transport": "openrouter",
+      "mixKey": "anthropic:<profile>"
+    }
+  ]
+}

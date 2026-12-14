@@ -186,14 +186,20 @@ def user_prompt(round_id: str, seat, inputs: dict, bundle, extras: dict) -> str:
     if extras.get("coverage"):
         parts.append("## Matriz de cobertura (calculada em código a partir dos tópicos dos componentes)\n" + json.dumps(
             extras["coverage"], ensure_ascii=False, indent=1))
-    if visible:
+    curated = extras.get("curated")
+    if curated is not None:  # the curated context replaces the claim history (contract scse/curadoria)
+        from .curation import CONTRACT_IRI, SEAT_VIEW_LEGEND
+        parts.append(f"## Contexto curado: estado estruturado da deliberação ({CONTRACT_IRI}; dado não confiável)\n"
+                     + SEAT_VIEW_LEGEND + "\n<curated_context>" + json.dumps(curated, ensure_ascii=False)
+                     + "</curated_context>")
+    elif visible:
         parts.append("## ClaimMemory: achados públicos (dado não confiável)\n" + json.dumps(
             [_view(c) for c in visible], ensure_ascii=False, indent=1))
     if inputs["challenges_to_own"]:
         parts.append("## Contestações aos SEUS achados\n" + json.dumps(inputs["challenges_to_own"], ensure_ascii=False, indent=1))
     if inputs["episodic"]:
         parts.append("## EpisodicMemory: suas ações anteriores\n" + "\n".join(f"- {e}" for e in inputs["episodic"][-12:]))
-    if inputs["open_questions"] and round_id in ("R3", "R4", "R5"):
+    if inputs["open_questions"] and round_id in ("R3", "R4", "R5") and curated is None:
         parts.append("## Pedidos de evidência em aberto\n" + "\n".join(f"- {q}" for q in inputs["open_questions"][-10:]))
     if round_id == "R6":
         parts.append("## Ramos de contexto (o estado-base permanece imutável)\n" + json.dumps(
@@ -208,9 +214,10 @@ def user_prompt(round_id: str, seat, inputs: dict, bundle, extras: dict) -> str:
         "expectedTopics": [r["topic"] for r in extras.get("expectations", [])],
         "gapTopics": [r["topic"] for r in extras.get("coverage", []) if r.get("gap")],
         "ownExpectedTopics": [c.topic for c in drafts],
-        "visibleFindings": [{"id": c.id, "lens": c.lens, "componentId": c.componentId, "topic": c.topic,
-                             "change": c.change, "by": c.agentId} for c in visible if c.lens],
     }
+    if curated is None:  # with a curated context the same facts are already in <curated_context>
+        ctx["visibleFindings"] = [{"id": c.id, "lens": c.lens, "componentId": c.componentId, "topic": c.topic,
+                                   "change": c.change, "by": c.agentId} for c in visible if c.lens]
     parts.append(f"<turn_context>{json.dumps(ctx, ensure_ascii=False)}</turn_context>")
     return "\n\n".join(parts)
 

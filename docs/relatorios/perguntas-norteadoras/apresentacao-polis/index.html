@@ -140,8 +140,9 @@ ul.b li::marker{color:var(--br)}
 .stage{position:relative;min-height:clamp(320px,56vh,600px);border:1px solid var(--mu);border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,#0f1b30,#070C16 75%);touch-action:pan-y;cursor:grab}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage-msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--t3);font:400 14px/1.4 var(--mono)}
-.stage-bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;z-index:2}
+.stage-bar{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(7,12,22,.9) 45%);pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:12px;z-index:2}
 .btn{font:600 14px/1 var(--sans);color:var(--t1);background:rgba(12,21,37,.9);border:1px solid var(--br);border-radius:999px;padding:12px 16px;cursor:pointer;min-height:44px}
+.stage-bar .btn{pointer-events:auto}
 .btn:hover{background:var(--obg)}
 .evt{flex-basis:100%;font-size:13.5px;line-height:1.35;color:var(--t1);text-shadow:0 1px 4px #000;min-height:2.7em;max-width:62ch}
 .rnd{font:500 13px/1.3 var(--mono);color:var(--ofg);text-shadow:0 1px 4px #000}
@@ -369,7 +370,7 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
    <div class="c" id="seatp" aria-live="polite"><div class="k">Assento</div><p>Toque num assento ou num estrato para ver a carta: posições documentadas, interesses, pontos cegos e conflito de interesse.</p></div>
   </div>
  </div>
- <p class="muted">Cada assento é uma perspectiva sintética e não representa pessoa, órgão ou grupo real. Povos indígenas e comunidades tradicionais ficaram fora por falta de fonte documental. A cor do anel no chão indica o provedor. A animação reproduz, na ordem registrada, os eventos da execução de 14/12/2026: cada feixe é uma tese, um apoio, uma contestação, uma emenda ou uma revisão do crítico. Um assento que pisca em vermelho perdeu o turno por falta de crédito no OpenRouter.</p>
+ <p class="muted" style="max-width:none">Cada assento é uma perspectiva sintética, não uma pessoa, órgão ou grupo real. Povos indígenas e comunidades tradicionais ficaram fora por falta de fonte documental. Anel no chão: provedor. Cada feixe é um evento registrado na execução; entre as rodadas, os feixes em leque mostram o motor recolhendo a rodada e enviando o contexto da próxima. Vermelho: turno perdido.</p>
 </section>
 
 <section id="protocolo">
@@ -381,19 +382,19 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
    <div class="c crm"><div class="k">Omissão · QN3</div><p>O que o modelo deveria considerar e não considera.</p></div>
    <div class="c och"><div class="k">Excesso · QN2</div><p>O que o modelo considera e não deveria.</p></div>
    <div class="c civ"><div class="k">Vantagem · QN1</div><p>Que especificidade brasileira deveria orientar o desenho.</p></div>
-   <p class="muted">Quatro provedores por OpenRouter, cinco assentos cada. Na execução de 14/12 o teto foi US$ 9 e o custo registrado, US$ 6,07. A coluna à esquerda mostra quantos assentos responderam em cada rodada. O conselho propõe; quem decide é o autor.</p>
+   <p class="muted">Quatro provedores por OpenRouter, cinco assentos cada. Na execução de 14/12 o teto foi US$ 12 e o custo registrado, US$ 11,89. Na R4 e na R7 só fala quem foi contestado. O conselho propõe; quem decide é o autor.</p>
   </div>
  </div>
 </section>
 
 <section id="resultado">
  <div class="eb">Conselho · execução de 14/12/2026</div>
- <h2>O conselho rodou até a R7, mas só as duas primeiras rodadas estão completas</h2>
+ <h2>Sete rodadas completas: contestado, o conselho revê; só uma tensão fica aberta</h2>
  <div class="g g4" id="cons"></div>
  <div class="split" style="margin-top:22px;align-items:start">
   <div class="scroll"><table id="parttb"></table></div>
   <div class="rows">
-   <div class="c crm"><div class="k">45 turnos perdidos por crédito</div><p>Todos os turnos sem resposta foram erros HTTP 402 do OpenRouter: a conta não tinha crédito livre para as chamadas em paralelo. Nenhum caiu por recusa ou por JSON inválido. R1 e R2 são a base firme; de R4 a R7, de 1 a 5 assentos responderam.</p></div>
+   <div class="c crm"><div class="k">O contexto curado</div><p>A partir da R3, os assentos leram achados agrupados em código, com autoria, contestações e dissenso preservados, em vez do histórico inteiro. O histórico enviado encolheu cerca de 40%, mas o custo total ficou acima do previsto (US$ 9,4), porque 44% da conta é saída.</p></div>
    <p class="muted" id="runmeta"></p>
   </div>
  </div>
@@ -401,9 +402,19 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 
 <section id="lentes-conselho">
  <div class="eb">Conselho · perspectivas consolidadas por lente</div>
- <h2>Contestação acessível no serviço público é a única proposta apoiada pelos quatro provedores</h2>
+ <h2>Contestar fora do digital, onde o acesso é desigual, é a proposta mais apoiada</h2>
  <div class="g g3" id="lensc"></div>
  <p class="muted">Apoio é a contagem interna de assentos sintéticos que endossaram a proposta, nunca percentual de pessoas. GM-xx são componentes do modelo de governança do HRAI-GO.</p>
+</section>
+
+<section id="especificidades">
+ <div class="eb">De volta à QN1 · grafo e conselho</div>
+ <h2>O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar</h2>
+ <div class="g g2">
+  <div class="c och"><div class="k">Do grafo · 8, aprovadas e sujeitas a mudança</div><ul class="b"><li>Nuvem soberana e supercomputador</li><li>Modelos de linguagem em português</li><li>Matriz elétrica renovável</li><li>Governança com 0,45% do PBIA</li><li>Déficit de 530 mil profissionais de TIC</li><li>Dados do SUS em escala</li><li>SIA coordenando reguladores existentes</li><li>Responsabilidade civil pelo CDC</li></ul></div>
+  <div class="c iri"><div class="k">Do conselho · 3 candidatas, por verificar</div><ul class="b"><li><b style="color:var(--t1)">Controle externo e cultura de contestação:</b> 17 das 77 teses</li><li><b style="color:var(--t1)">gov.br e Pix como infraestrutura pública:</b> 15 das 77</li><li><b style="color:var(--t1)">Desigualdade regional e digital:</b> 14 das 77</li></ul><p style="margin-top:12px">Falta para cada uma: fonte real com ano, comparação com as outras jurisdições e decisão registrada.</p></div>
+ </div>
+ <p class="muted" style="max-width:none">O conselho escolheu entre 14 traços escritos no cenário; não descobriu estes três. Contagem de citações em uma execução, não medida de importância. CDC, déficit de TIC e 0,45% do PBIA não estavam entre os 14, então o conselho não os avaliou.</p>
 </section>
 
 <section id="propostas">
@@ -414,13 +425,13 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 
 <section id="dissenso">
  <div class="eb">Conselho · lacunas, dissenso e estresse de contexto</div>
- <h2>Três temas que ninguém no modelo cobre, e uma minoria que vê vantagem onde outros veem restrição</h2>
+ <h2>Três temas que ninguém no modelo cobre, e uma minoria que não cedeu</h2>
  <div class="g g3" id="dissc"></div>
 </section>
 
 <section id="confianca">
  <div class="eb">Conselho · por que desconfiar</div>
- <h2>Dois terços das afirmações revisadas extrapolam as fontes</h2>
+ <h2>Sete em cada dez afirmações revisadas vão além das fontes</h2>
  <div class="split" style="align-items:start">
   <div class="scroll"><table id="provtb"></table></div>
   <div class="g" id="confc" style="grid-template-columns:minmax(0,1fr)"></div>
@@ -450,11 +461,11 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
  <div class="eb">Trabalhos futuros</div>
  <h2>Cinco frentes a partir daqui</h2>
  <ol class="big">
-  <li><span><b>Executar o conselho do HRAI-GO.</b> Rodar o GOV-BR-001 com os quatro provedores e consolidar as perspectivas por lente e por estrato.</span></li>
+  <li><span><b>Replicar o conselho.</b> Rodar o GOV-BR-001 mais vezes, com e sem contexto curado, para medir o que se repete.</span></li>
   <li><span><b>Avaliar com pessoas reais.</b> Levar as perguntas especulativas a respondentes, nas rodadas V-20 a V-22.</span></li>
   <li><span><b>Usar o modo Completo.</b> Mandar às lentes cadeia de valor, território, sinais e pessoas, e preencher as localidades.</span></li>
   <li><span><b>Equilibrar o corpus.</b> Incluir os planos de investimento de UE, EUA e Reino Unido.</span></li>
-  <li><span><b>Fechar o relatório.</b> Aplicar as correções de números e registrar a decisão sobre cada pergunta “E se?”.</span></li>
+  <li><span><b>Verificar as três candidatas do conselho.</b> Controle externo, gov.br e Pix, desigualdade regional: fonte real, comparação com outras jurisdições e decisão registrada.</span></li>
  </ol>
 </section>
 
@@ -463,7 +474,7 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
  <h1>Governança ética de IA não é só escolher princípios: é garantir quem os cumpra.</h1>
  <ol class="big">
   <li><span>A resposta inicial mostra obrigações importadas sem capacidade para cumpri-las.</span></li>
-  <li><span>As perguntas “E se?” mudam o que conta como especificidade, a começar pela soberania.</span></li>
+  <li><span>O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar.</span></li>
   <li><span>Tudo o que veio do Polis e do conselho é hipótese gerada por modelo.</span></li>
   <li><span>O próximo passo é ouvir pessoas reais e fechar as lacunas do corpus.</span></li>
  </ol>

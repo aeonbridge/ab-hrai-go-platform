@@ -55,39 +55,39 @@ $("eses").innerHTML=eses.map(([q,t])=>`<div class="row iri"><span class="l">${es
 const RR=[["R1","Expectativas às cegas: cada assento diz o que um modelo nacional de governança precisa considerar, sem ver o modelo."],["R2","Revisão do modelo: o modelo é revelado e os achados saem em três lentes."],["R3","Exame cruzado: contestar, apoiar ou pedir evidência."],["R4","Revisão por evidência: manter, revisar ou retirar cada achado."],["R5","Propostas de mudança: incluir, modificar, remover ou manter partes do modelo."],["R6","Estresse de contexto: os achados resistem se o PL passar, se o orçamento for cortado?"],["R7","Minoria e auditoria: dissenso preservado, fundamentação e genericidade auditadas."]];
 const CO=window.CO;
 const PT=CO?CO.part:null;
-$("rr").innerHTML=RR.map(([r,t],i)=>`<div class="rr" data-r="${i}"><b>${r}</b><p>${esc(t)}${PT?`<br><span class="tag ${PT[i][0]<10?"crm":"civ"}" style="margin-top:6px">${PT[i][0]} de 20 responderam${PT[i][1]?` · ${PT[i][1]} só falharam`:""}</span>`:""}</p></div>`).join("");
+$("rr").innerHTML=RR.map(([r,t],i)=>`<div class="rr" data-r="${i}"><b>${r}</b><p>${esc(t)}${PT?` <span class="tag ${PT[i][1]?"crm":"civ"}">${PT[i][0]} de ${PT[i][0]+PT[i][1]} responderam</span>`:""}</p></div>`).join("");
 const LN={omission:["Omissão","QN3","crm"],excess:["Excesso","QN2","och"],advantage:["Vantagem","QN1","civ"]};
-const CVN={extrapolatesSources:"extrapola as fontes",groundedInSources:"fundamentada"};
+const CVN={extrapolatesSources:"extrapola as fontes",groundedInSources:"fundamentada",unsupported:"sem apoio"};
 const brl=v=>"US$ "+v.toFixed(2).replace(".",",");
 if(CO){const n=CO.counts;
- $("cons").innerHTML=[["Teses na R2",n.r2-1,`${CO.lens[0]} de omissão · ${CO.lens[1]} de excesso · ${CO.lens[2]} de vantagem`,""],["Contestações na R3",n.ch,`e ${n.sup} apoios entre assentos`,"crm"],["Propostas consolidadas",n.prop,`${n.am} emendas na R5 · ${n.rev} teses revistas e ${n.wd} retirada na R4`,"civ"],["Opiniões minoritárias",n.min,"preservada no relatório, sem resolução","iri"]]
+ $("cons").innerHTML=[["Teses na R2",n.r2,`${CO.lens[0]} de omissão · ${CO.lens[1]} de excesso · ${CO.lens[2]} de vantagem`,""],["Contestações",n.ch,`e ${n.sup} apoios entre assentos`,"crm"],["Propostas consolidadas",n.prop,`${n.am} emendas na R5 · ${n.rev} teses revistas na R4`,"civ"],["Opiniões minoritárias",n.min,"preservada no relatório, sem resolução","iri"]]
   .map(([k,v,t,c])=>`<div class="c ${c}"><div class="k">${esc(k)}</div><div class="num" data-n="${v}">${v}</div><p class="muted">${esc(t)}</p></div>`).join("");
- $("parttb").innerHTML=`<thead><tr><th>Rodada</th><th>Responderam</th><th>Só falharam</th></tr></thead><tbody>${RR.map(([r,t],i)=>`<tr><td><b style="color:var(--t1)">${r}</b> ${esc(t.split(":")[0])}</td><td style="color:${PT[i][0]<10?"var(--crfg)":"var(--cfg)"}">${PT[i][0]} de 20</td><td>${PT[i][1]||"–"}</td></tr>`).join("")}</tbody>`;
+ $("parttb").innerHTML=`<thead><tr><th>Rodada</th><th>Chamados</th><th>Perdidos</th></tr></thead><tbody>${RR.map(([r,t],i)=>`<tr><td><b style="color:var(--t1)">${r}</b> ${esc(t.split(":")[0])}</td><td style="color:${PT[i][1]?"var(--crfg)":"var(--cfg)"}">${PT[i][0]+PT[i][1]}</td><td>${PT[i][1]||"–"}</td></tr>`).join("")}</tbody>`;
  const h=x=>x.slice(11,16);
- $("runmeta").textContent=`Execução ${CO.run.id}, de ${h(CO.run.start)} a ${h(CO.run.end)} UTC. Uma réplica, ${CO.run.models} modelos, ${CO.run.events} eventos com a cadeia de hashes íntegra. Custo registrado ${brl(CO.run.cost)}, com teto de US$ 9: o teto não foi atingido e o protocolo foi até a R7.`;
- const LX={omission:"O que falta: contestação humana que funcione também fora do digital, medir resultados e não só execução, e fiscalização dimensionada pela capacidade real.",
-  excess:"O que sobra: ampliar computação sem comparar alternativas, a autoavaliação do governo como único controle e a IA Brasil como canal exclusivo de atendimento.",
-  advantage:"A vantagem que os assentos veem não é a nuvem: é contestação auditável sobre gov.br e Pix, com controle externo atuante. A tese de subsídio à computação como vantagem foi retirada na R4."};
+ $("runmeta").textContent=`Execução ${CO.run.id}, de ${h(CO.run.start)} a ${h(CO.run.end)} UTC. Uma réplica, ${CO.run.models} modelos, ${CO.run.events} eventos com a cadeia de hashes íntegra. Custo registrado ${brl(CO.run.cost)}, com teto de US$ ${CO.run.cap}. O piloto do mesmo dia, com 45 turnos perdidos, não entra aqui.`;
+ const LX={omission:"O que falta: contestação fora do digital onde o acesso é desigual, regra de compra pública de IA com saída de fornecedor e financiamento que sobreviva a 2028.",
+  excess:"O que sobra: contar projeto de lei como cobertura vigente, tratar localização do servidor como soberania e implantar IA pública antes do canal de contestação.",
+  advantage:"A vantagem é o gov.br como protocolo único da contestação, não como porta única. Contestados, dois assentos deixaram de tratar a matriz renovável, sozinha, como vantagem."};
  $("lensc").innerHTML=["omission","excess","advantage"].map((l,i)=>{const [nm,q,c]=LN[l];const ps=CO.props.filter(p=>p.l===l).sort((a,b)=>b.sup-a.sup||b.spv-a.spv).slice(0,4);
   return `<div class="c ${c}"><div class="k">${nm} · ${q} · ${CO.lens[i]} teses</div><p>${esc(LX[l])}</p><ul class="b" style="margin-top:10px">${ps.map(p=>`<li><b style="color:var(--t1)">${esc(p.id)}${p.gm?" · "+esc(p.gm):""}</b> ${esc(p.t)} <span class="muted">(${p.sup} assento${p.sup>1?"s":""}, ${p.spv} provedor${p.spv>1?"es":""})</span></li>`).join("")}</ul></div>`}).join("");
  $("proptb").innerHTML=`<thead><tr><th>Proposta</th><th>Lente</th><th>Componente</th><th>O que muda</th><th>Apoio</th><th>Crítico</th></tr></thead><tbody>${CO.props.map(p=>{const [nm,,c]=LN[p.l]||["–","",""];
   return `<tr><td><b style="color:var(--t1)">${esc(p.id)}</b></td><td><span class="tag ${c}">${esc(nm)}</span></td><td>${p.gm?esc(p.gm)+" · ":""}${p.ch==="add"?"incluir":"modificar"}${p.gt?`<br><span class="muted" style="font-size:13px">${esc(p.gt)}</span>`:""}</td><td style="color:var(--t1)">${esc(p.t)}${p.x?` <span class="tag crm">contestada</span>`:""}</td><td>${p.sup} · ${p.spv} prov.</td><td>${esc(CVN[p.cv]||"–")}</td></tr>`}).join("")}</tbody>`;
- const T1=CO.tens.find(t=>t.id==="T001");
+ const MN=CO.min[0],T1=MN&&CO.tens.find(t=>t.on===MN.id);
  $("dissc").innerHTML=`<div class="c crm"><div class="k">Lacunas na matriz de cobertura</div><p>Os assentos esperaram, às cegas, três temas que nenhum componente do modelo cobre:</p><ul class="b">${CO.gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><p class="muted" style="margin-top:8px">Cobertos só por componentes propostos ou inferidos: ${esc(CO.frag.join(", ").toLowerCase())}.</p></div>
- <div class="c iri"><div class="k">Minoria preservada · grupos afetados</div><p>${esc(CO.min.t)}</p>${T1?`<p class="muted" style="margin-top:8px">Contestação dos operadores públicos: ${esc(T1.c)}</p>`:""}</div>
- <div class="c civ"><div class="k">Estresse de contexto · R6</div><p>Só 3 assentos responderam, nos 4 ramos: PL 2338 aprovado sem vigência, PL parado, corte do PBIA e novas prioridades de governo. Nos 12 casos o achado continuou válido, mudando de prioridade ou de função; nenhum caiu.</p><p class="muted" style="margin-top:8px">Um assento apontou que o ramo de corte do PBIA fala em corte a partir de 2027, mas altera só o financiamento pós-2028.</p></div>
- <div class="rows" style="grid-column:1/-1"><div class="k">${CO.tens.length} tensões registradas, cada uma com uma só contestação</div>${CO.tens.map(t=>`<div class="row"><span class="l">${esc(t.id)}</span><p>${esc(t.a)}</p><span class="tag crm">1 contestação</span></div>`).join("")}</div>`;
+ <div class="c iri"><div class="k">Minoria preservada · pesquisa</div><p>Ciência aberta em três camadas para modelos em português: corpora e pesos abertos, saúde em acesso controlado e repartição de benefícios da biodiversidade.</p>${T1?`<p class="muted" style="margin-top:8px">Contestação da infraestrutura: falta estimativa de capacidade, energia e custo; sem ela, disputa computação escassa com pequenas empresas e pesquisa regional.</p>`:""}</div>
+ <div class="c civ"><div class="k">Estresse de contexto · R6</div><p>Os 20 assentos testaram um achado em 4 ramos: PL 2338 aprovado sem vigência, PL parado, corte do PBIA e novo governo. A maioria continua válida, com outra prioridade. Pelo menos três não passam inteiros, entre eles reservar parcela do PBIA para supervisão se o plano for cortado. Quatro vezes um assento disse não saber.</p><p class="muted" style="margin-top:8px">Um assento apontou que o ramo de corte do PBIA fala em corte a partir de 2027, mas altera só o financiamento pós-2028.</p></div>
+ <div class="rows" style="grid-column:1/-1"><div class="k">${CO.tens.length===1?"Uma tensão continua aberta":CO.tens.length+" tensões continuam abertas"} · ${n.rev} teses foram revistas depois de contestadas</div>${CO.tens.map(t=>`<div class="row"><span class="l">${esc(t.id)}</span><p>${esc(t.a)}</p><span class="tag crm">${t.n} contestação${t.n>1?"ões":""}</span></div>`).join("")}</div>`;
  const PO=["openai","anthropic","xai","gemini"].filter(k=>CO.prov[k]);const PC0={anthropic:"#D97757",openai:"#EAF0F7",xai:"#7C8BA1",gemini:"#4C8DF6"},PN0={anthropic:"Anthropic",openai:"OpenAI",xai:"xAI",gemini:"Google"};
  $("provtb").innerHTML=`<thead><tr><th>Provedor</th><th>Chamadas</th><th>Custo</th><th>Turnos perdidos</th><th>Fundamentada</th><th>Autoapoio</th></tr></thead><tbody>${PO.map(k=>{const v=CO.prov[k];const pc=x=>x==null?"–":Math.round(x*100)+"%";
   return `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PC0[k]};margin-right:8px"></i><b style="color:var(--t1)">${esc(PN0[k])}</b></td><td>${v.calls}</td><td>${brl(v.cost)}</td><td>${v.fail}</td><td>${pc(v.grd)}</td><td>${pc(v.self)}</td></tr>`}).join("")}</tbody>`;
- const cv=n.crit;
- $("confc").innerHTML=[["crm",`${cv.extrapolatesSources} de ${cv.extrapolatesSources+cv.groundedInSources} extrapolam as fontes`,"É a auditoria do crítico sobre as afirmações a partir da R2. A taxa de “fundamentada” varia muito por provedor: de 50% na OpenAI a 5% no Google."],
-  ["och","Autoapoio","Os assentos da OpenAI deram 7 de seus 8 apoios a teses da própria OpenAI; os do Google, 2 de 3. A base esperada seria 1 em 4. Amostras pequenas, mas o consenso da R3 pode ser afinidade entre modelos."],
-  ["","Uma réplica, mundo fictício","Sem réplicas não há como saber se as propostas se repetem. Os números do pacote, como 140 fiscais e 2 de 37 sistemas com contestação humana, são inventados: a direção pode valer, a magnitude não."]]
+ const cv=n.crit,TC=Object.values(cv).reduce((a,b)=>a+b,0),EX=TC-cv.groundedInSources;
+ $("confc").innerHTML=[["crm",`${EX} de ${TC} vão além das fontes`,"Auditoria do crítico, que também é modelo, sobre as afirmações a partir da R2. No piloto foram 63 de 96. As emendas extrapolam mais que as teses; a taxa de “fundamentada” vai de 45% na xAI a 14% no Google."],
+  ["och","Autoapoio","xAI deu 5 de 9 apoios a si mesma e OpenAI, 3 de 7; ao acaso seria 1 em 4. E 27 das 39 contestações miraram assentos do Google. As amostras são pequenas."],
+  ["","Uma réplica, mundo fictício","Frente ao piloto, 20 das 28 propostas reaparecem; é sinal fraco, com os mesmos modelos. Os números do pacote, como 140 fiscais, são inventados: a direção pode valer, a magnitude não."]]
   .map(([c,k,t])=>`<div class="c ${c}"><div class="k">${esc(k)}</div><p>${esc(t)}</p></div>`).join("");
 }else $("cons").innerHTML=`<div class="c"><p class="muted">Os dados do conselho não carregaram.</p></div>`;
 
-const lim=[["0 respondentes","As 31 perguntas são hipóteses geradas por modelo, sem avaliação de ninguém.","crm"],["Conselho incompleto","Rodou uma réplica; 45 turnos caíram por falta de crédito e só 1 a 5 assentos responderam de R4 a R7.","crm"],["Modo Completo indisponível","As lentes leram só a síntese e as entidades.",""],["0 localidades","O bloco de território ficou vazio.",""],["Fuga da tensão","T1, T3 e T5 geram quase os mesmos seis temas; em T5, só 1 de 7 perguntas trata de dados do SUS.",""],["Status pouco confiável","A tela marcou T1 como falha, mas a rodada terminou minutos depois com 7 perguntas.",""]];
+const lim=[["0 respondentes","As 31 perguntas são hipóteses geradas por modelo, sem avaliação de ninguém.","crm"],["Uma réplica","O conselho completou as sete rodadas uma vez só. Não dá para medir estabilidade, nem o efeito do contexto curado.","crm"],["Modo Completo indisponível","As lentes leram só a síntese e as entidades.",""],["0 localidades","O bloco de território ficou vazio.",""],["Fuga da tensão","T1, T3 e T5 geram quase os mesmos seis temas; em T5, só 1 de 7 perguntas trata de dados do SUS.",""],["Status pouco confiável","A tela marcou T1 como falha, mas a rodada terminou minutos depois com 7 perguntas.",""]];
 $("lim").innerHTML=lim.map(([k,t,c])=>`<div class="c ${c}"><div class="k">${esc(k)}</div><p>${esc(t)}</p></div>`).join("");
 
 /* ---------- apêndice A: índice + uma seção por rodada ---------- */
@@ -106,7 +106,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 /* ---------- rodapé e contador ---------- */
 const S=[...document.querySelectorAll("section")],N=S.length,pad=n=>String(n).padStart(2,"0");
 const ctx=new Set(["blocos","snapshot","tensoes","saliencia","lentes","rodada-t2","destaque","mapa","apendice","apx-t1","apx-t2","apx-t3","apx-t5"]);
-const csl=new Set(["conselho","protocolo","resultado"]);
+const csl=new Set(["conselho","protocolo","resultado","especificidades"]);
 S.forEach((s,i)=>{const f=document.createElement("div");f.className="foot";
  const src=ctx.has(s.id)?"Contexto Polis “Governança de IA no Brasil como estratégia de nação”, v1, capturado em 14/12/2026":csl.has(s.id)?"Cenário GOV-BR-001 e mundo “Brasil fictício”, repositório ab-hrai-go-platform":"";
  f.innerHTML=`<span class="m"><i></i>HRAI-GO</span><span class="src">${esc(src)}</span><span>${pad(i+1)} / ${pad(N)}</span>`;s.appendChild(f)});
@@ -203,7 +203,7 @@ function buildRoom(){
   const pr=new T.Mesh(new T.TorusGeometry(.66,.045,8,48),new T.MeshBasicMaterial({color:col(PVC[t.pv]||"#888")}));pr.rotation.x=Math.PI/2;pr.position.y=.03;g.add(pr);
   const sel=new T.Mesh(new T.TorusGeometry(.85,.03,8,56),new T.MeshBasicMaterial({color:0xF0B556,transparent:true,opacity:0}));sel.rotation.x=Math.PI/2;sel.position.y=.04;g.add(sel);
   scene.add(g);seats.push({g,ped,head,sel,top:new T.Vector3(g.position.x,h+.3,g.position.z)})});
- /* lasers: ilustração do protocolo, sem deliberação real */
+ /* lasers: um feixe por evento registrado na execução */
  const UP=new T.Vector3(0,1,0),C=core.position.clone();
  const add=c=>({color:col(c),transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false});
  const pg=new T.SphereGeometry(.09,10,8);
@@ -234,11 +234,32 @@ function buildRoom(){
   [a,b].forEach(x=>{if(x>=0)glow[x]=1;else if(x===-1)cg=1;else if(x<=-10)lg[-10-x]=1});if(l>=0)lg[l]=1};
  const nextShot=()=>{if(!EV.length)return;ei++;
   if(ei>=EV.length){ei=-1;rk=-1;st=0;gap=2.4;beams.forEach(B=>B.think=false);$("rnd").textContent="Fim da execução · "+EV.length+" eventos · recomeçando";$("evt").textContent="";return}
-  const e=EV[ei];if(e[0]!==rk&&rk!==-1&&ei>0&&st>=0&&gap<.9){rk=e[0];ei--;st=0;gap=.9;beams.forEach(B=>B.think=false);$("rnd").textContent=RR[rk][0]+" · "+RR[rk][1].split(":")[0];$("evt").textContent="";return}
+  const e=EV[ei];if(e[0]!==rk){rk=e[0];ei--;st=0;gap=sendRound(rk);return}
   rk=e[0];st=0;gap=dur(e[1]);fire(e);hud(e,ei)};
+ /* envio entre rodadas: os assentos devolvem a rodada ao motor (ida) e o motor manda o contexto a quem fala na próxima (volta) */
+ const FAN_IN=1.1,FAN_OUT=1.5,TO=(window.CO&&window.CO.to)||[],CX=(window.CO&&window.CO.ctx)||[];
+ const fan=seats.map(()=>{const m=new T.Mesh(new T.CylinderGeometry(.022,.022,1,8,1,true),new T.MeshBasicMaterial(add("#F0B556")));
+  const p=new T.Mesh(pg,new T.MeshBasicMaterial(add("#FFFFFF")));m.visible=p.visible=false;scene.add(m);scene.add(p);return {m,p}});
+ let fanT=-1,fanFrom=[],fanTo=[],fanOut=false;
+ const fanAim=(i,color)=>{const F=fan[i],d=new T.Vector3().subVectors(seats[i].top,C),L=d.length();F.m.position.copy(C).addScaledVector(d,.5);F.m.scale.set(1,L,1);F.m.quaternion.setFromUnitVectors(UP,d.normalize());F.m.material.color.set(col(color))};
+ const everyone=seats.map((_,i)=>i);
+ const sendText=r=>{const n=(TO[r]||everyone).length,x=CX.find(c=>c.r===r),who=n+(n===1?" assento":" assentos");
+  if(r===0)return "O motor envia a pergunta do cenário a "+who+", sem mostrar o modelo.";
+  if(r===1)return "O motor envia a "+who+" o modelo de governança e as expectativas agregadas da R1.";
+  return x?"O motor envia a "+who+" o contexto curado v"+x.v+": "+x.k+" grupos de achados, "+(x.c?x.c+" contestações ("+x.a+" já respondidas)":"nenhuma contestação ainda")+(r===3||r===6?"; cada um vê só os próprios grupos":"")+". Hash "+x.h+".":"O motor envia a "+who+" o histórico completo dos achados."};
+ const sendRound=r=>{fanFrom=r>0?(TO[r-1]||everyone):[];fanTo=TO[r]||everyone;fanT=fanFrom.length?0:FAN_IN;fanOut=false;beams.forEach(B=>B.think=false);
+  $("rnd").textContent=(r>0?RR[r-1][0]+" para ":"")+RR[r][0]+" · envio entre rodadas";$("evt").textContent=sendText(r);return FAN_IN+FAN_OUT-fanT};
+ const fanStep=dt=>{if(fanT<0)return;fanT+=dt;const out=fanT>=FAN_IN;
+  if(out&&!fanOut){fanOut=true;cg=1}
+  const ids=out?fanTo:fanFrom,t=out?(fanT-FAN_IN)/FAN_OUT:fanT/FAN_IN;
+  fan.forEach((F,i)=>{const j=ids.indexOf(i);if(j<0||t>=1){F.m.visible=F.p.visible=false;return}
+   const f=Math.max(0,Math.min(1,(t-.35*j/ids.length)/.65)),on=Math.sin(Math.PI*f);
+   fanAim(i,out?"#F0B556":sc(i));F.m.visible=F.p.visible=on>.01;F.m.material.opacity=.75*on;F.p.material.opacity=on;
+   F.p.position.lerpVectors(out?C:seats[i].top,out?seats[i].top:C,f);if(out&&f>.8&&f<1)glow[i]=Math.max(glow[i],.8)});
+  if(fanT>=FAN_IN+FAN_OUT){fanT=-1;fan.forEach(F=>{F.m.visible=F.p.visible=false})}};
  /* câmera orbital com arraste */
  let az=.6,el=.62,r=19,auto=!RM,drag=null,moved=0,run=false,vis=false,last=performance.now(),playing=-1,selected=-1;
- const place=()=>{cam.position.set(Math.cos(az)*Math.cos(el)*r,Math.sin(el)*r,Math.sin(az)*Math.cos(el)*r);cam.lookAt(0,.9,0)};
+ const place=()=>{cam.position.set(Math.cos(az)*Math.cos(el)*r,Math.sin(el)*r,Math.sin(az)*Math.cos(el)*r);cam.lookAt(0,-.5,0)};
  const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;r=w<520?23:19;cam.updateProjectionMatrix();place();draw()};
  const ro=new ResizeObserver(size);ro.observe(host);
  const draw=()=>renderer.render(scene,cam);
@@ -256,13 +277,15 @@ function buildRoom(){
    const i=EV.findIndex(e=>e[0]===rk&&e[1]!=="f");const B=beams[0];
    if(i>=0){const e=EV[i];let b=e[3];if(b===e[2])b=-1;aim(B,ptOf(e[2]),ptOf(b),KC[e[1]]||(e[4]>=0?LC[e[4]]:sc(Math.max(0,e[2]))));B.m.material.opacity=.7;B.k.material.opacity=.9;B.ps.forEach(q=>q.visible=false);hud(e,i)}
    else{B.m.visible=false;$("rnd").textContent=label(playing);$("evt").textContent="Nenhum assento respondeu nesta rodada."}
+   fan.forEach((F,k)=>{F.p.visible=false;F.m.visible=(TO[rk]||everyone).includes(k);if(F.m.visible){fanAim(k,"#F0B556");F.m.material.opacity=.22}});
+   $("evt").textContent=sendText(rk)+" "+$("evt").textContent;
    hl(playing);$("play").textContent="Próxima rodada";draw()});
  else{$("play").textContent="Pausar";$("play").addEventListener("click",()=>{paused=!paused;$("play").textContent=paused?"Retomar":"Pausar";if(!paused)start()})}
  const tick=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   if(auto&&!drag){az+=dt*.06;place()}
   core.rotation.y+=dt*.4;coreW.rotation.y-=dt*.25;core.rotation.x+=dt*.15;
   seats.forEach((s,k)=>{if(k===selected){s.head.position.y=(D.seats[k].t==="deep"?1.15:.85)+.3+Math.sin(now/300)*.05}});
-  if(!paused){st+=dt;if(st>=gap)nextShot()}
+  if(!paused){st+=dt;if(st>=gap)nextShot();fanStep(dt)}
   hl(rk);crit.rotation.y+=dt*.8;
   beams.forEach(B=>{B.on=B.think?Math.min(1,B.on+dt*6):B.on*Math.pow(.02,dt);B.m.material.opacity=.7*B.on;B.k.material.opacity=.9*B.on;if(B.on<.01&&!B.think)B.m.visible=false;
    B.ps.forEach((q,k)=>{const f=((now/350)+k/3)%1;q.position.lerpVectors(B.a,B.b,f);q.material.opacity=B.think?.95*B.on:0;q.visible=B.on>.01})});

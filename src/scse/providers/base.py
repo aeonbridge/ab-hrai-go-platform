@@ -1,15 +1,20 @@
 """Provider-neutral completion contract used by the deliberation engine."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
 from ..config import ModelSpec
 
 
+# Provider error bodies echo the account id; ledgers are published, so it never leaves this class.
+_ACCOUNT_ID = re.compile(r"\buser_[0-9A-Za-z]{20,}\b")
+
+
 class ProviderError(RuntimeError):
     def __init__(self, message: str, *, retryable: bool = False, status: int | None = None):
-        super().__init__(message)
+        super().__init__(_ACCOUNT_ID.sub("[REDACTED]", message))
         self.retryable = retryable
         self.status = status
 

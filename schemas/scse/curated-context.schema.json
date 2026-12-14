@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hrai-go.aeonbridge.io/schemas/scse/curated-context.schema.json",
+  "title": "SCSE curated context (contrato 0.2.0)",
+  "description": "Instância do contrato definido em ontologies/scse/curadoria/SCSE_Curated_Context.ttl. Cada chave é mapeada a um termo da ontologia por curated-context.context.jsonld. As invariantes I1-I7 (cobertura, dissenso, fontes, trechos literais, hash) são checadas em código por scse.curation.validate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["@context", "@id", "@type", "contract", "run", "feedsRound", "summarizesUpTo", "contextVersion",
+               "previousContext", "ledgerHash", "stateHash", "curation", "clusters", "openChallenges",
+               "minorityOpinions", "evidenceRequests", "fullChars", "curatedChars"],
+  "properties": {
+    "@context": {"type": "string"},
+    "@id": {"type": "string", "pattern": "^urn:scse:"},
+    "@type": {"const": "CuratedContext"},
+    "contract": {"const": "https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.2.0"},
+    "run": {"type": "string", "pattern": "^urn:scse:run:"},
+    "feedsRound": {"$ref": "#/$defs/roundId"},
+    "summarizesUpTo": {"$ref": "#/$defs/roundId"},
+    "contextVersion": {"type": "integer", "minimum": 1},
+    "previousContext": {"type": ["string", "null"], "pattern": "^urn:scse:"},
+    "ledgerHash": {"$ref": "#/$defs/sha256"},
+    "stateHash": {"$ref": "#/$defs/sha256"},
+    "fullChars": {"type": "integer", "minimum": 0},
+    "curatedChars": {"type": "integer", "minimum": 0},
+    "curation": {
+      "type": "object", "additionalProperties": false, "required": ["@type", "method", "agent"],
+      "properties": {
+        "@type": {"const": "Curation"},
+        "method": {"enum": ["model", "deterministic"]},
+        "agent": {
+          "type": "object", "additionalProperties": false, "required": ["@type", "provider", "model"],
+          "properties": {"@type": {"const": "CuratorAgent"}, "provider": {"type": "string"}, "model": {"type": "string"}}},
+        "inputTokens": {"type": "integer", "minimum": 0},
+        "outputTokens": {"type": "integer", "minimum": 0},
+        "promptHash": {"$ref": "#/$defs/sha256"},
+        "fallbackReason": {"type": "string", "maxLength": 500},
+        "placedByEngine": {"type": "integer", "minimum": 0}
+      }
+    },
+    "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
+    "openChallenges": {"type": "array", "items": {"$ref": "#/$defs/openChallenge"}},
+    "minorityOpinions": {"type": "array", "items": {"$ref": "#/$defs/minorityOpinion"}},
+    "evidenceRequests": {"type": "array", "items": {"$ref": "#/$defs/evidenceRequest"}}
+  },
+  "$defs": {
+    "roundId": {"type": "string", "pattern": "^R[0-9]$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "lens": {"enum": ["expectation", "omission", "excess", "advantage", "none"]},
+    "cluster": {
+      "type": "object", "additionalProperties": false,
+      "required": ["@id", "@type", "lens", "topic", "componentId", "gist", "contested", "members"],
+      "properties": {
+        "@id": {"type": "string", "pattern": "^K[0-9]{2,}$"},
+        "@type": {"const": "ArgumentCluster"},
+        "lens": {"$ref": "#/$defs/lens"},
+        "topic": {"type": ["string", "null"]},
+        "componentId": {"type": ["string", "null"]},
+        "gist": {"type": "string", "minLength": 1, "maxLength": 240},
+        "contested": {"type": "boolean"},
+        "members": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/claim"}}
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["@id", "@type", "kind", "status", "round", "author", "stratum", "topic", "componentId", "change", "classification",
+                   "title", "excerpt", "excerptTruncated", "sourceIds", "contextFeatureIds", "tensionIds", "supporters",
+                   "challengedBy", "target", "branch"],
+      "properties": {
+        "@id": {"type": "string"},
+        "@type": {"const": "ArgumentClaim"},
+        "kind": {"enum": ["thesis", "challenge", "revision", "amendment", "uncertainty"]},
+        "status": {"enum": ["active", "withdrawn", "superseded"]},
+        "round": {"$ref": "#/$defs/roundId"},
+        "author": {"type": "string"},
+        "stratum": {"type": "string"},
+        "topic": {"type": ["string", "null"]},
+        "componentId": {"type": ["string", "null"]},
+        "change": {"enum": ["add", "modify", "remove", "keep", null]},
+        "classification": {"enum": ["syntheticPerspective", "hypothesis", "unknown"]},
+        "title": {"type": ["string", "null"]},
+        "excerpt": {"type": "string"},
+        "excerptTruncated": {"type": "boolean"},
+        "sourceIds": {"$ref": "#/$defs/ids"},
+        "contextFeatureIds": {"$ref": "#/$defs/ids"},
+        "tensionIds": {"$ref": "#/$defs/ids"},
+        "supporters": {"$ref": "#/$defs/ids"},
+        "challengedBy": {"$ref": "#/$defs/ids"},
+        "target": {"type": ["string", "null"]},
+        "branch": {"type": ["string", "null"]}
+      }
+    },
+    "openChallenge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["@type", "challengedClaim", "challengingClaim", "author", "stratum", "round", "excerpt",
+                   "excerptTruncated", "sourceIds", "answered"],
+      "properties": {
+        "@type": {"const": "OpenChallenge"},
+        "challengedClaim": {"type": "string"},
+        "challengingClaim": {"type": "string"},
+        "author": {"type": "string"},
+        "stratum": {"type": "string"},
+        "round": {"$ref": "#/$defs/roundId"},
+        "excerpt": {"type": "string"},
+        "excerptTruncated": {"type": "boolean"},
+        "sourceIds": {"$ref": "#/$defs/ids"},
+        "answered": {"type": "boolean"}
+      }
+    },
+    "minorityOpinion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["@type", "claim", "author", "stratum", "round", "excerpt", "excerptTruncated", "sourceIds"],
+      "properties": {
+        "@type": {"const": "MinorityOpinion"},
+        "claim": {"type": ["string", "null"]},
+        "author": {"type": "string"},
+        "stratum": {"type": "string"},
+        "round": {"$ref": "#/$defs/roundId"},
+        "excerpt": {"type": "string"},
+        "excerptTruncated": {"type": "boolean"},
+        "sourceIds": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "evidenceRequest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["@type", "author", "round", "excerpt", "excerptTruncated"],
+      "properties": {
+        "@type": {"const": "EvidenceRequest"},
+        "author": {"type": "string"},
+        "round": {"$ref": "#/$defs/roundId"},
+        "excerpt": {"type": "string"},
+        "excerptTruncated": {"type": "boolean"}
+      }
+    }
+  }
+}

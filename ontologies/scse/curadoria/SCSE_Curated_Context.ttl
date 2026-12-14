@@ -1,0 +1,146 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scse: <https://hrai-go.aeonbridge.io/ontology/scse#> .
+@prefix scc: <https://hrai-go.aeonbridge.io/ontology/scse/curadoria#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Contrato do contexto curado: o que o conselho envia a cada assento numa rodada quando a curadoria está ligada.
+# Mínimo de propósito: só o que é preciso para mapear o envio. Reusa as classes do módulo SCSE e declara
+# propriedades próprias, porque os domínios das propriedades SCSE (ex.: scse:contentHash em DeliberationEvent,
+# scse:rationale em ComplianceFinding) tipariam errado o estado curado.
+
+<https://hrai-go.aeonbridge.io/ontology/scse/curadoria> a owl:Ontology ;
+    dcterms:title "HRAI-GO: Human-centred Regulatory AI, Governance Observatory — SCSE Curated Context Contract"@en ;
+    dcterms:description "Minimal contract for the structured deliberation state that a curator produces after each round and the council sends to every seat instead of the full claim history. Structure (ids, status, support, challenges, dissent, sources) is filled by the engine; only cluster grouping and gists are filled by the curator model. Sources stay addressable by id so the critic checks claims against the originals, never against the summary."@en ;
+    owl:imports <https://hrai-go.aeonbridge.io/ontology/scse> ;
+    owl:versionIRI <https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.2.0> ;
+    owl:priorVersion <https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.1.0> ;
+    owl:versionInfo "0.2.0" ;
+    rdfs:comment "0.2.0 (gaps found while wiring the curator into the rounds): cluster ids are stable across versions of the context; Curation records promptHash, fallbackReason and placedByEngine; claims carry their title (dcterms:title) and their own topic and componentId, which a model-made cluster mixing topics no longer lifts."@en .
+
+# ------------------------------------------------------------------ anotação: quem preenche
+scc:filledBy a owl:AnnotationProperty ;
+    rdfs:label "filled by"@en ;
+    rdfs:comment "Who fills the property: \"engine\" (computed in code from the ledger, never by a model) or \"curator\" (written by the curator model and validated by the engine). This is the boundary that limits one model's framing."@en .
+
+# ------------------------------------------------------------------ classes
+scc:CuratedContext a owl:Class ;
+    rdfs:subClassOf prov:Entity ,
+        [ a owl:Restriction ; owl:onProperty scc:feedsRound ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:DeliberationRound ] ,
+        [ a owl:Restriction ; owl:onProperty scc:summarizesUpTo ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:DeliberationRound ] ,
+        [ a owl:Restriction ; owl:onProperty scc:ofRun ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:SimulationRun ] ,
+        [ a owl:Restriction ; owl:onProperty prov:wasGeneratedBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scc:Curation ] ,
+        [ a owl:Restriction ; owl:onProperty scc:previousContext ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scc:CuratedContext ] ,
+        [ a owl:Restriction ; owl:onProperty scc:stateHash ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty scc:ledgerHash ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty scc:contextVersion ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Curated context"@en ;
+    rdfs:comment "Structured state of the deliberation after a round, sent to the seats of the next round. Invariants checked by the engine: (I1) every active public claim of the ledger appears exactly once, as a cluster member or as the challenging claim of an open challenge; (I2) every active challenge appears as an OpenChallenge; (I3) every minority opinion is preserved; (I4) members of a cluster share the same lens; (I5) every cited id exists in the frozen snapshot; (I6) excerpts are verbatim prefixes of the claim text; (I7) stateHash is the SHA-256 of the canonical JSON without stateHash. A cluster keeps its @id from one version to the next while it has members, so seats can follow it across rounds."@en .
+
+scc:Curation a owl:Class ;
+    rdfs:subClassOf prov:Activity ,
+        [ a owl:Restriction ; owl:onProperty prov:wasAssociatedWith ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scc:CuratorAgent ] ,
+        [ a owl:Restriction ; owl:onProperty scc:curationMethod ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Curation"@en ;
+    rdfs:comment "The act of curating one round: one curator call (or the deterministic fallback when the call fails or is disabled)."@en .
+
+scc:CuratorAgent a owl:Class ;
+    rdfs:subClassOf prov:SoftwareAgent ;
+    rdfs:label "Curator agent"@en ;
+    rdfs:comment "Model that groups claims and writes cluster gists. Not a council seat: it holds no perspective, does not judge merit and its text is labelled as curator text."@en .
+
+scc:ArgumentCluster a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty scc:hasMember ; owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:ArgumentClaim ] ,
+        [ a owl:Restriction ; owl:onProperty scc:lens ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty scc:gist ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Argument cluster"@en ;
+    rdfs:comment "Claims on the same substance (same lens; usually same topic or component). Grouping does not merge positions: every member keeps its id, author, status and verbatim excerpt."@en .
+
+scc:OpenChallenge a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty scc:challengedClaim ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:ArgumentClaim ] ,
+        [ a owl:Restriction ; owl:onProperty scc:challengingClaim ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:ArgumentClaim ] ,
+        [ a owl:Restriction ; owl:onProperty scc:authoredBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:PerspectiveAgent ] ;
+    rdfs:label "Open challenge"@en ;
+    rdfs:comment "Explicit dissent record: who challenged which claim, with the challenger's own words. Filled by the engine so dissent cannot be summarised away."@en .
+
+scc:EvidenceRequest a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty scc:authoredBy ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass scse:PerspectiveAgent ] ;
+    rdfs:label "Evidence request"@en ;
+    rdfs:comment "Open request for evidence made by a seat (requestEvidence action)."@en .
+
+# Reusadas do módulo SCSE: scse:ArgumentClaim, scse:MinorityOpinion (com scse:minorityAgent e scse:minorityClaim),
+# scse:PerspectiveAgent, scse:StakeholderStratum, scse:EvidenceRecord, scse:DeliberationRound, scse:SimulationRun,
+# scse:PolicyTension, scse:ScenarioBranch e scse:challenges.
+
+# ------------------------------------------------------------------ propriedades de objeto
+scc:feedsRound a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scse:DeliberationRound ;
+    scc:filledBy "engine" ; rdfs:comment "Round whose seats receive this context."@en .
+scc:summarizesUpTo a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scse:DeliberationRound ;
+    scc:filledBy "engine" ; rdfs:comment "Last round included in the state."@en .
+scc:ofRun a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scse:SimulationRun ;
+    scc:filledBy "engine" .
+scc:previousContext a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scc:CuratedContext ;
+    scc:filledBy "engine" ; rdfs:comment "Context of the previous round; the chain makes every version auditable."@en .
+scc:hasCluster a owl:ObjectProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scc:ArgumentCluster ; scc:filledBy "curator" .
+scc:hasMember a owl:ObjectProperty ; rdfs:domain scc:ArgumentCluster ; rdfs:range scse:ArgumentClaim ;
+    scc:filledBy "curator" ; rdfs:comment "Grouping proposed by the curator and checked by the engine (I1, I4); the engine falls back to grouping by lens, topic and component."@en .
+scc:hasOpenChallenge a owl:ObjectProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scc:OpenChallenge ; scc:filledBy "engine" .
+scc:preservesMinorityOpinion a owl:ObjectProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scse:MinorityOpinion ; scc:filledBy "engine" .
+scc:hasEvidenceRequest a owl:ObjectProperty ; rdfs:domain scc:CuratedContext ; rdfs:range scc:EvidenceRequest ; scc:filledBy "engine" .
+scc:challengedClaim a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:OpenChallenge ; rdfs:range scse:ArgumentClaim ; scc:filledBy "engine" .
+scc:challengingClaim a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scc:OpenChallenge ; rdfs:range scse:ArgumentClaim ; scc:filledBy "engine" .
+scc:authoredBy a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range scse:PerspectiveAgent ; scc:filledBy "engine" ;
+    rdfs:comment "Seat agent that wrote the claim, challenge, request or minority opinion."@en .
+scc:inStratum a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range scse:StakeholderStratum ; scc:filledBy "engine" .
+scc:inRound a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:range scse:DeliberationRound ; scc:filledBy "engine" .
+scc:supportedByAgent a owl:ObjectProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:PerspectiveAgent ; scc:filledBy "engine" ;
+    rdfs:comment "Seat that supported the claim (synthetic support; never counts as human support, cf. R29a)."@en .
+scc:challengedBy a owl:ObjectProperty ; owl:inverseOf scse:challenges ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:ArgumentClaim ; scc:filledBy "engine" .
+scc:targets a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:ArgumentClaim ; scc:filledBy "engine" ;
+    rdfs:comment "Claim that a revision, amendment or branch assessment refers to."@en .
+scc:citesSource a owl:ObjectProperty ; rdfs:range scse:EvidenceRecord ; scc:filledBy "engine" ;
+    rdfs:comment "Source cited by id; the id resolves in the frozen snapshot, never in the summary (I5)."@en .
+scc:citesContextFeature a owl:ObjectProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:EvidenceRecord ; scc:filledBy "engine" .
+scc:relatesToTension a owl:ObjectProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:PolicyTension ; scc:filledBy "engine" .
+scc:underBranch a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range scse:ScenarioBranch ; scc:filledBy "engine" .
+
+# ------------------------------------------------------------------ propriedades de dado
+scc:contextVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
+scc:stateHash a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "SHA-256 of the canonical JSON of this context without stateHash (I7)."@en .
+scc:ledgerHash a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "SHA-256 of the full claim state this context summarises; ties the summary to the ledger."@en .
+scc:fullChars a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
+scc:curatedChars a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
+scc:curationMethod a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "\"model\" or \"deterministic\" (fallback, or curator disabled)."@en .
+scc:promptHash a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "SHA-256 of the curator's system and user prompt, so the framing of each round can be audited and replayed. Absent when no model was called."@en .
+scc:fallbackReason a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "Why the curator's grouping was not used for this round (call failed, refused or broke the contract); the engine then grouped deterministically."@en .
+scc:placedByEngine a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" ;
+    rdfs:comment "Number of new claims the curator left out, repeated or misplaced, which the engine grouped deterministically so that I1 holds."@en .
+scc:inputTokens a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
+scc:outputTokens a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
+scc:provider a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratorAgent ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:model a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratorAgent ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:gist a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:ArgumentCluster ; rdfs:range xsd:string ; scc:filledBy "curator" ;
+    rdfs:comment "Neutral one-sentence description of what the cluster is about (at most 240 characters). Curator text: seats are told it is not a position."@en .
+scc:lens a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "omission, excess, advantage, expectation or none."@en .
+scc:topic a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:componentId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:contested a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:ArgumentCluster ; rdfs:range xsd:boolean ; scc:filledBy "engine" ;
+    rdfs:comment "True when a member is challenged or members propose opposite changes to the same component."@en .
+scc:claimKind a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:claimStatus a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:change a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:classification a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scse:ArgumentClaim ; rdfs:range xsd:string ; scc:filledBy "engine" .
+scc:excerpt a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "Verbatim prefix of the author's own text (I6): the seat's words reach the others, not a paraphrase."@en .
+scc:excerptTruncated a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:range xsd:boolean ; scc:filledBy "engine" .
+scc:answered a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:OpenChallenge ; rdfs:range xsd:boolean ; scc:filledBy "engine" ;
+    rdfs:comment "True when the challenged claim was revised or withdrawn."@en .

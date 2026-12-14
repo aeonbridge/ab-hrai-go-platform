@@ -71,6 +71,11 @@ def compile_run(engine, out_dir: Path, *, extra_limitations: list[str] | None = 
     failed = [t for t in engine.turn_stats if not t["schemaValid"]]
     if failed:
         limitations.append(f"{len(failed)} turno(s) sem resposta válida (recusa, erro ou contrato JSON violado); ver deliberation-events.jsonl.")
+    curator = getattr(engine, "curator", None)
+    if curator is not None:
+        limitations.append(f"Curadoria de contexto ligada (modo {curator.mode}): a partir da R3 os assentos leram o estado "
+                           "estruturado da deliberação (contrato scse/curadoria), não o histórico completo; "
+                           "ver curated-context.jsonl.")
     limitations += extra_limitations or []
     questions = list(dict.fromkeys(q["text"] for q in engine.questions))
     report = {
@@ -123,9 +128,18 @@ def compile_run(engine, out_dir: Path, *, extra_limitations: list[str] | None = 
         "unverifiedModelIds": engine.config.unverified_models(engine.roster.providers, engine.transport),
         "transport": sorted({s.transport for s in engine.roster.seats}),
         "usage": {k: vars(v) for k, v in engine.usage.items()},
+        # "stopped" = a budget, token or credit limit ended the run early; stopReason says which one.
+        "status": "stopped" if engine.stopped_reason else "completed",
+        "stopReason": engine.stopped_reason, "lastRound": engine.current_round,
+        "failedTurns": len(failed),
         "ledgerIntact": engine.ledger.verify(), "events": len(engine.ledger.events),
         "note": "Seeds não asseguram determinismo de modelos externos.",
     }
+    if curator is not None:
+        manifest["curator"] = curator.summary()
+        with (out_dir / "curated-context.jsonl").open("w", encoding="utf-8") as fh:
+            for ctx in curator.contexts:
+                fh.write(json.dumps(ctx, ensure_ascii=False) + "\n")
     if engine.http_trace is not None:
         manifest["openRouterHttpTrace"] = engine.http_trace.summary(relative_to=out_dir)
     claims_graph = [vars(c) for c in sorted(engine.claims.values(), key=lambda x: x.id)]

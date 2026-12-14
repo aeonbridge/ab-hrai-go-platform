@@ -1,0 +1,46 @@
+[
+  {
+    "id": "F001",
+    "requirementId": "PL2338:applicability",
+    "status": "proposalOnly",
+    "legalSourceIds": [
+      "PL2338"
+    ],
+    "evidenceIds": [],
+    "rationale": "Instrumento em tramitação; usado apenas como cenário prospectivo (FR-08).",
+    "reviewedByHuman": false
+  },
+  {
+    "id": "F002",
+    "requirementId": "LGPD:applicability",
+    "status": "requiresLegalReview",
+    "legalSourceIds": [
+      "LGPD"
+    ],
+    "evidenceIds": [],
+    "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+    "reviewedByHuman": false
+  },
+  {
+    "id": "F003",
+    "requirementId": "PBIA-DOC:applicability",
+    "status": "requiresLegalReview",
+    "legalSourceIds": [
+      "PBIA-DOC"
+    ],
+    "evidenceIds": [],
+    "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+    "reviewedByHuman": false
+  },
+  {
+    "id": "F004",
+    "requirementId": "EBIA-DOC:applicability",
+    "status": "requiresLegalReview",
+    "legalSourceIds": [
+      "EBIA-DOC"
+    ],
+    "evidenceIds": [],
+    "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+    "reviewedByHuman": false
+  }
+]
