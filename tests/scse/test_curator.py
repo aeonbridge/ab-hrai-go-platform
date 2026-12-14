@@ -179,6 +179,7 @@ def test_run_writes_curated_context_and_manifest(tmp_path):
     assert lines and all(not list(cur._VALIDATOR.iter_errors(x)) for x in lines)
     manifest = json.loads((rep / "run-manifest.json").read_text(encoding="utf-8"))
     assert manifest["curator"]["mode"] == "deterministic" and manifest["curator"]["contexts"] == len(lines)
+    assert (manifest["status"], manifest["stopReason"], manifest["lastRound"]) == ("completed", None, "R7")
     report = json.loads((rep / "report.json").read_text(encoding="utf-8"))
     assert any("Curadoria de contexto" in x for x in report["limitations"])
 
@@ -215,3 +216,32 @@ def test_http_402_stops_the_run_instead_of_paying_for_failures():
     assert rounds == ["R1", "R2", "R3"]
     assert NoCredit.calls == 8 + 8 + 1  # R1, R2, then one R3 call; the other R3 seats are skipped
     eng.close()
+
+
+@pytest.mark.parametrize("failing_round,contexts", [("R1", 0), ("R3", 1)])
+def test_manifest_records_why_and_where_the_run_stopped(tmp_path, failing_round, contexts):
+    """A 402 in R1 ends the run before the first curated context (R3): contexts=0 must come with its reason."""
+    from scse.providers.base import ProviderError
+    from scse.report import compile_run
+
+    class NoCredit(MockProvider):
+        def complete(self, req):
+            if f'"round": "{failing_round}"' in req.user:
+                raise ProviderError("xai HTTP 402: {'error': {'code': 402, 'metadata': "
+                                    "{'reason': 'in_flight_budget_exhausted'}}, 'user_id': 'user_secret'}", status=402)
+            return super().complete(req)
+
+    cfg = ModelConfig.load()
+    snap = prepare(load_scenario(GOV), scenario_path=GOV, seats_override=8)
+    eng = GovernanceEngine(snap, compose(snap, cfg, seed=5), cfg, run_id="stopped", seed=5, dry_run=True,
+                           max_workers=1, providers_factory=lambda spec: NoCredit(spec), curator="deterministic")
+    eng.run()
+    compile_run(eng, tmp_path)
+    eng.close()
+    manifest = json.loads((tmp_path / "run-manifest.json").read_text(encoding="utf-8"))
+    summary = json.loads((tmp_path / "run-summary.json").read_text(encoding="utf-8"))
+    assert manifest["status"] == "stopped" and manifest["lastRound"] == failing_round
+    assert "402" in manifest["stopReason"] and "in_flight_budget_exhausted" in manifest["stopReason"]
+    assert "user_secret" not in manifest["stopReason"]
+    assert manifest["stopReason"] == summary["stoppedReason"]
+    assert manifest["curator"]["contexts"] == contexts and manifest["failedTurns"] == 8

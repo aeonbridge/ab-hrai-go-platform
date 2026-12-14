@@ -166,3 +166,10 @@ def test_set_with_slash_targets_openrouter_id():
         "xai.deep=x-ai/grok-test")])
     assert cfg.model("xai", "perspective.deep").id == "x-ai/grok-test"
     assert cfg.model("xai", "perspective.deep", transport="direct").id == "grok-4.7"
+
+
+def test_provider_error_hides_the_account_id():
+    from scse.providers.base import ProviderError
+
+    text = str(ProviderError("HTTP 402: {'user_id': 'user_" + "a1B2" * 7 + "'}", status=402))
+    assert "user_a1B2" not in text and "[REDACTED]" in text

@@ -128,6 +128,10 @@ def compile_run(engine, out_dir: Path, *, extra_limitations: list[str] | None = 
         "unverifiedModelIds": engine.config.unverified_models(engine.roster.providers, engine.transport),
         "transport": sorted({s.transport for s in engine.roster.seats}),
         "usage": {k: vars(v) for k, v in engine.usage.items()},
+        # "stopped" = a budget, token or credit limit ended the run early; stopReason says which one.
+        "status": "stopped" if engine.stopped_reason else "completed",
+        "stopReason": engine.stopped_reason, "lastRound": engine.current_round,
+        "failedTurns": len(failed),
         "ledgerIntact": engine.ledger.verify(), "events": len(engine.ledger.events),
         "note": "Seeds não asseguram determinismo de modelos externos.",
     }

@@ -134,6 +134,7 @@ class DeliberationEngine:
         self.token_budget = sim.get("tokenBudget")
         self.max_cost = sim.get("maxCostUsd")
         self.stopped_reason: str | None = None
+        self.current_round: str | None = None  # last round started; tells where a stopped run stopped
         self.credit_exhausted: str | None = None  # set on HTTP 402: later calls are skipped, the run stops
         self._factory = providers_factory or (lambda spec: build_provider(spec, dry_run=dry_run))
         self._providers: dict[str, Provider] = {}
@@ -219,7 +220,9 @@ class DeliberationEngine:
                 except ProviderError as exc:
                     stats["error"] = str(exc)
                     if exc.status == 402:
-                        self.credit_exhausted = f"HTTP 402 em {provider.name}: crédito ou limite da chave esgotado"
+                        cause = re.search(r"""['"]reason['"]:\s*['"](\w+)['"]""", str(exc))
+                        self.credit_exhausted = (f"HTTP 402 em {provider.name}: crédito ou limite da chave esgotado"
+                                                 + (f" ({cause.group(1)})" if cause else ""))
                     if not exc.retryable or transport_try == 2:
                         return None, stats
                     time.sleep(2 ** transport_try)
@@ -299,6 +302,7 @@ class DeliberationEngine:
                     open_questions=[q["text"] for q in self.questions], max_actions=self.max_actions)
 
     def _run_round(self, round_id: str, round_index: int) -> int:
+        self.current_round = round_id
         self.ledger.emit("round.started", round_id=round_id, name=self._round_name(round_id))
         self._before_round(round_id)
         seats = self._speaking_order(round_index)
