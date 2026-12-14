@@ -1,0 +1,161 @@
+{
+  "scenarioId": "GOV-BR-001",
+  "label": "stratified-weighted",
+  "outDir": "runs/GOV-BR-001/20261214T152031Z-stratified-weighted",
+  "snapshotHash": "e39ad2c7deeb7a565f0764c8163b25ace73176dd9745880f896a95660c507c92",
+  "sensitivity": {
+    "replicates": 1,
+    "metrics": {
+      "publicClaims": {
+        "values": [
+          136
+        ],
+        "mean": 136.0,
+        "stdev": 0.0
+      },
+      "challenges": {
+        "values": [
+          23
+        ],
+        "mean": 23.0,
+        "stdev": 0.0
+      },
+      "withdrawn": {
+        "values": [
+          1
+        ],
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "revised": {
+        "values": [
+          3
+        ],
+        "mean": 3.0,
+        "stdev": 0.0
+      },
+      "amendments": {
+        "values": [
+          19
+        ],
+        "mean": 19.0,
+        "stdev": 0.0
+      },
+      "tensions": {
+        "values": [
+          5
+        ],
+        "mean": 5.0,
+        "stdev": 0.0
+      },
+      "minorityOpinions": {
+        "values": [
+          1
+        ],
+        "mean": 1.0,
+        "stdev": 0.0
+      },
+      "insufficientGrounding": {
+        "values": [
+          2
+        ],
+        "mean": 2.0,
+        "stdev": 0.0
+      }
+    },
+    "tensionStructureJaccard": {
+      "mean": null,
+      "note": "Sobreposição dos pares estrato(tese)<-estrato(contestação) entre réplicas; baixa sobreposição indica resultado sensível a seed/modelo/ordem de fala."
+    }
+  },
+  "providerScorecard": {
+    "anthropic": {
+      "turns": 27.0,
+      "schemaValidRate": 0.5556,
+      "repairRate": 0.0,
+      "refusalRate": 0.0,
+      "failureRate": 0.4444,
+      "rejectedActionRate": 0.0,
+      "claims": 29.0,
+      "groundingRate": 1.0,
+      "invalidCitationRate": 0.0,
+      "hypothesisShare": 0.6897,
+      "challengesPerR3Turn": 1.2,
+      "receivedChallengeRate": 0.0455,
+      "responsivenessRate": 0.0,
+      "minorityOpinions": 0.0,
+      "criticGroundedRate": 0.2778,
+      "selfSupportShare": 0.0,
+      "selfChallengeShare": 0.0,
+      "baselineShare": 0.25
+    },
+    "gemini": {
+      "turns": 30.0,
+      "schemaValidRate": 0.4667,
+      "repairRate": 0.0333,
+      "refusalRate": 0.0,
+      "failureRate": 0.5333,
+      "rejectedActionRate": 0.0,
+      "claims": 28.0,
+      "groundingRate": 1.0,
+      "invalidCitationRate": 0.0,
+      "hypothesisShare": 0.75,
+      "challengesPerR3Turn": 0.4,
+      "receivedChallengeRate": 0.2692,
+      "responsivenessRate": 0.5714,
+      "minorityOpinions": 1.0,
+      "criticGroundedRate": 0.0455,
+      "selfSupportShare": 0.6667,
+      "selfChallengeShare": 1.0,
+      "baselineShare": 0.25
+    },
+    "openai": {
+      "turns": 27.0,
+      "schemaValidRate": 0.7037,
+      "repairRate": 0.0,
+      "refusalRate": 0.0,
+      "failureRate": 0.2963,
+      "rejectedActionRate": 0.0,
+      "claims": 43.0,
+      "groundingRate": 1.0,
+      "invalidCitationRate": 0.0,
+      "hypothesisShare": 0.8605,
+      "challengesPerR3Turn": 1.4,
+      "receivedChallengeRate": 0.0278,
+      "responsivenessRate": 0.0,
+      "minorityOpinions": 0.0,
+      "criticGroundedRate": 0.5,
+      "selfSupportShare": 0.875,
+      "selfChallengeShare": 0.0,
+      "baselineShare": 0.25
+    },
+    "xai": {
+      "turns": 25.0,
+      "schemaValidRate": 0.64,
+      "repairRate": 0.0,
+      "refusalRate": 0.0,
+      "failureRate": 0.36,
+      "rejectedActionRate": 0.0,
+      "claims": 36.0,
+      "groundingRate": 0.9444,
+      "invalidCitationRate": 0.0357,
+      "hypothesisShare": 0.5833,
+      "challengesPerR3Turn": 1.6,
+      "receivedChallengeRate": 0.0,
+      "minorityOpinions": 0.0,
+      "criticGroundedRate": 0.4643,
+      "selfSupportShare": 0.2857,
+      "selfChallengeShare": 0.0,
+      "baselineShare": 0.25
+    }
+  },
+  "runs": [
+    "GOV-BR-001-stratified-weighted-r1-845915c0"
+  ],
+  "review": {
+    "mergedPacket": "runs/GOV-BR-001/20261214T152031Z-stratified-weighted/merged-packet.json",
+    "reviewSheet": "runs/GOV-BR-001/20261214T152031Z-stratified-weighted/review-sheet.md",
+    "decisionsTemplate": "runs/GOV-BR-001/20261214T152031Z-stratified-weighted/decisions.template.json",
+    "proposals": 28
+  }
+}

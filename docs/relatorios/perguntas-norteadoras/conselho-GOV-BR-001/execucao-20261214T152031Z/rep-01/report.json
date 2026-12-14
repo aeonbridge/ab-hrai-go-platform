@@ -1,0 +1,2377 @@
+{
+  "runId": "GOV-BR-001-stratified-weighted-r1-845915c0",
+  "scenarioId": "GOV-BR-001",
+  "mode": "governanceReview",
+  "asOfDate": "2026-11-14",
+  "manifest": {
+    "snapshotHash": "e39ad2c7deeb7a565f0764c8163b25ace73176dd9745880f896a95660c507c92",
+    "models": [
+      "anthropic:anthropic/claude-opus-5.5@Anthropic",
+      "anthropic:anthropic/claude-sonnet-5.5@Anthropic",
+      "gemini:google/gemini-3.8-flash@Google AI Studio",
+      "gemini:google/gemini-4-argon@Google AI Studio",
+      "openai:openai/gpt-6-sol@OpenAI",
+      "openai:openai/gpt-6.1-terra@OpenAI",
+      "xai:x-ai/grok-4.6@xAI",
+      "xai:x-ai/grok-4.7@xAI"
+    ],
+    "syntheticCouncil": true,
+    "runSeed": 2026
+  },
+  "sourceInventory": [
+    {
+      "id": "PBIA-DOC",
+      "uri": "https://indico.rnp.br/event/155/contributions/1369/attachments/569/876/Plano_Brasileiro_de_IA.pdf",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "PBIA-BUDGET",
+      "uri": "https://timesbrasil.com.br/brasil/plano-de-ia-preve-r-23-bilhoes-para-reduzir-dependencia-tecnologica-do-brasil/",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "PBIA-GOV",
+      "uri": "https://teletime.com.br/23/07/2025/governo-forma-grupo-ministerial-para-executar-plano-brasileiro-de-ia/",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "PBIA-HPC",
+      "uri": "https://www.mobiletime.com.br/noticias/20/08/2026/governo-supercomputador2/",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "PL2338",
+      "uri": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "LGPD",
+      "uri": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-CTX-COMPUTE",
+      "uri": "urn:scse:brasil-ficticio:ctx:compute",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-CTX-TALENT",
+      "uri": "urn:scse:brasil-ficticio:ctx:talent",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-CTX-GOVCAP",
+      "uri": "urn:scse:brasil-ficticio:ctx:govcap",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-CTX-PUBSVC",
+      "uri": "urn:scse:brasil-ficticio:ctx:pubsvc",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-CTX-LABOR",
+      "uri": "urn:scse:brasil-ficticio:ctx:labor",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-REG",
+      "uri": "urn:scse:brasil-ficticio:pos:regulators",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-PUBOP",
+      "uri": "urn:scse:brasil-ficticio:pos:publicOperators",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-BIZ",
+      "uri": "urn:scse:brasil-ficticio:pos:business",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-RES",
+      "uri": "urn:scse:brasil-ficticio:pos:research",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-CIV",
+      "uri": "urn:scse:brasil-ficticio:pos:civilSociety",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-WRK",
+      "uri": "urn:scse:brasil-ficticio:pos:workers",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-AFF",
+      "uri": "urn:scse:brasil-ficticio:pos:affectedGroups",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "BRF-POS-INF",
+      "uri": "urn:scse:brasil-ficticio:pos:infrastructure",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "EBIA-DOC",
+      "uri": "https://ses.sp.bvs.br/wp-content/uploads/2021/07/U_PT-MCTI-GM-4979_130721.pdf",
+      "verificationStatus": "pending"
+    },
+    {
+      "id": "WORLD-BRF",
+      "uri": "urn:scse:world:brasil-ficticio",
+      "verificationStatus": "pending"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F001",
+      "requirementId": "PL2338:applicability",
+      "status": "proposalOnly",
+      "legalSourceIds": [
+        "PL2338"
+      ],
+      "evidenceIds": [],
+      "rationale": "Instrumento em tramitação; usado apenas como cenário prospectivo (FR-08).",
+      "reviewedByHuman": false
+    },
+    {
+      "id": "F002",
+      "requirementId": "LGPD:applicability",
+      "status": "requiresLegalReview",
+      "legalSourceIds": [
+        "LGPD"
+      ],
+      "evidenceIds": [],
+      "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+      "reviewedByHuman": false
+    },
+    {
+      "id": "F003",
+      "requirementId": "PBIA-DOC:applicability",
+      "status": "requiresLegalReview",
+      "legalSourceIds": [
+        "PBIA-DOC"
+      ],
+      "evidenceIds": [],
+      "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+      "reviewedByHuman": false
+    },
+    {
+      "id": "F004",
+      "requirementId": "EBIA-DOC:applicability",
+      "status": "requiresLegalReview",
+      "legalSourceIds": [
+        "EBIA-DOC"
+      ],
+      "evidenceIds": [],
+      "rationale": "Modo de política: a fonte vigente contextualiza a deliberação; conclusões de conformidade não são emitidas neste modo.",
+      "reviewedByHuman": false
+    }
+  ],
+  "claims": [
+    {
+      "id": "C0081-R2",
+      "text": "GM-09 menciona trabalho, mas não especifica o alcance das regras propostas. Recomenda-se negociar previamente a adoção de IA que altere tarefas, avaliação ou condições de trabalho, com informação suficiente e canais para pessoas sem representação coletiva. Decisões relevantes devem ter contestação e revisão humana com poder de correção. O texto atualizado do PL e evidências de cobertura efetiva desses mecanismos poderiam alterar a proposta; o projeto não é obrigação vigente.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-WRK",
+        "PL2338",
+        "GM-09"
+      ],
+      "agentId": "agent:workers-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0082-R2",
+      "text": "A formação de especialistas e servidores em GM-19 não explicita requalificação de trabalhadores expostos. Acrescentar financiamento identificável, tempo remunerado de formação e prioridade ao Norte e Nordeste, com acompanhamento de acesso e resultados por região. Na premissa fictícia, 31% das ocupações formais têm alta exposição, o que não equivale a empregos perdidos. Dados de cobertura, custos e resultados por território poderiam alterar a priorização.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-LABOR",
+        "BRF-POS-WRK",
+        "GM-19",
+        "CF-11"
+      ],
+      "agentId": "agent:workers-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0083-R2",
+      "text": "Reformular GM-10 para distinguir claramente mecanismo desejado de conteúdo confirmado do PL: sua descrição atual é uma expectativa inferida, não comprovação de obrigação aprovada ou vigente. Manter como proposta avaliação prévia e periódica dos efeitos sobre tarefas e autonomia, com participação dos afetados e medidas corretivas. A conferência do texto atualizado do PL poderia mudar a descrição e a extensão da proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "PL2338",
+        "BRF-POS-WRK"
+      ],
+      "agentId": "agent:workers-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0084-R2",
+      "text": "Orientar GM-18 a modelos e avaliações para o português brasileiro e suas variedades regionais, desenvolvidos com universidades públicas e participação remunerada de trabalhadores linguísticos. A combinação da escala do português brasileiro com a base científica pública pode gerar capacidade difícil de reproduzir fora desse contexto. Exige investimento, proteção dos dados e prevenção de trabalho precário; avaliações comparativas de desempenho regional, custos e condições de trabalho poderiam confirmar ou refutar a vantagem.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-18",
+        "CF-03",
+        "CF-09",
+        "CF-14"
+      ],
+      "agentId": "agent:workers-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0085-R2",
+      "text": "O modelo não explicita energia e meio ambiente. Antes de apoiar novas instalações computacionais, a União deveria condicionar o apoio a estudo local de capacidade de transmissão e disponibilidade de água e à publicação periódica de consumo e emissões. Operadores e comunidades vizinhas seriam afetados. CF-02 e o estudo setorial fictício apontam possível gargalo; medições locais que mostrassem capacidade suficiente e baixo impacto poderiam mudar a exigência proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-02",
+        "BRF-POS-INF",
+        "GM-17"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0086-R2",
+      "text": "O PBIA prevê recursos até 2028, mas o modelo não apresenta um plano de continuidade para operação, manutenção e supervisão. O grupo de acompanhamento deveria publicar cenários plurianuais de custos e fontes para infraestrutura e fiscalização, antes da transição de 2027, sem presumir corte após 2028. Afeta pesquisadores, usuários públicos e autoridades. Compromissos orçamentários verificáveis que já cubram esses custos reduziriam a necessidade de novo instrumento.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "GM-15",
+        "PBIA-BUDGET",
+        "CTX-03",
+        "IND-POST2028-FUNDING"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0087-R2",
+      "text": "Reformular GM-17 para que a expansão do supercomputador e do armazenamento não seja apoiada sem comparação prévia de custo total com alternativas interoperáveis. Exigir plano de operação, manutenção, acesso e portabilidade, inclusive para pesquisa e serviços públicos. Não se afirma que o componente já exija autossuficiência em chips; o risco de mantê-lo sem esses critérios é financiar capacidade cara ou dependente de fornecedor sem acesso confiável. Uma comparação independente favorável ao desenho atual mudaria a proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "PBIA-HPC",
+        "CF-12",
+        "BRF-CTX-COMPUTE"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0088-R2",
+      "text": "Vincular GM-18 a acesso transparente à computação para pesquisa e avaliação de modelos em português brasileiro, com critérios que não excluam instituições de regiões menos atendidas. A combinação da escala do português do Brasil com a base científica pública e a matriz elétrica é uma oportunidade específica, embora não exclusiva, difícil de reproduzir integralmente em outro país. Custos elétricos, dependência de chips e desigualdade regional limitam a vantagem; dados de acesso regional e avaliações independentes que não mostrem ganhos justificariam rever o desenho.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-18",
+        "PBIA-HPC",
+        "CF-02",
+        "CF-03",
+        "CF-09",
+        "CF-11",
+        "CF-12"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0089-R2",
+      "text": "Omissão (Q1): a matriz marca labor-relations como coberta, mas de forma frágil, apenas por GM-04 e GM-09, que são propostos (PL 2338 em tramitação na Câmara, CTX-01). GM-09 diz que o alcance sobre trabalho 'precisa ser conferido'. Nenhum componente em vigor cobre negociação coletiva sobre adoção de IA, informação prévia a trabalhadores ou supervisão humana no trabalho. Com 31% das ocupações formais em alta exposição (IND-HIGH-EXPOSURE-JOBS, BRF-CTX-LABOR) e a transição de governo em janeiro de 2027 (CTX-03), o tema depende de um projeto sem data de votação. Proposta: modificar GM-09 e acrescentar um mecanismo, que não dependa do PL, de consulta e negociação coletiva prévia à implantação de IA que afete postos e condições de trabalho, começando pelo serviço público federal (37 sistemas, IND-PUBLIC-AI-SYSTEMS). Limite: a representação sindical é desigual entre setores, e o desenho precisa de formato alternativo para categorias sem sindicato forte. Mudaria minha posição: o texto do PL mostrar obrigação de negociação coletiva e supervisão humana com sanção.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-WRK",
+        "BRF-CTX-LABOR",
+        "PL2338-SENADO",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0090-R2",
+      "text": "Omissão (Q1): regional-inequality é lacuna na matriz (nenhum componente), embora 3 assentos a esperassem. GM-19 e GM-02 fixam metas de formação sem recorte territorial ou setorial. A requalificação cobre menos o Norte e o Nordeste (BRF-CTX-LABOR, CF-11), e 71% dos especialistas estão no Sudeste (BRF-CTX-TALENT, fictício). Sem recorte, a difusão da IA tende a concentrar ganhos onde já há capacidade e a deixar a exposição (31%) onde há menos amparo. Proposta: adicionar uma linha de requalificação financiada, com cota regional e prioridade a ocupações de alta exposição, gerida com participação de representantes de trabalhadores e vinculada a GM-19, com indicadores por região no painel GM-16. Risco: custo e a incerteza sobre financiamento pós-2028 (IND-POST2028-FUNDING, fictício). Mudaria minha posição: dados de execução do PBIA mostrarem cobertura equilibrada entre regiões.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-CTX-LABOR",
+        "BRF-CTX-TALENT",
+        "BRF-POS-WRK",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0091-R2",
+      "text": "Omissão (Q1): participation também é lacuna na matriz. A governança do PBIA e do SIA não prevê assento ou consulta formal a trabalhadores, e GM-15 é um grupo interministerial. GM-10 (avaliação de impacto) está só inferida, sem participação de quem sofre o impacto. Proposta: modificar GM-10 e GM-15 para incluir representação de trabalhadores e de profissões regulamentadas na avaliação de impacto sobre emprego e na revisão anual do PBIA, com publicação das avaliações. Evidência: apenas 6 dos 37 sistemas federais têm avaliação de impacto publicada e 2 têm canal de contestação humana (BRF-CTX-PUBSVC, fictício). Risco: custo de coordenação e representação desigual entre setores. Mudaria minha posição: evidência de que consultas abertas já alcançam categorias com pouca organização.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-WRK",
+        "BRF-POS-CIV",
+        "PBIA-GOV"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0092-R2",
+      "text": "Vantagem (Q3), hipótese: o Brasil poderia combinar a infraestrutura pública digital (CF-01: gov.br e serviços digitais de escala nacional) com a cultura de contestação e o controle externo (CF-13: TCU, MP e Judiciário) para criar um registro público de IA no serviço público com avaliação de impacto sobre trabalho e canal de contestação humana obrigatório, modificando GM-20 e GM-16. A vantagem seria distintiva porque poucos países têm plataformas públicas de escala nacional e controle externo ativo sobre elas, o que permite exigir supervisão humana real, e não formal, em escala. Custos e riscos: 140 fiscais (IND-AI-INSPECTORS, fictício) são insuficientes e o escopo precisa ser escalonado. A tese extrapola as fontes, pois não há evidência de que o controle externo vá assumir esse papel.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-PUBSVC",
+        "EBIA-TCU",
+        "BRF-CTX-GOVCAP"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0093-R2",
+      "text": "O modelo apresenta omissão crítica ao não incluir a desigualdade regional e de conectividade como dimensão estruturante de governança. Em um cenário em que a cobertura de rede é desigual (CF-11) e 37 sistemas federais de IA já operam com escassa transparência (BRF-CTX-PUBSVC), a ausência de parâmetros para populações desconectadas resulta em bloqueios automatizados sem possibilidade real de defesa ou acesso a direitos básicos (BRF-POS-AFF). Deve-se adicionar diretriz mandatória de proteção contra exclusão algorítmica regional.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0094-R2",
+      "text": "O mecanismo GM-10 prevê direitos de explicação e contestação de modo genérico e futuro (atrelado ao PL 2338), desconsiderando a urgência operacional de quem sofre decisões automatizadas hoje: apenas 2 de 37 sistemas federais possuem canal de contestação humana documentado (BRF-CTX-PUBSVC) e cidadãos relatam negativas arbitrárias sem explicação (BRF-POS-AFF). É imperativo modificar GM-10 para instituir canais acessíveis por vias não exclusivamente digitais e linguagem simples, integrados às garantias da LGPD.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0095-R2",
+      "text": "O componente GM-20 estimula a difusão de IA no serviço público sem condicioná-la à prévia infraestrutura de atendimento híbrido ou presencial. Fomentar a automação estatal rápida sem garantias de retaguarda humana prejudica diretamente beneficiários em áreas de baixa conectividade, onde triagens automatizadas tornam-se barreiras intransponíveis de exclusão social (BRF-POS-AFF, BRF-CTX-PUBSVC). O componente deve ser modificado para proibir a eliminação de vias alternativas presenciais na prestação de serviços públicos essenciais.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0096-R2",
+      "text": "A articulação singular entre a vasta infraestrutura pública digital nacional (CF-01: gov.br, Pix), a acentuada disparidade regional de acesso (CF-11) e a consolidada atuação dos órgãos de controle e cultura de contestação (CF-13) permite ao Brasil liderar o desenho de um modelo internacional pioneiro de IA pública inclusiva. Ao modificar GM-20 para obrigar sistemas de IA estatal a operarem com redundância para baixa conectividade e trilhas de contestação acessíveis, o país estabelece um padrão regulatório de resiliência e equidade difícil de replicar por nações sem esse ecossistema público.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": [
+        "C0172-R3"
+      ]
+    },
+    {
+      "id": "C0097-R2",
+      "text": "O modelo apoia o financiamento de pesquisa e infraestrutura computacional exclusivamente no ciclo 2024-2028 do PBIA (GM-02, PBIA-DOC, PBIA-BUDGET), que está sujeito à programação orçamentária anual (PBIA-AXES), apresenta execução parcial de 25 das 54 ações (CTX-02, IND-PBIA-ACTIONS-DELIVERED) e enfrentará transição de governo e legislatura em janeiro de 2027 (CTX-03). Além disso, a matriz de cobertura revela lacuna total em desigualdade regional (CF-11), enquanto 71% dos 42 mil especialistas em IA concentram-se no Sudeste, com evasão anual de 9% para o exterior (BRF-CTX-TALENT, IND-AI-TALENT), e 85% da computação roda em nuvens estrangeiras (BRF-CTX-COMPUTE, IND-FOREIGN-COMPUTE-SHARE, CF-12). Deve-se modificar GM-02 para instituir garantias legais de financiamento plurianual contínuo pós-2028 via FNDCT (IND-POST2028-FUNDING, BRF-POS-RES), reduzindo a vulnerabilidade de laboratórios à intermitência de editais e vinculando o acesso ao supercomputador (GM-17, PBIA-HPC) a cotas mínimas de alocação de processamento e bolsas de fixação para instituições científicas públicas (CF-09) do Norte, Nordeste e Centro-Oeste. Evidência que mudaria esta posição: comprovação documental de que os recursos do FNDCT para IA já possuem blindagem plurianual automática pós-2028 imune a contingenciamentos na transição de 2027 e metas regionais vinculantes em execução.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "PBIA-DOC",
+        "PBIA-BUDGET",
+        "PBIA-AXES",
+        "PBIA-HPC",
+        "BRF-CTX-TALENT",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-RES"
+      ],
+      "agentId": "agent:research-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0098-R2",
+      "text": "Embora a matriz de cobertura classifique a governança de dados como coberta em vigor por GM-03 (LGPD) e GM-13 (ANPD), esses componentes tratam apenas da proteção de dados pessoais, omitindo mecanismos de curadoria, padronização e abertura de bases de dados para pesquisa científica e treinamento de modelos (BRF-POS-RES). No cenário de novembro de 2026, com o PL 2338/2023 ainda sem aprovação definitiva na Câmara (CTX-01, PL2338, IND-PL2338-STATUS) e indefinição sobre regras de direitos autorais em treinamento (GM-08), a ausência de uma infraestrutura de dados abertos de qualidade gera insegurança jurídica para pesquisadores e risco de ociosidade ou baixa eficácia da infraestrutura nacional de HPC (GM-17, PBIA-HPC). Propõe-se adicionar ao modelo um Regime e Infraestrutura Nacional de Dados Abertos para Pesquisa em IA, gerido em rede pela base científica pública (CF-09) e pelo centro de transparência algorítmica (GM-21), com protocolos de anonimização homologados pela ANPD (GM-13) para liberar o uso científico seguro de dados públicos estratégicos (CF-01, CF-04, CF-05, CF-06). Evidência que mudaria esta posição: demonstração de que diretrizes vigentes da ANPD já asseguram isenção e segurança jurídica plena para mineração de textos e dados por instituições de pesquisa (CF-09).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-RES",
+        "LGPD",
+        "PL2338",
+        "PBIA-HPC",
+        "PBIA-DOC"
+      ],
+      "agentId": "agent:research-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0099-R2",
+      "text": "O modelo concentra o monitoramento e a avaliação do PBIA exclusivamente em um grupo de trabalho interministerial interno ao Poder Executivo (GM-15, PBIA-GOV, CTX-04) e em um painel público (GM-16), apoiando-se na premissa insustentável de que a autoavaliação governamental é suficiente para aferir entregas e impactos. Em novembro de 2026, a fragilidade desse desenho fica evidente na divergência crítica entre relatos de execução do plano — que variam de 30-35% a 56% das 54 ações (CTX-02, IND-PBIA-ACTIONS-DELIVERED) — e na falta de dados granulares (PBIA-AXES), enquanto apenas 6 dos 37 sistemas federais de IA em produção possuem avaliação de impacto publicada (BRF-CTX-PUBSVC, IND-PUBLIC-AI-SYSTEMS). Manter GM-15 como instância única de avaliação durante a transição presidencial de janeiro de 2027 (CTX-03) cria alto risco de descontinuidade arbitrária de projetos científicos por falta de auditoria confiável e perpetua a baixa transparência no setor público. Deve-se modificar GM-15 para extinguir o monopólio de autoavaliação do Executivo, instituindo avaliação técnica e de impacto independente conduzida por comitê científico autônomo (BRF-POS-RES, CF-09), com dados abertos auditáveis em articulação com o controle externo (CF-13, EBIA-TCU). Evidência que mudaria esta posição: publicação de auditoria externa e microdados orçamentários e físicos que reconciliem integralmente a divergência entre 30-35% e 56% de execução do PBIA.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "PBIA-GOV",
+        "PBIA-AXES",
+        "BRF-POS-RES",
+        "BRF-CTX-PUBSVC",
+        "EBIA-TCU"
+      ],
+      "agentId": "agent:research-02",
+      "challengedBy": [
+        "C0165-R3"
+      ]
+    },
+    {
+      "id": "C0100-R2",
+      "text": "Para construir uma vantagem competitiva distintiva, o modelo deve modificar GM-18 (Modelos de linguagem em português) integrando-o estruturalmente a GM-17 (supercomputador, PBIA-HPC) e GM-21 (Centro da UFMG) para criar um Consórcio Público de Modelos Fundacionais de Pesos Abertos e Benchmarks de Avaliação em Português Brasileiro e Línguas Indígenas e Regionais (BRF-POS-RES). Essa vantagem é distintiva e difícil de replicar por outros países porque nasce da combinação única de quatro ativos brasileiros: escala continental de mais de 200 milhões de falantes de português sub-representados em corpora e avaliações globais (CF-03); pluralismo linguístico indígena e regional (CF-14); matriz elétrica majoritariamente renovável capaz de alimentar o treinamento intensivo de modelos com baixa pegada de carbono (CF-02); e rede pública capilar de universidades e institutos científicos (CF-09). Ao disponibilizar modelos abertos auditáveis e suítes de avaliação calibradas para a realidade linguística e socioeconômica nacional e latino-americana (CF-07), o país reduz a dependência de caixas-pretas em nuvens estrangeiras (CF-12, IND-FOREIGN-COMPUTE-SHARE). O desenho envolve custos e riscos explícitos que precisam ser geridos: alto custo fiscal para atualização de aceleradores importados (CF-12), gargalos de transmissão elétrica para data centers (CF-02, BRF-POS-INF), evasão de talentos que treinam esses modelos (BRF-CTX-TALENT) e necessidade de protocolos éticos para não violar direitos de povos indígenas e comunidades tradicionais na coleta linguística (CF-04, CF-14, perspectiva ausente no pacote). Evidência que mudaria esta posição: comprovação de que modelos comerciais estrangeiros fechados já atingem paridade de precisão, custo e adequação cultural em variedades brasileiras e línguas indígenas.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "PBIA-HPC",
+        "PBIA-DOC",
+        "BRF-POS-RES",
+        "BRF-CTX-COMPUTE",
+        "BRF-CTX-TALENT",
+        "BRF-POS-INF"
+      ],
+      "agentId": "agent:research-02",
+      "challengedBy": [
+        "C0162-R3"
+      ]
+    },
+    {
+      "id": "C0101-R2",
+      "text": "Omissão de mecanismo, embora a matriz marque public-sector-use como coberto por GM-01, GM-02, GM-19 e GM-20. Esses componentes tratam estratégia, eixo de plano, capacitação e entrega por empresas públicas; não tratam o ato de compra que o gestor estadual assina sob a lei de licitações e o orçamento anual. Na premissa fictícia do pacote há 37 sistemas federais em produção, 6 com avaliação de impacto publicada e 2 com canal de contestação humana documentado (BRF-CTX-PUBSVC, IND-PUBLIC-AI-SYSTEMS). BRF-POS-PUBOP registra preocupação do operador com compras, dependência de fornecedor e responsabilização administrativa. O PL 2338 não é obrigação vigente (CTX-01, IND-PL2338-STATUS, GM-04). Adicionar regime de compra de IA, distinto de licitação genérica de software, exigível já nesta data: cláusulas de saída e portabilidade de dados e do modelo; vedação de exclusividade sem justificativa publicada; avaliação de impacto publicada antes da produção quando o sistema nega benefício ou direito; canal de contestação humana nomeado como condição de pagamento. Quem é afetado: o gestor que autoriza o sistema e é avaliado por meta de digitalização. Esse conflito me leva a subestimar a experiência de quem contesta, ponto cego deste assento; a condição de pagamento entra por segurança jurídica do gestor, não por representação de usuários. Não proponho auditoria universal: na premissa de 140 servidores de fiscalização e 18% dos órgãos com unidade de governança (IND-AI-INSPECTORS, CTX-05, BRF-CTX-GOVCAP), a unidade fiscalizável é o dossiê do órgão comprador, não a inspeção central de todos os sistemas (T5, T6). Mudaria de posição se já houvesse norma vinculante de compras com essas cláusulas, ou se os sistemas em produção fossem apenas pilotos sem decisão sobre direitos.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-PUBOP",
+        "BRF-CTX-PUBSVC",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "PBIA-DOC",
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "GM-04",
+        "GM-01",
+        "GM-02",
+        "GM-19",
+        "GM-20",
+        "IND-AI-INSPECTORS",
+        "CTX-05",
+        "BRF-CTX-GOVCAP"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0102-R2",
+      "text": "Excesso a reformular em GM-20. O componente entrega IA no serviço público por CPQD, Serpro e Dataprev. Mantido como caminho padrão, sem competição nem saída, três empresas federais viram fornecedor de fato único, que é o risco registrado em BRF-POS-PUBOP. Para esta perspectiva de secretaria estadual, a dependência é paga com orçamento anual: se o stack muda, a fila federal não alcança o estado ou o modelo é descontinuado, o gestor responde pelo serviço parado e não tem cláusula de saída. Risco de manter como está: o ganho de produtividade fica refém de um stack, e o órgão contorna o canal oficial com compra opaca, piorando a responsabilização. Reformular, não remover: empresas públicas como opção qualificada, adesão estadual voluntária, portabilidade obrigatória. O ativo de empresas públicas de tecnologia consta do plano (PBIA-DOC) e não deve ser descartado. Mudaria de posição se o modelo de contratação do IA Brasil, publicado, mostrasse competição aberta, cláusula de saída e regra de adesão estadual.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "BRF-POS-PUBOP",
+        "PBIA-DOC"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0103-R2",
+      "text": "Omissão parcial: a matriz marca funding-continuity como coberto por GM-02 e GM-22, mas esses instrumentos acabam em 2028, dependem de programação anual e não substituem o marco legal (premissa do modelo, CTX-02, PBIA-BUDGET, PBIA-AXES, PBIA-DOC). IND-POST2028-FUNDING igual a 1,0 é premissa fictícia, não evidência. Em 14/11/2026 as prioridades do governo que assume em janeiro de 2027 não constam do pacote (CTX-03). O modelo não considera a regra de ponte para o gestor que, sob orçamento anual, assina agora contrato de IA que atravessa a troca de governo. Modificar GM-02 para exigir: fonte orçamentária identificada ano a ano; vedação de tratar crédito do PBIA ou contrapartida do FNDCT como receita garantida após 2028; se o ciclo encolher, proteger primeiro a capacidade de supervisionar sistemas que já negam benefício, não só infraestrutura e pesquisa (T1). Quem é afetado: secretarias que contratam e fornecedores com obrigação vigente na transição. Mudaria de posição se houvesse apropriação plurianual já assegurada para as ações do PBIA usadas por estados, ou decisão oficial de continuidade contratual além de 2028.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "GM-22",
+        "CTX-02",
+        "CTX-03",
+        "PBIA-BUDGET",
+        "PBIA-AXES",
+        "PBIA-DOC",
+        "IND-POST2028-FUNDING"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0104-R2",
+      "text": "Vantagem condicional a CF-01, que é hipótese de trabalho e não achado. Se Pix e gov.br já alcançam grande parte da população, o desenho distintivo não é ter canal de contestação, regra genérica que qualquer país escreve. É obrigar sistemas públicos que decidem sobre o cidadão a autenticar pela identidade gov.br e a emitir o evento de contestação no mesmo canal em que a pessoa já recebe o serviço, com alternativa presencial ou telefônica. A secretaria estadual cumpre o dever de contestação sem comprar uma identidade nova de fornecedor estrangeiro, o que reduz aprisionamento e prazo de implantação. País sem trilho unificado de identidade e pagamento instantâneo em escala continental não copia esse atalho: teria de construir o trilho antes da regra. Custo: dependência da disponibilidade e das regras da plataforma federal, e meta de digitalização que pode contar acesso em vez de contestação resolvida. Risco CF-11: se a cobertura for menor no Norte e no Nordeste, padrão só digital aprofunda desigualdade; por isso a alternativa não digital é parte do padrão, não exceção. CF-13 e EBIA-TCU: o controle externo já alcançou a EBIA; tratar cada sistema estadual como objeto do mesmo controle é hipótese, não fato, mas é o que torna o padrão relevante para a segurança jurídica do gestor (T6). O padrão vincula quem fornecer, inclusive a opção qualificada de GM-20, e não restaura exclusividade. A vantagem cai se CF-01 não se confirmar, ou se evidência mostrar que gov.br não alcança quem os programas estaduais atendem, ou que canal do fornecedor já completa mais contestações.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-11",
+        "CF-13",
+        "EBIA-TCU",
+        "GM-20"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0105-R2",
+      "text": "GM-17 prevê infraestrutura, mas não especifica como distribuir seu acesso. Propõe-se reservar capacidade para startups e pesquisa por chamadas competitivas, publicar beneficiários e preços e exigir portabilidade entre provedores. Na simulação, 85% da capacidade de GPU usada por empresas nacionais está em nuvens de controle estrangeiro; capacidade local não garante, por si só, acesso competitivo. Dados de utilização, concentração e custos que mostrem acesso já equitativo poderiam mudar esta proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-BIZ",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0106-R2",
+      "text": "Embora GM-02 cubra financiamento até 2028, não explicita um mecanismo de continuidade posterior. Antes do fim do ciclo, propor programação plurianual sujeita à aprovação orçamentária, discriminando fontes e protegendo parcelas para infraestrutura, pesquisa e fiscalização, com avaliação independente. A transição de governo em 2027 aumenta a importância de tornar escolhas e compromissos verificáveis. Uma programação posterior já aprovada e suficientemente detalhada reduziria a necessidade desse acréscimo.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "PBIA-BUDGET",
+        "PBIA-GOV",
+        "CTX-03"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0107-R2",
+      "text": "GM-10 deve ser reformulado para distinguir explicitamente um mecanismo desejável do conteúdo efetivamente confirmado no PL 2338. Manter uma avaliação e direitos descritos genericamente como componente proposto pode gerar falsa segurança jurídica ou antecipar obrigações ainda não aprovadas. Propõe-se conferir o texto do projeto e identificar separadamente o direito vigente aplicável, inclusive a LGPD, sem reduzir a proteção das pessoas afetadas. A conferência do texto legislativo pode alterar a redação proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "PL2338",
+        "LGPD",
+        "CTX-01"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": [
+        "C0173-R3"
+      ]
+    },
+    {
+      "id": "C0108-R2",
+      "text": "GM-18 poderia financiar avaliações independentes e conjuntos de teste para português brasileiro e variedades regionais, com acesso competitivo para empresas e pesquisa e proteção de dados. A combinação da escala linguística brasileira com a base científica pública pode gerar produtos adaptados a um mercado difícil de replicar integralmente no exterior. Há custos de coleta e avaliação e riscos de exclusão linguística e uso indevido de dados. Evidência de que modelos existentes já atendem igualmente às variedades ou de que os custos superam os benefícios mudaria a prioridade.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-18",
+        "CF-03",
+        "CF-09",
+        "CF-14",
+        "LGPD"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0109-R2",
+      "text": "O modelo de governança apresenta uma omissão estrutural ao não prever instâncias formais, permanentes e deliberativas de participação social na supervisão do ecossistema de IA e na elaboração de padrões normativos pelo SIA (GM-05) e pelo GT Interministerial do PBIA (GM-15). Diante das severas desigualdades regionais e digitais (CF-11) e da pluralidade linguística e sociocultural do país (CF-14), delegar a regulação unicamente a instâncias burocráticas e reguladores setoriais (GM-14) marginaliza as populações vulneráveis. Deve-se adicionar formalmente um conselho de participação social multissetorial com representação de organizações de direitos, pesquisadores independentes e grupos afetados.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "PL2338",
+        "LGPD"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0110-R2",
+      "text": "O mecanismo de Avaliação de Impacto Algorítmico e sobre Direitos (GM-10) figura no modelo atual apenas como expectativa inferida e proposta no âmbito do PL 2338/2023 (GM-04, CTX-01). No entanto, o setor público já possui 37 sistemas federais de IA em produção, dos quais apenas 6 possuem avaliação de impacto publicada (BRF-CTX-PUBSVC, IND-PUBLIC-AI-SYSTEMS). Manter a salvaguarda de direitos atrelada à incerteza da tramitação legislativa desprotege a sociedade civil hoje. Propõe-se modificar GM-10 para estabelecer a obrigatoriedade imediata de Avaliação de Impacto em Direitos Humanos e Algorítmicos em todos os projetos e compras públicas federais de IA (GM-20).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "BRF-CTX-PUBSVC",
+        "PL2338",
+        "LGPD"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0111-R2",
+      "text": "O componente GM-20 (IA Brasil no serviço público) apresenta desenho excessivamente focado na difusão e celeridade técnica via estatais (CPQD, Serpro e Dataprev) sem incorporar contrapartidas obrigatórias de contestabilidade e explicação aos cidadãos. Manter o fomento e o desdobramento massivo de IA governamental sem condicionantes de direitos gera alto risco de dano irreparável: no cenário atual, apenas 2 dos 37 sistemas públicos federais possuem canal de contestação humana documentado (BRF-CTX-PUBSVC), o que viola as garantias do art. 20 da LGPD (GM-03) e marginaliza os usuários do serviço público (BRF-POS-CIV). GM-20 deve ser modificado para subordinar o financiamento e o deploy à comprovação de canal acessível de revisão humana.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "BRF-CTX-PUBSVC",
+        "LGPD"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0112-R2",
+      "text": "O Brasil detém uma oportunidade competitiva ímpar ao combinar a infraestrutura pública digital de escala massiva (gov.br e Pix, CF-01) com uma robusta cultura institucional de controle externo, fiscalização e justiciabilidade (CF-13, LGPD). Em vez de replicar modelos estrangeiros que postergam a proteção de direitos, o país deve modificar o componente GM-20 articulando-o com o Centro de Transparência Algorítmica (GM-21) para estabelecer um protocolo nacional de explicabilidade, auditoria pública e registro transparente de algoritmos de governo. Essa vantagem é distintiva porque decorre da capilaridade única do gov.br e da tradição constitucional brasileira, gerando uma marca soberana de 'IA Cidadã Auditável'. O custo reside na desaceleração inicial do desenvolvimento público, compensado pela drástica redução de riscos jurídicos e litigiosidade.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "BRF-CTX-PUBSVC",
+        "LGPD"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0113-R2",
+      "text": "Omissão: participação social (lacuna na matriz de cobertura). Nenhum componente do modelo institui assento ou consulta permanente da sociedade civil na governança do SIA, no grupo interministerial (GM-15) ou no painel (GM-16). O GM-15 só produz relatório anual interno. Isso importa agora porque a transição de governo em janeiro de 2027 (CTX-03) e o fim do ciclo do PBIA em 2028 (IND-POST2028-FUNDING, fictício) criam risco de descontinuidade sem pressão externa. Proposta: adicionar conselho consultivo com assento da sociedade civil, de grupos afetados e da academia, com direito a pedir revisão do plano e consulta pública antes de regulamentar o alto risco. Custo: secretaria-executiva e apoio a organizações de baixa capacidade técnica, que é o meu próprio limite. Meu ponto cego é o custo fiscal, e a proposta precisa de estimativa. Evidência que mudaria minha posição: mecanismo de participação já existente e documentado fora do pacote.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "PBIA-GOV",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0114-R2",
+      "text": "Omissão parcial: avaliação de impacto (GM-10) está coberta só por inferência. É um mecanismo 'esperado em marcos baseados em risco', sem texto que o ancore, e o PL 2338 é projeto, não obrigação vigente. Na prática, dos 37 sistemas federais em produção só 6 têm avaliação de impacto publicada e 2 têm canal de contestação humana (BRF-CTX-PUBSVC, fictício), e há relatos de negativas automatizadas sem explicação (BRF-POS-AFF). Proposta: modificar o GM-10 para uma medida infralegal, aplicável já ao setor público federal, com três elementos: inventário público dos sistemas (baixo custo), avaliação de impacto em direitos para os sistemas que decidem sobre acesso a benefícios e canal de contestação humana, apoiados no direito de revisão da LGPD (GM-03). Escalonar por risco, começando pelos programas sociais, por causa do limite de 140 fiscais (IND-AI-INSPECTORS). Risco: carga sobre os órgãos, 18% dos quais têm unidade de governança (BRF-CTX-GOVCAP).",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "BRF-CTX-GOVCAP",
+        "LGPD",
+        "PL2338"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0115-R2",
+      "text": "Omissão: desigualdade regional (lacuna na matriz). Nenhum componente trata do acesso desigual, e o Norte e o Nordeste têm menor cobertura de requalificação (BRF-CTX-LABOR, CF-11). Os sistemas públicos de IA também podem errar mais com variedades regionais e línguas indígenas (CF-14), e quem tem menos acesso tem mais dificuldade de contestar. Proposta: exigir que a avaliação de impacto de sistemas públicos inclua teste de desempenho por região e língua, com canal de contestação presencial ou não digital, e metas regionais no painel do PBIA (GM-16). Hipótese: faltam fontes sobre povos indígenas e comunidades tradicionais, que não foram consultados, o que indica a necessidade de consulta própria.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-LABOR",
+        "BRF-POS-AFF",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0116-R2",
+      "text": "Vantagem distintiva: a infraestrutura pública digital em escala (gov.br e Pix, CF-01), somada ao controle externo ativo (CF-13) e ao centro de transparência algorítmica da UFMG (CF-09, GM-21), permite criar um registro público nacional de IA no Estado, integrado ao gov.br, com explicação e contestação padronizadas ao cidadão. A vantagem é difícil de copiar porque depende da plataforma de identidade e dos serviços digitais de alcance nacional, e da cultura de contestação de TCU, MP e Judiciário; poucos países têm os dois ao mesmo tempo. Seria um diferencial de confiança para a IA pública. Custos e riscos: integração entre sistemas legados, dependência de Serpro e Dataprev (GM-20), risco de transparência apenas formal e a capacidade limitada de fiscalizar (140 servidores).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "EBIA-TCU",
+        "BRF-CTX-PUBSVC",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0117-R2",
+      "text": "Embora a matriz aponte cobertura formal em capacidade de fiscalizacao, o componente GM-02 (PBIA) omite a vinculacao direta de recursos orcamentarios e metas de pessoal para estruturar a supervisao regulatoria e a fiscalizacao escalonada. Em novembro de 2026, o contingente restrito a 140 servidores dedicados a fiscalizacao de IA (IND-AI-INSPECTORS, CTX-05, BRF-CTX-GOVCAP) e incapaz de auditar o mercado e os 37 sistemas federais ja em producao (IND-PUBLIC-AI-SYSTEMS). Deve-se modificar o GM-02 para destinar parcela obrigatoria do eixo de apoio regulatorio do PBIA (CTX-04) ao financiamento de ferramentas de auditoria, quadro permanente de fiscais e triagem escalonada por risco (BRF-POS-REG), evitando que a transicao governamental de 2027 (CTX-03) e o fim do ciclo em 2028 esvaziem a exigibilidade das normas.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-REG",
+        "BRF-CTX-GOVCAP",
+        "CTX-03",
+        "CTX-04",
+        "CTX-05",
+        "IND-AI-INSPECTORS",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:regulators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0118-R2",
+      "text": "O componente GM-20 (IA Brasil no servico publico) fomenta a implantacao de sistemas estatais, mas omite condicionantes vinculantes de conformidade previa baseadas na legislacao ja vigente (GM-03, LGPD). Com o PL 2338 ainda sem vigencia (CTX-01) e apenas 18% dos orgaos federais dotados de unidade de governanca de IA (BRF-CTX-GOVCAP), a entrada em producao ocorre sem salvaguardas: dos 37 sistemas federais ativos, somente 6 publicaram avaliacao de impacto e 2 possuem canal documentado de contestacao humana (BRF-CTX-PUBSVC), gerando negativas automatizadas opacas em programas sociais (BRF-POS-AFF). Deve-se modificar o GM-20 para exigir, como requisito de operacao e contratacao publica, unidade interna de governanca, avaliacao de impacto publicada e revisao humana acessivel nos termos da LGPD.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-GOVCAP",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "LGPD",
+        "CTX-01",
+        "IND-PUBLIC-AI-SYSTEMS"
+      ],
+      "agentId": "agent:regulators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0119-R2",
+      "text": "O componente GM-05 (SIA) ancora a articulacao entre a ANPD e os reguladores setoriais exclusivamente na aprovacao futura do PL 2338 (GM-04) e pressupoe um mandato amplo de supervisao ex-ante incompativel com o deficit real de 140 fiscais (IND-AI-INSPECTORS, BRF-CTX-GOVCAP). Manter a coordenacao interinstitucional dependente de um projeto com votacao adiada na Camara em novembro de 2026 (CTX-01) paralisa a fiscalizacao imediata, enquanto a promessa de auditar todo sistema de alto risco sem escalonamento gera sobrecarga regulatoria e inseguranca juridica (BRF-POS-REG). O GM-05 deve ser modificado para operar imediatamente por meio de acordos de cooperacao tecnica sob a LGPD vigente (GM-03) e normas setoriais (GM-13, GM-14), adotando fiscalizacao seletiva e escalonada focada em danos sistemicos comprovados.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-REG",
+        "BRF-CTX-GOVCAP",
+        "PL2338",
+        "LGPD",
+        "CTX-01",
+        "IND-AI-INSPECTORS"
+      ],
+      "agentId": "agent:regulators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0120-R2",
+      "text": "A combinacao entre a infraestrutura publica digital de escala nacional (CF-01, gov.br), uma autoridade de dados em operacao sob a LGPD (CF-10, GM-13) e o controle externo ativo de orgaos como o TCU (CF-13, EBIA-TCU) permite desenhar um mecanismo distintivo de supervisao regulatoria automatizada. Propõe-se modificar o mandato operacional de articulacao entre GM-13 (ANPD), GM-14 (reguladores setoriais) e GM-20 para integrar ao barramento do gov.br um protocolo padronizado de registro algoritmico, telemetria de auditoria e botao unico de contestacao humana. Essa vantagem e distintiva porque poucos paises reúnem identidade digital unificada em escala continental e justiciabilidade administrativa ativa, multiplicando a eficacia dos 140 fiscais (IND-AI-INSPECTORS), embora envolva custos de integracao e risco de judicializacao excessiva caso nao haja triagem por risco (BRF-POS-REG).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-REG",
+        "BRF-CTX-GOVCAP",
+        "BRF-CTX-PUBSVC",
+        "LGPD",
+        "EBIA-TCU",
+        "IND-AI-INSPECTORS"
+      ],
+      "agentId": "agent:regulators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0121-R2",
+      "text": "O GM-02 cobre o financiamento até 2028, mas não explicita como decidir sua continuidade depois disso. Com o PBIA nos dois últimos anos do ciclo e a transição de governo em janeiro de 2027, proponho publicar antes de 2028 cenários plurianuais, critérios de priorização e uma decisão identificável sobre recursos para pesquisa, infraestrutura, supervisão e avaliação. A prioridade não deve ser presumida em favor da pesquisa: esta perspectiva é potencial beneficiária do plano. Mudaria a avaliação se fosse apresentado um compromisso pós-2028 com fontes de recursos, responsáveis e critérios públicos de contingência.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-02",
+        "CTX-02",
+        "CTX-03",
+        "PBIA-BUDGET",
+        "BRF-POS-RES"
+      ],
+      "agentId": "agent:research-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0122-R2",
+      "text": "O relatório anual do GM-15 e o painel do GM-16 acompanham a execução, mas não descrevem avaliação independente de resultados. A divergência entre relatos de execução impede tratar uma contagem isolada como prova de impacto. Proponho publicar definições comparáveis de ação iniciada, em execução e entregue; acrescentar indicadores de resultados e distribuição regional; e encomendar avaliação independente, com acesso a dados documentados sob as salvaguardas aplicáveis. Isso serviria a gestores, pesquisadores e regiões que recebem investimentos. Revisaria o achado se o painel e os relatórios já contivessem séries comparáveis e avaliação independente verificável.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-15",
+        "GM-16",
+        "CTX-02",
+        "PBIA-GOV",
+        "BRF-POS-RES",
+        "CF-11"
+      ],
+      "agentId": "agent:research-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0123-R2",
+      "text": "O GM-17 deveria permanecer como opção de infraestrutura, mas não receber prioridade automática apenas por ser nacional. Proponho condicionar ampliações a etapas com regras públicas de acesso para pesquisa, utilização observada, custo total e consumo energético, comparadas a alternativas de contratação. Isso protege pesquisadores sem transferir custos não examinados a outros usuários do plano. A dependência de nuvens externas e os gargalos de transmissão são razões para testar opções, não prova de que qualquer expansão compensará. Retiraria esta ressalva diante de estudo comparativo e dados operacionais que demonstrassem demanda, viabilidade e benefício da expansão.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "GM-02",
+        "PBIA-HPC",
+        "CF-02",
+        "CF-12",
+        "BRF-CTX-COMPUTE"
+      ],
+      "agentId": "agent:research-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0124-R2",
+      "text": "O GM-18 poderia ir além de desenvolver modelos em português: propor conjuntos de avaliação documentados para português brasileiro e suas variedades, com participação e condições de uso apropriadas para dados de línguas indígenas, sem presumir autorização de seus falantes. A combinação de escala do português brasileiro, pluralismo linguístico e base científica pública pode produzir avaliações difíceis de reproduzir sem esse contexto; a vantagem ainda precisa ser demonstrada em comparações independentes. Há custos de curadoria, computação e proteção de dados, além do risco de apropriação cultural. Recuaria da hipótese de vantagem se avaliações independentes não mostrassem ganhos relevantes frente a alternativas existentes.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-18",
+        "PBIA-HPC",
+        "CF-03",
+        "CF-09",
+        "CF-14",
+        "GM-03"
+      ],
+      "agentId": "agent:research-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0129-R2",
+      "text": "A matriz de cobertura registra gap em participação (coverageStrength=none), sem componente GM correspondente. Com posse do novo governo em janeiro de 2027 (CTX-03), PL 2338 ainda proposto (CTX-01; IND-PL2338-STATUS) e PBIA no terço final do ciclo (CTX-02; IND-PBIA-ACTIONS-DELIVERED), o modelo deveria adicionar participação social permanente já sob instrumentos vigentes: consulta pública com devolutiva, assentos de sociedade civil no GM-15 e revisão democrática de usos de alto impacto no setor público — não como anexo futuro do marco legal. Sem isso, a transição e o fechamento orçamentário redistribuem prioridades sem escrutínio de consumidores e afetados. Evidência que alteraria a posição: mecanismo já existente de consulta com devolutiva vinculada ao GM-15 ou ao GM-16.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CTX-01",
+        "CTX-02",
+        "CTX-03",
+        "IND-PL2338-STATUS",
+        "IND-PBIA-ACTIONS-DELIVERED",
+        "GM-15",
+        "GM-16",
+        "BRF-POS-CIV",
+        "PL2338"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0130-R2",
+      "text": "GM-10 aparece como cobertura de avaliação de impacto só de forma inferida e com status proposto (matriz: inferredOnly, fragile), enquanto 37 sistemas federais já operam e apenas 6 têm avaliação de impacto publicada (BRF-CTX-PUBSVC; IND-PUBLIC-AI-SYSTEMS). O modelo deveria modificar GM-10 para exigir, já sob a LGPD (GM-03) e deveres da administração pública, avaliação de impacto em direitos fundamentais — prévia, periódica e publicada — para IA de alto impacto no setor público, sem condicionar à vigência do PL 2338. Quem é afetado: titulares e usuários de serviços federais sujeitos a triagem automatizada. Evidência que alteraria a posição: publicação das avaliações dos 31 sistemas restantes ou obrigação administrativa já vinculante com o mesmo conteúdo.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-10",
+        "GM-03",
+        "LGPD",
+        "BRF-CTX-PUBSVC",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "BRF-POS-CIV",
+        "PL2338"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0131-R2",
+      "text": "GM-20 considera a difusão de IA no serviço público (IA Brasil: CPQD, Serpro e Dataprev) sem amarrar produção a transparência algorítmica, avaliação de impacto publicada ou canal de contestação humana. Manter como está é desproporcional neste contexto: 37 sistemas em produção, 2 com canal de contestação documentado e relatos de negativas automatizadas sem explicação (BRF-CTX-PUBSVC; BRF-POS-AFF). O componente deveria ser reformulado para condicionar novos sistemas e a continuidade dos existentes a registro público, AIA em direitos e contestação acessível de baixo custo — proporcional à baixa capacidade técnica e financeira de quem recorre. Risco de manter: expansão da automação estatal sob o objetivo de eficiência, com accountability só no papel, enquanto o marco legal permanece proposto.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-20",
+        "GM-03",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "BRF-POS-CIV",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "LGPD",
+        "CTX-01"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0132-R2",
+      "text": "A combinação de infraestrutura pública digital em escala (CF-01: Pix e gov.br) com controle externo e cultura de contestação (CF-13) e ANPD já em operação (CF-10; GM-13) permite um desenho distintivo: canal de explicação, revisão humana e contestação de decisões automatizadas integrado à identidade e aos serviços digitais de alcance nacional, justiciável, sem esperar o SIA do PL (GM-05). Não é o direito genérico de contestação: o traço difícil de copiar é a base instalada de pagamentos e identidade pública em escala continental, que reduz o custo de acesso para o consumidor. Risco: CF-11 pode excluir Norte e Nordeste se o canal for só digital; o desenho precisa de atendimento humano de baixo custo nessas regiões. O custo fiscal das salvaguardas não está no pacote.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-10",
+        "CF-11",
+        "CF-13",
+        "GM-03",
+        "GM-05",
+        "GM-13",
+        "LGPD",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "EBIA-TCU"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0133-R2",
+      "text": "OMISSÃO PARCIAL em GM-20. O modelo diz que a IA será aplicada em serviços públicos com empresas públicas de TI, mas não traz nenhuma regra sobre como o Estado COMPRA e contrata IA. Este contexto torna isso urgente por três razões. Primeiro, 37 sistemas de IA já estão em produção em serviços federais (IND-PUBLIC-AI-SYSTEMS, BRF-CTX-PUBSVC). Segundo, 85% da computação de IA roda em nuvem de controle estrangeiro (IND-FOREIGN-COMPUTE-SHARE, BRF-CTX-COMPUTE, CF-12). Terceiro, os operadores relatam preocupação com dependência de fornecedor único (BRF-POS-PUBOP). Proposta para GM-20: (a) cláusulas-padrão de contratação de IA, aplicáveis dentro da lei de licitações, com portabilidade de modelos e dados, direito de auditoria e entrega de documentação técnica; (b) plano de saída obrigatório para contratos de nuvem e modelo; (c) as mesmas exigências nos contratos com as próprias empresas públicas de TI citadas em GM-20, para que o fornecedor único não passe a ser estatal. Declaro conflito de interesse: esta perspectiva é avaliada por metas de digitalização. Mudaria de posição se a amostra dos contratos vigentes dos 37 sistemas mostrasse que já existem cláusulas de portabilidade e saída.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-PUBOP",
+        "BRF-CTX-PUBSVC",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "IND-FOREIGN-COMPUTE-SHARE",
+        "BRF-CTX-COMPUTE",
+        "CF-12",
+        "GM-20"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0134-R2",
+      "text": "OMISSÃO PARCIAL em GM-10. A matriz marca direitos e contestação como cobertos por norma vigente (GM-03, GM-13), mas a avaliação de impacto e a contestação específicas de IA dependem de GM-10, que é apenas proposto e inferido, enquanto o PL 2338 segue sem votação (CTX-01). Os números do setor público mostram a lacuna: dos 37 sistemas em produção, só 6 têm avaliação de impacto publicada e só 2 têm canal de contestação humana documentado (BRF-CTX-PUBSVC). Beneficiários relatam negativas automatizadas sem explicação (BRF-POS-AFF). Proposta: um regime de TRANSIÇÃO para os sistemas públicos já em operação, que não dependa da aprovação do PL. O regime seria escalonado por impacto: primeiro os sistemas que negam benefícios ou acesso a serviços, com prazo para publicar avaliação de impacto e abrir um canal de revisão humana. O fundamento seria a revisão de decisões automatizadas que a LGPD já prevê (GM-03). Reconheço meu ponto cego: esta perspectiva não conhece bem a experiência de quem contesta. Por isso o desenho do canal deveria ser validado com os grupos afetados. Mudaria de posição se houvesse evidência de que os 35 sistemas sem canal documentado não tomam decisões sobre pessoas.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "CTX-01",
+        "GM-03",
+        "GM-10",
+        "LGPD"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0135-R2",
+      "text": "OMISSÃO PARCIAL em GM-11. O componente trata só de responsabilidade CIVIL ao longo da cadeia de IA, e isso ainda como proposta. Fica de fora a responsabilização ADMINISTRATIVA do gestor público que adota, contrata ou mantém um sistema de IA. Sem marco vigente (CTX-01, IND-PL2338-STATUS) e com controle externo atuante sobre a política de IA (EBIA-TCU, CF-13), o gestor fica sem parâmetros sobre que diligência basta. O risco tem dois lados: paralisar a adoção ou adotar sem documentar nada (BRF-POS-PUBOP). Proposta: incluir em GM-11, ou em ato infralegal ligado a GM-20, um padrão mínimo de diligência para o gestor. Esse padrão incluiria avaliação de impacto registrada, supervisão humana definida, cláusulas contratuais de auditoria e revisão periódica. Seguir o padrão seria a referência de boa-fé perante o controle externo. É uma hipótese: o pacote não traz posição do TCU, do MP nem do Judiciário, e o modo como esses órgãos tratariam esse padrão precisa ser verificado.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-PUBOP",
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "EBIA-TCU",
+        "CF-13",
+        "GM-11",
+        "GM-20"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0136-R2",
+      "text": "VANTAGEM. Proposta: usar a infraestrutura pública digital de escala nacional (CF-01, gov.br) como o ponto ÚNICO de registro público dos sistemas de IA do Estado e de contestação de decisões automatizadas. Cada decisão automatizada que chega ao cidadão traria o identificador do sistema, o link para a avaliação de impacto e um botão de pedido de revisão humana com prazo. Os dados agregados desses pedidos alimentariam o monitoramento (GM-15, GM-16) e o controle externo (CF-13). A vantagem seria distintiva porque poucos países têm identidade e serviços digitais unificados nessa escala. Isso permitiria medir contestação e erro de IA pública em nível nacional a um custo marginal baixo, algo que países com serviços fragmentados não conseguem copiar rápido. Custos e riscos: (a) concentra um ponto de falha; (b) exclui quem tem menos acesso digital, com menor cobertura no Norte e Nordeste (CF-11), e por isso exige um canal presencial ou telefônico equivalente; (c) a base atual é pequena, com só 2 sistemas tendo contestação documentada (BRF-CTX-PUBSVC). Hipótese sujeita a verificação da capacidade técnica e da cobertura real do gov.br.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-11",
+        "CF-13",
+        "BRF-CTX-PUBSVC",
+        "GM-15",
+        "GM-16",
+        "GM-20"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": [
+        "C0175-R3"
+      ]
+    },
+    {
+      "id": "C0137-R2",
+      "text": "Omissão parcial: a matriz trata enforcement-capacity como coberto e vigente por GM-05, GM-13 e GM-14, mas isso confunde designação com capacidade de fazer cumprir. GM-05 é proposed; o PL 2338 segue em tramitação e não é obrigação vigente (CTX-01, IND-PL2338-STATUS, PL2338, PL2338-SENADO). GM-13 é autoridade vigente de dados, com experiência na LGPD inclusive sobre decisão automatizada; CF-10 registra que a capacidade para IA é a dúvida, não um fato resolvido. No mundo simulado — premissa fictícia, não achado — há 140 servidores dedicados à fiscalização de IA e 18% dos órgãos federais com unidade de governança de IA (CTX-05, IND-AI-INSPECTORS, BRF-CTX-GOVCAP). BRF-POS-REG, também fictício, pede regulação por risco, fiscalização escalonada e alerta déficit de pessoal e orçamento. Modificar GM-05 para que a supervisão do SIA só se desenhe com piso explícito de pessoal, orçamento próprio e ferramentas, e com fila de fiscalização: primeiro sistemas públicos que negam ou condicionam direito, não auditoria universal de alto impacto (T5). A proporcionalidade ao porte (T4) entra nessa fila; esta perspectiva tende a subestimar o custo de conformidade de pequenas empresas e declara esse ponto cego. Sem o piso, a norma proposta gera expectativa de exigibilidade que a autoridade não sustenta. Evidência que mudaria a posição: lotação e orçamento publicados da autoridade de dados e dos reguladores setoriais, dedicados a IA e auditáveis, acima do piso que o desenho fixar. Esta perspectiva tem interesse institucional em mandato e orçamento e não fala por órgão real.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CTX-01",
+        "CTX-05",
+        "CF-10",
+        "IND-AI-INSPECTORS",
+        "IND-PL2338-STATUS",
+        "BRF-CTX-GOVCAP",
+        "BRF-POS-REG",
+        "PL2338",
+        "PL2338-SENADO",
+        "LGPD",
+        "GM-05",
+        "GM-13"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0138-R2",
+      "text": "Omissão parcial em GM-02: o PBIA, com cerca de R$ 23 bi entre 2024 e 2028, inclui eixo de apoio ao processo regulatório e afirma não substituir o marco legal (CTX-04, PBIA-AXES, PBIA-BUDGET, GM-02), mas não diz o que se protege se a execução ficar aquém ou se o governo que assume em janeiro de 2027 reordenar prioridades (CTX-02, CTX-03). Os relatos de execução divergem, de 30-35% a 56% (CTX-02); IND-PBIA-ACTIONS-DELIVERED = 25/54 é premissa fictícia. GM-22 é crédito e apoio à inovação empresarial, não linha de supervisão. IND-POST2028-FUNDING = 1.0 é premissa fictícia e não pode ser lido como continuidade decidida: CTX-03 diz que as prioridades do próximo governo não constam do pacote. Modificar GM-02 com regra de proteção mínima: em corte ou transição, preserva-se primeiro a capacidade de supervisionar, avaliar impacto e assegurar contestação de sistemas públicos já em produção, e não só infraestrutura e pesquisa (T1). Custo: menos recurso para computação e inovação empresarial. Risco declarado: esta perspectiva se beneficia se a linha protegida for a de supervisão. Evidência que mudaria: programação orçamentária publicada, dentro do eixo de governança, com dotação específica para a autoridade de supervisão até 2028 e proposta de continuidade pós-2028.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CTX-02",
+        "CTX-03",
+        "CTX-04",
+        "PBIA-AXES",
+        "PBIA-BUDGET",
+        "GM-02",
+        "GM-22",
+        "IND-PBIA-ACTIONS-DELIVERED",
+        "IND-POST2028-FUNDING",
+        "IND-PBIA-BUDGET-BRL-BN"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0139-R2",
+      "text": "Excesso a reformular, não a remover: GM-20 (IA Brasil, com empresas públicas de tecnologia) e o eixo de serviço público do PBIA consideram a difusão de IA no Estado como ganho de produtividade sem condicionar a entrada em produção à contestação humana. No mundo simulado, 37 sistemas federais em produção, 6 com avaliação de impacto publicada e 2 com canal de contestação documentado (BRF-CTX-PUBSVC, IND-PUBLIC-AI-SYSTEMS); relatos de beneficiários descrevem negativas automatizadas sem explicação e dificuldade de contestação (BRF-POS-AFF). O regime vigente aplicável é a LGPD, com direitos do titular e revisão de decisões tomadas apenas com base em tratamento automatizado (GM-03, LGPD, GM-13). GM-10, que detalharia avaliação de impacto e contestação, é proposed e de tópicos em parte inferidos; não está em vigor. Manter GM-20 como está amplia o estoque de decisões públicas difíceis de contestar enquanto a fiscalização, na premissa fictícia, conta 140 servidores (T6, T5, IND-AI-INSPECTORS). Modificar GM-20: sistema público novo que negue ou condicione benefício só entra em produção com avaliação de impacto publicada e canal humano acessível; o estoque já em produção entra em fila de regularização, começando pelas negativas de direito. Não se trata de parar o uso de IA no serviço público. Evidência que mudaria: inventário oficial — não a premissa fictícia — mostrando que a maioria desses sistemas já tem avaliação publicada e contestação operante. Contagens do conselho não são opinião pública.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "GM-03",
+        "GM-10",
+        "GM-13",
+        "LGPD",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "IND-AI-INSPECTORS",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0140-R2",
+      "text": "Hipótese de vantagem distintiva, não achado: ponte de exigibilidade sobre o que já opera, em vez de esperar o SIA. CF-10 é traço documentado: a ANPD existe, tem experiência com a LGPD e é designada pelo PL — ainda proposed — para supervisionar o SIA; a capacidade para IA permanece a dúvida (GM-13, GM-03, LGPD, GM-05, PL2338). CF-01, hipótese de trabalho, afirma que Pix e gov.br alcançam grande parte da população e podem ser base de IA no serviço público. EBIA-TCU documenta que o TCU acompanhou a implementação da EBIA; CF-13, também hipótese, sugere que TCU, Ministério Público e Judiciário podem tornar a governança de IA justiciável — isso não está demonstrado para sistemas individuais. CF-05 afirma base de saúde pública em escala; a classificação de IA na saúde como alto risco é relato sobre o texto do Senado (GM-07), não texto conferido nesta rodada. Desenho: manter GM-03 e modificar GM-13 para um protocolo de supervisão prioritária, fundado só na LGPD vigente, dos sistemas em rails públicos que negam benefício, com remessa ao controle externo quando a inspeção direta exceder a capacidade; não aplicar GM-07 como se estivesse em vigor. Seria distintiva porque a combinação de autoridade de dados já aplicável a decisão automatizada, infraestrutura pública digital de escala nacional e controle externo que já incide sobre política de IA não se copia por uma lei genérica de IA; depende dessas instituições. Custo: desvio de esforço da proteção de dados clássica, com 140 servidores na premissa fictícia (IND-AI-INSPECTORS, BRF-CTX-GOVCAP). Risco: ampliar mandato sem orçamento — interesse institucional desta perspectiva, declarado — e tratar traços CF não verificados como fato. Ter um regulador, sozinho, não é a tese; a tese cai se a ponte passar a simular vigência do PL 2338.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-10",
+        "CF-01",
+        "CF-13",
+        "CF-05",
+        "GM-13",
+        "GM-03",
+        "GM-05",
+        "GM-07",
+        "LGPD",
+        "PL2338",
+        "EBIA-TCU",
+        "IND-AI-INSPECTORS",
+        "BRF-CTX-GOVCAP"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0141-R2",
+      "text": "O modelo contabiliza rights-redress como coberto em vigor por GM-03 (LGPD) e como mecanismo esperado em GM-10, o que mascara lacuna operacional: a revisão de decisão unicamente automatizada da LGPD não entrega explicação específica da negativa de benefício nem contestação acessível. BRF-CTX-PUBSVC registra 37 sistemas federais em produção (IND-PUBLIC-AI-SYSTEMS) e só 2 com canal de contestação humana documentado; BRF-POS-AFF relata negativas automatizadas sem explicação e dificuldade de recorrer. GM-04 e GM-10 não vigoram (CTX-01, IND-PL2338-STATUS). Reformular GM-10 para valer já no setor público, independente do marco: toda IA que conceda, corte ou revise benefício social deve informar o motivo em linguagem clara, com revisão humana e contestação sem advogado, em canal presencial, telefônico e digital. Evidência que me faria recuar: auditoria mostrando contestação humana multicanal efetiva na maioria desses 37 sistemas.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD",
+        "GM-03",
+        "GM-10",
+        "GM-04",
+        "CTX-01",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "IND-PL2338-STATUS"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0142-R2",
+      "text": "A matriz de cobertura marca regional-inequality como gap: nenhum componente GM trata desigualdade regional. CF-11 aponta acesso e infraestrutura desiguais, com menor cobertura no Norte e Nordeste. Se explicação e contestação ficarem só no portal digital (CF-01), o direito existe no papel e desaparece na ponta para quem tem menor conectividade. Adicionar mecanismo obrigatório de contestação e explicação por atendimento assistido presencial na rede de serviços públicos e por telefone, com meta de cobertura regional, não apenas gov.br. T6 e T3 se cruzam: triagem automática acelera o órgão e exclui quem não navega o canal digital. Evidência que mudaria a posição: dado de alcance equivalente da contestação digital nas regiões de menor conectividade.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-11",
+        "CF-01",
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0143-R2",
+      "text": "GM-20 (IA Brasil) e o eixo de serviço público de GM-02 promovem difusão de IA estatal sem condicionar contestação nem avaliação de impacto. Com 37 sistemas já em produção, 6 com avaliação de impacto publicada e 2 com contestação humana documentada (BRF-CTX-PUBSVC), manter a expansão como está escala T6: eficiência para o órgão, negativa opaca para o beneficiário. BRF-POS-PUBOP alerta para compras, dependência de fornecedor e responsabilização administrativa — o dever de explicar e reparar não pode ser terceirizado. Risco de manter GM-20 sem freio: novos sistemas que decidem direitos sociais entram em produção no vazio de GM-10 (apenas proposto). Reformular, não remover: vedar nova produção que conceda, corte ou revise benefício sem canal de contestação humana documentado e avaliação de impacto em direitos publicada; os sistemas já em produção sem esses itens entram em plano de adequação com prazo.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "GM-02",
+        "GM-10",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "BRF-POS-PUBOP"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0144-R2",
+      "text": "CF-01 (Pix e gov.br em escala nacional) é ativo difícil de copiar: o mesmo trilho que paga ou interrompe o benefício pode, no ato, entregar o motivo da decisão e o caminho de revisão humana, sob uma administração já justiciável (CF-13). A vantagem distintiva não é transparência genérica aplicável a qualquer país — é amarrar rights-redress ao trilho operacional de identidade e pagamento já existente, combinação rara. Custo: capacitar a ponta de atendimento. Risco: se o desenho for só app ou portal, CF-11 transforma a vantagem em exclusão. Adicionar mecanismo: notificação de decisão adversa no mesmo canal de comunicação do benefício (gov.br e, quando houver efeito financeiro, o trilho de pagamento), com prazo de revisão humana, sem prejuízo do atendimento presencial assistido.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-13",
+        "CF-11",
+        "BRF-CTX-PUBSVC",
+        "GM-20"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0145-R2",
+      "text": "Omissão (Q1): energia e transmissão não têm nenhum componente no modelo (a matriz de cobertura marca lacuna em energy-environment). O PBIA prevê supercomputador e infraestrutura nacional (GM-17), mas nada governa a conexão à rede, a priorização de carga nem a contrapartida ambiental. O contexto importa: a matriz renovável é um ativo (CF-02), mas o estudo setorial aponta gargalo de transmissão (BRF-POS-INF) e, na premissa fictícia, a demanda de energia de data centers cresce 18% a.a. (BRF-CTX-COMPUTE). Proposta: adicionar um componente de planejamento integrado energia-computação, com critérios públicos de licenciamento e conexão para data centers, divulgação de consumo de energia e água, e coordenação com o planejamento do setor elétrico. Esta perspectiva tem interesse em incentivos à infraestrutura (conflito de interesse declarado). Evidência que mudaria minha posição: dados de que a transmissão não é restrição efetiva para a carga prevista.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-INF",
+        "BRF-CTX-COMPUTE",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:infrastructure-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0146-R2",
+      "text": "Omissão parcial (Q1): GM-17 cobre computação e soberania de dados apenas como edital de supercomputador, e a matriz conta isso como cobertura 'em vigor' de data-sovereignty. Isso é frágil. Na premissa fictícia, 85% da computação de IA roda em nuvem estrangeira (IND-FOREIGN-COMPUTE-SHARE, CF-12), e um supercomputador público não altera esse quadro para empresas e órgãos. Faltam regras de jurisdição e localização para dados sensíveis do setor público (SUS, gov.br; CF-05, CF-01), critérios de compras de nuvem que evitem dependência de fornecedor (BRF-POS-PUBOP) e acesso subsidiado à computação para startups (BRF-POS-BIZ). Proposta: modificar GM-17 para incluir esses critérios, com metas de portabilidade e salvaguardas de jurisdição. Risco: custo para quem usa IA hoje (T2). A decisão sobre meta de soberania exige dados reais de custo, que o pacote não traz.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-PUBOP",
+        "BRF-POS-BIZ",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:infrastructure-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0147-R2",
+      "text": "Vantagem (Q3): combinar a matriz elétrica majoritariamente renovável (CF-02) com o português do Brasil em escala continental (CF-03) para uma política de 'computação limpa para modelos em português'. Em GM-18, seria preciso vincular a infraestrutura nacional (GM-17) a metas de energia renovável e a avaliações públicas em português, com capacidade de treinamento e inferência reservada a modelos e dados nacionais. É distintivo porque exige a combinação de energia renovável abundante com um corpus linguístico sub-representado, o que outros países dificilmente replicam. Custos e riscos: o gargalo de transmissão (BRF-POS-INF), a concentração de data centers em regiões com rede e conectividade (CF-11; meu ponto cego distributivo) e a dependência de chips importados (CF-12), que limita a autonomia real. Sem mitigar esses riscos, a vantagem fica retórica.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-INF",
+        "BRF-CTX-COMPUTE",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:infrastructure-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0148-R2",
+      "text": "Na data de 14/11/2026 a matriz marca funding-continuity como coberto e não frágil por GM-02 e GM-22. Essa cobertura é formal. GM-02 é o ciclo 2024-2028, já nos dois anos finais, com relatos de execução divergentes entre 30-35% e 56% (CTX-02). CTX-03 registra posse de novo governo e nova legislatura em janeiro de 2027, sem prioridades no pacote. PBIA-BUDGET e PBIA-AXES fixam R$ 23,03 bilhões de fontes mistas, sujeitos à programação anual; PBIA-DOC organiza cinco eixos e não cria trava pós-ciclo. GM-22 é crédito e contrapartida à inovação empresarial, não continuidade da pesquisa pública. IND-POST2028-FUNDING igual a 1,0 é premissa fictícia e não evidencia continuidade. O que falta, e a expectativa da R1 deste assento se confirma, é um instrumento de transição anterior a janeiro de 2027: ato do GM-15 que publique no painel GM-16 quais ações de infraestrutura de pesquisa e de avaliação independente têm desembolso que não depende de novo edital após 2028, e a regra de prioridade se o financiamento pós-ciclo encolher (T1). Da posição documentada em BRF-POS-RES, pesquisa e avaliação independente não podem ser o resíduo dos editais anuais. Conflito declarado: este assento é beneficiário direto dos recursos do plano. Evidência que mudaria a posição: avaliação independente com retorno científico baixo, ou apropriação vinculada à supervisão que essa proteção deslocaria. Ponto cego assumido: a urgência operacional do setor público não entra neste cálculo.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CTX-02",
+        "CTX-03",
+        "PBIA-BUDGET",
+        "PBIA-AXES",
+        "PBIA-DOC",
+        "BRF-POS-RES",
+        "IND-POST2028-FUNDING",
+        "GM-02",
+        "GM-22",
+        "GM-15",
+        "GM-16"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0149-R2",
+      "text": "GM-15 não deveria permanecer como arquitetura de avaliação do plano, e GM-16 não sana o defeito. O grupo interministerial coordenado pelo MCTI produz o relatório anual da execução que o próprio MCTI coordena (CTX-04, PBIA-GOV): monitoramento do executor, não a avaliação independente de impacto pedida em BRF-POS-RES. CTX-02 já mostra divergência entre fontes sobre entregas; PBIA-AXES registra falta de dados de acompanhamento. IND-PBIA-ACTIONS-DELIVERED de 25/54 é fictício e não fecha essa divergência. A matriz, ao marcar monitoring-learning como coberto por GM-15 e GM-16, trata o problema como resolvido. Risco de manter como está: o governo que assume em janeiro de 2027 (CTX-03) herda narrativa autocertificada para decidir o pós-2028 (T1). Reformular GM-15: o relatório anual segue como monitoramento de execução, mas deixa de valer como avaliação de impacto; a avaliação fica com instância que não executa o plano, com metodologia e microdados públicos em GM-16. EBIA-TCU mostra que controle externo da estratégia anterior já ocorreu; o modelo não replica esse desenho no PBIA. Não indico órgão: posições de TCU, Ministério Público e Judiciário não estão no pacote, só o traço CF-13. Evidência que mudaria a posição: relatório de impacto já emitido por avaliador sem vínculo de execução, com série reconciliada das ações.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CTX-04",
+        "CTX-02",
+        "CTX-03",
+        "PBIA-GOV",
+        "PBIA-AXES",
+        "BRF-POS-RES",
+        "EBIA-TCU",
+        "IND-PBIA-ACTIONS-DELIVERED",
+        "GM-15",
+        "GM-16",
+        "CF-13"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0150-R2",
+      "text": "O modelo deveria considerar, e não considera, regime de dados abertos de qualidade para pesquisa e modelos. A matriz marca data-governance como coberto por GM-03 e GM-13, mas esses componentes são a LGPD e a ANPD: proteção de dados pessoais e revisão de decisão automatizada, não abertura de acervos para ciência. BRF-POS-RES trata dados abertos de qualidade como condição de autonomia científica; PBIA-HPC e GM-18 dependem de corpora em português. CF-03 e CF-09 são hipóteses de trabalho, não achados, e só tornam o gap material se se confirmarem. Sem regra distinta da LGPD, abertura vira rótulo: acervo público fechado em contrato, ou dado sensível tratado como insumo livre. Adicionar, por instrumento de política do plano e sem esperar o PL 2338, que segue em tramitação e não é obrigação vigente (CTX-01, GM-04), regime de duas vias. Via A: dados administrativos e científicos de baixa sensibilidade, com padrão de qualidade, licença e metadados, para treino e avaliação. Via B: saúde (CF-05; o texto do Senado trata IA na saúde como alto risco, PL2338-SENADO e GM-07, ainda proposed), biodiversidade e conhecimentos tradicionais (CF-04), fora de corpus de treino sem base legal e repartição de benefícios. Não há fonte de posição de povos indígenas e comunidades tradicionais no pacote; não se presume consentimento. Evidência que mudaria a posição: protocolo já publicado do PBIA com as duas vias e licenças verificáveis.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-RES",
+        "PBIA-HPC",
+        "GM-03",
+        "GM-13",
+        "GM-04",
+        "GM-07",
+        "GM-18",
+        "CTX-01",
+        "PL2338-SENADO",
+        "CF-03",
+        "CF-04",
+        "CF-05",
+        "CF-09"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0151-R2",
+      "text": "Vantagem distintiva apenas se as hipóteses de trabalho CF-03 e CF-09 se confirmarem: não é ter estratégia nacional de IA, que qualquer país copia. É um bem de avaliação difícil de replicar — mais de 200 milhões de falantes de português brasileiro sub-representados nos corpora e nas avaliações dos grandes modelos (CF-03), mais a rede científica pública e o Centro de Transparência Algorítmica da UFMG já previsto no PBIA (CF-09, GM-21, PBIA-HPC). Outro país copia o edital de supercomputador (GM-17); não copia ao mesmo tempo essa escala linguística, essa rede pública e um centro de transparência já financiado. Desenho proposto, que BRF-POS-RES não especifica: modificar GM-18 para que modelos em português pagos com recurso público entreguem conjuntos de avaliação abertos, alimentados só pela via A de dados abertos, custodidos metodologicamente por GM-21. GM-21 não substitui o avaliador independente do plano: quem recebe recurso de GM-17 ou GM-18 não certifica o próprio impacto. Custo e risco: dependência de editais; no censo fictício, 71% dos especialistas estão no Sudeste e a evasão anual é de 9% (BRF-CTX-TALENT). Conflito: este assento se beneficia dos recursos do plano, então a vantagem não pode ser subsídio sem a avaliação independente de BRF-POS-RES. A condicionalidade de código ou pesos abertos, hipótese da rodada anterior, não é achado da carta e não é afirmada aqui. CF-14 limita o desenho: pluralismo linguístico não autoriza extrair línguas indígenas; o pacote não tem fonte de posição desses povos. Evidência que derrubaria a tese: paridade do português brasileiro nas avaliações globais, ou centro sem mandato para custodiar avaliação de modelos de terceiros.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-03",
+        "CF-09",
+        "CF-14",
+        "GM-17",
+        "GM-18",
+        "GM-21",
+        "PBIA-HPC",
+        "BRF-POS-RES",
+        "BRF-CTX-TALENT"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0152-R2",
+      "text": "Omissão (modify GM-17/GM-22): a matriz marca compute-infrastructure como coberta, mas GM-17 trata de supercomputador e armazenamento nacionais, com foco em modelos em português. Isso não garante acesso de PMEs e startups a computação a custo viável. No mundo simulado, 85% da GPU usada por empresas nacionais está em nuvem estrangeira (BRF-CTX-COMPUTE, IND-FOREIGN-COMPUTE-SHARE), e startups pedem computação subsidiada (BRF-POS-BIZ). Proponho um mecanismo de acesso: créditos de computação ou cota pública, com critério por porte e contrapartida de uso, ligado a GM-22 e a GM-17. Sem isso, a soberania computacional (T2) vira custo para quem usa IA hoje. Reconheço conflito de interesse: posso ser beneficiária desse subsídio. Mudaria de posição se houver evidência de que a capacidade pública não chega às PMEs por outro canal, ou de que o subsídio é capturado por grandes integradores.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-BIZ",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:business-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0153-R2",
+      "text": "Omissão (modify GM-06/GM-07/GM-10/GM-12): a cobertura de avaliação de impacto é só inferida e a de risco só proposta (PL 2338 não é vigente). Nenhum componente prevê proporcionalidade por porte nas obrigações de conformidade. Sem ela, o custo fixo de documentação e avaliação de impacto funciona como barreira de entrada para startups e favorece provedores globais (T4, BRF-POS-BIZ). Proposta: obrigações escalonadas por porte e por nível de risco, com modelos padronizados de documentação e prazos de adaptação maiores para PMEs, ligadas ao sandbox GM-12. A proporcionalidade não deve dispensar sistemas de alto risco: a redução vale para o procedimento, não para a proteção. Evidência que mudaria minha posição: estimativa de custo de conformidade mostrando que ele é irrelevante para PMEs.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "PL2338-SENADO"
+      ],
+      "agentId": "agent:business-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0154-R2",
+      "text": "Omissão/fragilidade (modify GM-02/GM-22): a matriz marca funding-continuity como coberta por documento em vigor, mas a cobertura é de um plano com prazo de término. O PBIA tem R$ 23,03 bi até 2028 (PBIA-BUDGET), sujeito à programação anual. A execução é divergente entre fontes (CTX-02, IND-PBIA-ACTIONS-DELIVERED 25/54, fictício) e o governo muda em janeiro de 2027 (CTX-03). O crédito a PMEs (GM-22) e o acesso a computação dependem dessa continuidade. Falta uma regra pós-2028 (IND-POST2028-FUNDING = 1,0 é premissa fictícia, sem mecanismo). Proposta: compromisso plurianual com piso para crédito e computação das PMEs, e cláusulas de transição que protejam contratos já assinados. Também aponto o limite do meu viés: proteger meu crédito pode competir com a verba de fiscalização (T1).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "PBIA-BUDGET",
+        "PBIA-AXES"
+      ],
+      "agentId": "agent:business-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0155-R2",
+      "text": "Incerteza e ponto cego declarados: minhas teses focam custo e acesso, e não avaliei as externalidades sobre trabalhadores e afetados. Não sei se as lacunas em energia-ambiente, desigualdade regional e participação (gapTopics) competem por recursos com computação e crédito. Não há fonte no pacote sobre o custo de conformidade real para PMEs nem sobre o conteúdo exato do PL em direitos autorais e trabalho (GM-08, GM-09).",
+      "classification": "unknown",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "PL2338"
+      ],
+      "agentId": "agent:business-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0156-R2",
+      "text": "A cobertura de capacidade de fiscalização na matriz é institucional, não operacional: GM-13 e GM-14 identificam autoridades, mas não definem como priorizar inspeções nem dimensionar equipes. Acrescentar ao eixo de governança do PBIA um protocolo administrativo de fiscalização escalonada: priorizar usos conforme risco e dano potencial, designar responsável pela triagem e publicar anualmente demanda, pessoal disponível e critérios de seleção, sem apresentar o PL 2338 como obrigação vigente. A premissa fictícia de 140 servidores torna a lacuna relevante, não demonstra por si só insuficiência real. Uma medição verificável da carga de trabalho e da capacidade das autoridades poderia alterar a prioridade proposta.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-02",
+        "GM-05",
+        "GM-06",
+        "GM-13",
+        "GM-14",
+        "BRF-CTX-GOVCAP",
+        "BRF-POS-REG",
+        "PL2338",
+        "CTX-01"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0157-R2",
+      "text": "A existência da LGPD não equivale a um canal operacional de contestação para toda decisão apoiada por IA no serviço público. Modificar a iniciativa IA Brasil para exigir, nos serviços federais que produzam decisões desfavoráveis, comunicação compreensível, canal acessível também fora do meio digital, responsável identificado e procedimento de revisão humana, respeitadas as competências e regras vigentes. No cenário fictício, só 2 de 37 sistemas têm canal de contestação humana documentado. Um inventário que demonstrasse canais efetivos não captados por esse levantamento reduziria a urgência da proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-03",
+        "GM-10",
+        "GM-20",
+        "LGPD",
+        "BRF-CTX-PUBSVC",
+        "CF-11"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0158-R2",
+      "text": "Reformular GM-10: sua descrição apresenta avaliação prévia e direitos de explicação e contestação como mecanismos esperados, sem confirmar o alcance dessas disposições no texto legislativo. Mantê-la sem essa distinção pode levar órgãos e fornecedores a tratar exigências propostas como obrigações gerais vigentes ou a impor documentação uniforme a usos de riscos distintos. Separar expressamente os direitos vigentes aplicáveis da LGPD das medidas ainda propostas; para orientações administrativas, graduar a documentação pelo impacto e pela capacidade do operador. A conferência do texto oficial do PL e das normas aplicáveis poderia justificar uma descrição mais específica, mas não antecipar sua vigência.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-03",
+        "GM-04",
+        "GM-06",
+        "GM-10",
+        "LGPD",
+        "PL2338",
+        "CTX-01",
+        "BRF-POS-BIZ"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0159-R2",
+      "text": "Testar, na IA Brasil, um padrão de registro e contestação de decisões automatizadas que use a escala dos serviços digitais brasileiros para encaminhar casos a revisão humana e produza trilhas auditáveis para controle externo, sem exigir identidade digital como única porta de acesso. A combinação hipotética de infraestrutura pública de alcance nacional e instituições de controle é mais específica do Brasil que uma regra genérica de auditoria; sua vantagem, porém, não está demonstrada. Há custos de integração e revisão, além de riscos à privacidade e de exclusão digital. Evidências de cobertura regional, custo por contestação e possibilidade de auditoria independente determinariam se vale expandir o teste.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-11",
+        "CF-13",
+        "GM-20",
+        "GM-03",
+        "LGPD",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0160-R3",
+      "text": "Contesto a restrição do alto risco em saúde (GM-07). A tese cita só BRF-POS-BIZ e PL2338-SENADO e trata o custo para startups sem pesar o dano a quem é afetado, inclusive profissionais de saúde cuja autonomia e supervisão humana dependem desse regime. O texto do PL não foi conferido (GM-07 é proposto e baseado em imprensa). A proporcionalidade por porte (C0125-R2, C0153-R2) responde ao custo sem rebaixar o regime. Mudaria minha posição: evidência de que o escalonamento por autonomia e reversibilidade preserva a revisão humana nas decisões clínicas e administrativas.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "PL2338-SENADO",
+        "GM-07",
+        "CF-05",
+        "BRF-POS-WRK"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0161-R3",
+      "text": "Contesto o caráter distintivo e a exclusividade da vantagem em GM-17. Cotas subsidiadas de nuvem para startups locais são política de custo replicável por qualquer país com subsídio. A matriz renovável (CF-02) é asset de assertion, com gargalo de transmissão apontado em BRF-POS-INF, e a tese não o trata. O pacote não traz custo, fonte de recurso nem efeito da cota sobre pesquisa e emprego. Faltam o desenho de acesso e a avaliação independente do subsídio. Mudaria a posição: estimativa de custo e demonstração de que o diferencial de energia limpa reduz o preço da computação ao usuário final.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-BIZ",
+        "BRF-POS-INF",
+        "CF-02"
+      ],
+      "agentId": "agent:workers-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0162-R3",
+      "text": "Contesto C0100 como vantagem distintiva. O consórcio de pesos abertos e benchmarks em línguas indígenas não tem fonte no pacote: povos indígenas e comunidades tradicionais não foram simulados para não inventar posição, e CF-04 registra tensão de soberania, repartição de benefícios e direitos desses povos. CF-07 é ativo genérico de mercado amplo; CF-12 é restrição de chips e nuvem estrangeira, não vantagem. PBIA-HPC e GM-18 sustentam infraestrutura e modelos em português, não compromisso com pesos abertos nem com treinamento sobre línguas indígenas. GM-08 deixa em aberto as regras de direitos autorais sobre treinamento. A combinação CF-03 e CF-09 pode ser hipótese condicional de avaliação própria, não autorização para o consórcio descrito. Mudaria de posição se houvesse fonte documental de consentimento e repartição para esses dados e texto confirmado de GM-08 compatível com pesos abertos.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "PBIA-HPC",
+        "BRF-POS-RES",
+        "GM-08",
+        "GM-18",
+        "CF-03",
+        "CF-04",
+        "CF-07",
+        "CF-09",
+        "CF-12",
+        "CF-14"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0163-R3",
+      "text": "Contesto C0125 na parte em que trata a proporcionalidade como omissão total. O modelo já considera GM-06, com níveis de risco e regime distinto, e GM-12, sandbox regulatório; ambos são propostos, não vigentes (CTX-01, PL2338). GM-22 já é crédito e apoio à inovação. BRF-POS-BIZ pede regra proporcional ao porte e computação subsidiada; não registra que a ausência de dispensa vinculante viole viabilidade mercadológica, e PBIA-BUDGET não sustenta esse regime. Há omissão parcial de critério objetivo por porte, não lacuna absoluta, e o projeto não pode ser tratado como custo de conformidade já exigível. Mudaria de posição se o texto conferido do PL 2338 não contiver escalonamento por risco ou porte e se o sandbox não alcançar startups.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "GM-06",
+        "GM-12",
+        "GM-22",
+        "CTX-01",
+        "PL2338",
+        "PBIA-BUDGET"
+      ],
+      "agentId": "agent:research-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0164-R3",
+      "text": "A matriz renovável e o mercado interno não demonstram que a computação local será mais barata ou ambientalmente sustentável. O dado fictício de 85% refere-se à GPU usada por empresas nacionais, não comprova preços em dólar nem vantagem de custo. Antes de reservar subsídios exclusivamente a startups locais, comparar custo total, transmissão, água e emissões com alternativas; resultados favoráveis poderiam sustentar a proposta.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-02",
+        "CF-07",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-INF",
+        "GM-17"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0165-R3",
+      "text": "A avaliação independente é desejável, mas o pacote não demonstra que o modelo declare a autoavaliação suficiente nem que todo controle seja exclusivo do Executivo. O TCU acompanhou a EBIA, embora isso não prove avaliação independente do PBIA. Além disso, os percentuais de CTX-02 usam categorias de execução diferentes; não basta compará-los como medidas equivalentes. Manter o monitoramento de GM-15 e acrescentar avaliação independente é opção a testar; documentos sobre o alcance de controles existentes poderiam mudar essa avaliação.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-15",
+        "GM-16",
+        "PBIA-GOV",
+        "EBIA-TCU",
+        "CTX-02"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0166-R3",
+      "text": "Contesta-se a proposta de abrandar o enquadramento de alto risco no setor de saúde para favorecer startups. O uso de IA na saúde (CF-05) envolve decisões críticas sobre diagnósticos, triagem e acesso a tratamentos no SUS, onde vieses e erros algorítmicos geram danos irreparáveis à vida e à integridade física. Relaxar salvaguardas prévias sob argumento de custo de conformidade transfere o ônus do risco aos pacientes e desprotege direitos fundamentais.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "PL2338-SENADO",
+        "CF-05",
+        "BRF-POS-CIV",
+        "LGPD"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0167-R3",
+      "text": "Contesta-se a criação de portos seguros (safe harbors) que eximam integradores de responsabilidade objetiva solidária perante as pessoas afetadas. Conforme a experiência da LGPD e os princípios de defesa dos direitos fundamentais (BRF-POS-CIV), fracionar ou blindar agentes na cadeia de fornecimento cria barreiras intransponíveis para o cidadão lesado obter reparação, perpetuando a opacidade e a assimetria sobre falhas em modelos de terceiros.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-CIV",
+        "LGPD",
+        "GM-11"
+      ],
+      "agentId": "agent:civilSociety-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0168-R3",
+      "text": "Contesto C0128-R2 como vantagem distintiva. Cota subsidiada de processamento 'verde' exclusiva para startups é política industrial genérica: qualquer país com eletricidade renovável e mercado interno a copia. CF-02 e BRF-POS-INF registram gargalo de transmissão; CF-12 e BRF-CTX-COMPUTE mantêm dependência de chips e de nuvem estrangeira. A frase de que o subsídio 'compensa o gargalo cambial' não tem fonte de custo total. Quem paga é o ciclo do PBIA, sujeito à programação anual (PBIA-AXES, PBIA-BUDGET), em concorrência com o uso público da mesma infraestrutura (T1, T2), sem portabilidade para o órgão contratante. Mudaria se houvesse custo nivelado, incluindo transmissão e aceleradores importados, e regra de acesso de quem fica de fora.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CF-02",
+        "CF-12",
+        "BRF-POS-INF",
+        "BRF-CTX-COMPUTE",
+        "PBIA-AXES",
+        "PBIA-BUDGET",
+        "GM-17"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0169-R3",
+      "text": "Contesto C0126-R2. GM-07 é proposed; o PL 2338 não é obrigação vigente (CTX-01, IND-PL2338-STATUS) e portanto não impõe hoje barreira de entrada. PL2338-SENADO e o próprio GM-07 só registram, por relato de imprensa, que o texto do Senado trata uso em saúde como alto risco; o alcance 'precisa ser conferido' e não autoriza afirmar categorização de setores inteiros nem inclusão de triagem administrativa. Afrouxar o enquadramento antes de ler o dispositivo transfere o risco residual a quem contrata (BRF-POS-PUBOP), sob controle externo (CF-13), inclusive em saúde de escala (CF-05). Sustentaria a tese o dispositivo literal do substitutivo delimitando autonomia, reversibilidade e escala, e mostrando que apoio administrativo ficou fora do alto risco.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-07",
+        "PL2338-SENADO",
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "BRF-POS-PUBOP",
+        "CF-05",
+        "CF-13"
+      ],
+      "agentId": "agent:publicOperators-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0170-R3",
+      "text": "Contesto C0126-R2. Rebaixar o enquadramento de alto risco da saúde em GM-07 para aliviar startups inverte a proteção de pacientes e consumidores. PL2338-SENADO e CF-05 registram o uso de IA na saúde como alto risco pela escala do SUS; triagem e apoio administrativo também podem negar ou atrasar cuidado. A tese apoia-se em BRF-POS-BIZ e não demonstra que o dano ao afetado cai com o porte do fornecedor. Proporcionalidade de documentação (T4) não equivale a rebaixar o nível de risco. Evidência que sustentaria a tese: dano residual baixo e reversível, medido, nesses usos.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-07",
+        "PL2338-SENADO",
+        "CF-05",
+        "BRF-POS-BIZ",
+        "BRF-POS-CIV",
+        "PL2338"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0171-R3",
+      "text": "Contesto C0128-R2 como Q3 genérico. Cotas subsidiadas de computação 'verde' (CF-02) somadas a mercado interno (CF-07) são política industrial copiável por qualquer país com energia renovável e demanda doméstica; não nascem de traço difícil de reproduzir. O pacote não mostra que o subsídio a startups reduziria a dependência descrita em BRF-CTX-COMPUTE/IND-FOREIGN-COMPUTE-SHARE nem o efeito sobre direitos de quem usa o serviço. Sem acesso público, auditoria e contestação, o desenho disputa recurso do PBIA (T1, T2) sem vantagem distintiva.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-02",
+        "CF-07",
+        "CF-12",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-BIZ",
+        "PBIA-BUDGET",
+        "BRF-POS-CIV"
+      ],
+      "agentId": "agent:civilSociety-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0172-R3",
+      "text": "Contesto como Q3. CF-11 é restrição, não ativo: a disparidade regional de acesso não cria vantagem distintiva, só explica a necessidade da salvaguarda. Sem CF-11, a tese se reduz a CF-01 + CF-13, que outros achados (C0136-R2, C0144-R2, C0159-R2) já tratam com mais precisão. A afirmação de que o Brasil 'lideraria um modelo internacional pioneiro' não tem fonte no pacote. A obrigação de redundância para baixa conectividade em TODO sistema de IA estatal é desproporcional: muitos dos 37 sistemas (BRF-CTX-PUBSVC) podem não decidir sobre pessoas. O efeito provável é travar adoção e orçamento anual sem ganho de direitos. Proponho restringir a obrigação a sistemas que produzem decisões desfavoráveis ao cidadão, com cronograma escalonado. Mudaria de posição com evidência de que a redundância universal tem custo marginal baixo.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-PUBOP",
+        "CF-11",
+        "CF-01",
+        "CF-13"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0173-R3",
+      "text": "Contesto parcialmente. Separar o que é vigente (LGPD) do que é proposto (PL 2338) é correto e o status do PL é de fato 'proposed' (CTX-01). Mas tratar GM-10 como risco de 'falsa segurança jurídica' ignora que, nos serviços federais, só 6 de 37 sistemas têm avaliação de impacto publicada e só 2 têm canal de contestação humana (BRF-CTX-PUBSVC, fictício). O risco prático hoje é a ausência de salvaguarda, não o excesso de expectativa. A reformulação só vale se vier com exigência infralegal imediata para o setor público; caso contrário, só rebaixa a proteção. Evidência que mudaria minha posição: indicação de que já existe norma vigente cobrindo avaliação de impacto em IA pública. Este assento tem agenda de advocacy em direitos e declara esse viés.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-10",
+        "LGPD",
+        "PL2338",
+        "CTX-01",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0174-R3",
+      "text": "Contesto a premissa de que a presunção de alto risco em saúde (GM-07) seja desproporcional sem evidência. O pacote não traz custo de conformidade para startups; BRF-POS-BIZ pede proporcionalidade ao porte, o que não equivale a afrouxar o enquadramento por setor. GM-07 repousa em relato de imprensa sobre o Senado (PL2338-SENADO), e o PL é projeto, não obrigação vigente. Em saúde pública (CF-05, SUS) uma negativa automatizada afeta direitos fundamentais, e a proporcionalidade pode ser tratada na carga documental e em sandbox (GM-12), não na redução do nível de risco. Peço fonte sobre o texto exato do PL e sobre o custo real de conformidade.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "PL2338-SENADO",
+        "GM-07",
+        "CF-05"
+      ],
+      "agentId": "agent:civilSociety-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0175-R3",
+      "text": "O desenho de ponto ÚNICO no gov.br para registro e contestação trata CF-01 como porta exclusiva, não como trilho complementar. Para beneficiários, isso reproduz a lacuna operacional: BRF-POS-AFF relata negativas sem explicação e dificuldade de recorrer; CF-11 indica menor cobertura no Norte e Nordeste. Um identificador e um botão no mesmo canal digital não alcançam quem não autentica no gov.br. Sem alternativa presencial e telefônica com prazo e responsável, a suposta vantagem distintiva vira barreira de acesso a direitos. Evidência de atendimento assistido já disponível na rede de benefícios, com taxa de uso fora do aplicativo, poderia retirar esta objeção.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CF-01",
+        "CF-11",
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "GM-20"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0176-R3",
+      "text": "A lente Q3 exige traço difícil de copiar; cotas subsidiadas de computação renovável para startups são política industrial genérica, replicável onde a eletricidade é barata. CF-02 já limita a tese com gargalo de transmissão; CF-07 (mercado interno) não torna o desenho inimitável. O pacote não liga essa cota a explicação ou contestação de decisões sobre direitos sociais (BRF-POS-AFF). Vantagem de custo para empresas não é vantagem de governança para afetados. Sem evidência de que a combinação energia-mercado-subsídio seja exclusiva e de que reduza negativas opacas, não conta como vantagem distintiva do contexto brasileiro.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CF-02",
+        "CF-07",
+        "BRF-POS-AFF",
+        "BRF-POS-INF",
+        "GM-17"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0177-R3",
+      "text": "Contesto a afirmação de custos proibitivos e a dispensa baseada apenas no porte: a fonte registra preocupação empresarial, mas não mede custos nem demonstra que sistemas de empresas pequenas sejam menos danosos. Simplificação documental pode ser considerada sem dispensar avaliação e contestação proporcionais ao risco. Custos observados por porte e uso, comparados aos efeitos das salvaguardas, poderiam alterar esta posição.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "GM-10",
+        "PL2338"
+      ],
+      "agentId": "agent:workers-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0178-R3",
+      "text": "A simplificação por porte merece exame, mas dispensa vinculante de obrigações não pode substituir a análise do risco do uso: uma startup também pode fornecer IA para decisões sensíveis. GM-06 e GM-07 são propostas, não deveres vigentes. Que dados de custo de conformidade por porte e de dano por aplicação justificariam dispensas, em vez de documentação proporcional ao risco?",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "GM-06",
+        "GM-07",
+        "CTX-01"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0179-R3",
+      "text": "A matriz renovável não demonstra que computação nacional subsidiada será barata ou uma vantagem difícil de copiar. CF-02 também aponta gargalos de transmissão, CF-12 indica dependência de chips importados, e a participação fictícia de nuvens estrangeiras não comprova preços em dólar nem economia para startups. Antes de reservar subsídios exclusivos, seria necessária comparação de custo total, capacidade elétrica local e alternativas de acesso.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-02",
+        "CF-12",
+        "BRF-CTX-COMPUTE",
+        "GM-17"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0180-R3",
+      "text": "Contesto: cotas subsidiadas de computação verde 'exclusivas' para startups locais citam CF-02, CF-07 e CF-12, mas o pacote não traz custo, fonte de subsídio nem disponibilidade de energia e transmissão (BRF-POS-INF aponta gargalo). Sem isso, o subsídio pode agravar a demanda sobre a rede, e a exclusividade não está justificada. Nem a 'vantagem distintiva' nem a economia cambial estão demonstradas. Evidência que mudaria minha posição: custo por GPU-hora e capacidade de conexão regional.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-INF",
+        "BRF-CTX-COMPUTE",
+        "CF-02"
+      ],
+      "agentId": "agent:infrastructure-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0181-R3",
+      "text": "A matriz renovável não demonstra que computação nacional subsidiada terá baixo custo total, nem que a combinação com um mercado amplo seja difícil de copiar. CF-02 também aponta gargalos de transmissão; a participação de nuvens estrangeiras é premissa fictícia, não estimativa de economia cambial. Antes de reservar subsídio exclusivo a startups locais, comparar custos de instalação, operação e energia, utilização e acesso regional com alternativas de contratação. Uma comparação independente favorável mudaria esta objeção.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CF-02",
+        "CF-07",
+        "CF-12",
+        "GM-17",
+        "BRF-CTX-COMPUTE",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:research-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0182-R3",
+      "text": "Contesto a conclusão de que computação nacional renovável será de baixo custo e sustentável. A matriz elétrica é um ativo hipotético, mas não demonstra preço final, disponibilidade local de transmissão ou impacto ambiental; os 85% são premissa fictícia sobre GPUs em nuvens estrangeiras, não prova de economia cambial. A exclusividade para startups também pode excluir pesquisa e outros usuários. Uma comparação independente de custo total, emissões e acesso competitivo poderia mudar minha posição.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-02",
+        "CF-12",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-INF",
+        "GM-17"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0183-R4",
+      "text": "Revisão acolhendo as contestações C0163-R3, C0177-R3 e C0178-R3: a proporcionalidade mandatória por porte não deve significar dispensa genérica de salvaguardas substantivas nem desconsideração do risco do uso. Modifica-se a proposta em GM-22 para direcionar o apoio à inovação e a futura governança à criação de simplificações procedimentais e documentais objetivas (templates pré-formatados de governança, prazos de adequação escalonados e guias orientativos da autoridade) para microempresas e startups, preservando as exigências de avaliação de impacto e transparência onde houver risco relevante a direitos.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "GM-22",
+        "GM-06",
+        "GM-12"
+      ],
+      "agentId": "agent:business-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0184-R4",
+      "text": "Revisão frente às contestações C0160-R3, C0166-R3, C0169-R3, C0170-R3 e C0174-R3: reconhece-se integralmente que sistemas de IA aplicados a diagnósticos, condutas clínicas ou triagem com reflexo no acesso à saúde no SUS (CF-05) envolvem direitos fundamentais e devem manter enquadramento rigoroso de alto risco. A reformulação proposta em GM-07 limita-se a recomendar que futuros atos regulamentadores do SIA estabeleçam critérios técnicos objetivos que distingam aplicações puramente operacionais de apoio administrativo (como agendamento de consultas ou transcrição burocrática) de sistemas com impacto clínico ou decisório, garantindo previsibilidade ao desenvolvedor sem fragilizar a segurança dos pacientes.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "PL2338-SENADO",
+        "GM-07",
+        "CF-05"
+      ],
+      "agentId": "agent:business-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0185-R4",
+      "text": "Revisão respondendo à contestação C0167-R3: esclarece-se que a proposta de disciplina em GM-11 não pretende criar imunidades que obstem a reparação devida aos cidadãos lesados. O foco reside na previsão de critérios técnicos objetivos de diligência e repartição de responsabilidade interna (direito de regresso e deveres contratuais de transparência) entre grandes fornecedores de modelos fundacionais e integradores de pequeno porte, evitando que a assimetria técnica sobre vulnerabilidades opacas da arquitetura-base inviabilize juridicamente a operação de pequenas empresas inovadoras.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-BIZ",
+        "GM-11",
+        "LGPD"
+      ],
+      "agentId": "agent:business-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0186-R5",
+      "text": "O gestor da infraestrutura deverá realizar chamadas públicas com capacidade reservada para startups e pesquisa, critérios de seleção, preços e beneficiários publicados, além de requisitos de portabilidade. Antes de ampliar a capacidade, deverá comparar custo total, uso previsto, transmissão, água e emissões com alternativas interoperáveis. O dado de 85% de GPU em nuvens estrangeiras é fictício, não prova de economia com infraestrutura nacional. Custos e utilização observados poderão alterar as reservas.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "PBIA-HPC",
+        "BRF-CTX-COMPUTE",
+        "BRF-POS-BIZ",
+        "BRF-POS-INF",
+        "CF-02",
+        "CF-12"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0187-R5",
+      "text": "O componente deverá distinguir os direitos aplicáveis da LGPD das salvaguardas propostas e registrar que o alcance do PL depende de conferência e que o projeto não é obrigação vigente. Propor instrumento administrativo, sujeito à verificação de competência e fundamento jurídico, para avaliação e revisão periódica de sistemas federais de maior impacto, com resumo público protegido e canal de contestação humana presencial ou telefônico. Para sistemas existentes, prever transição priorizada pelo risco; para PMEs, usar modelos documentais simplificados sem dispensar salvaguardas. A proposta responde à lacuna operacional simulada de 6 avaliações publicadas e 2 canais documentados em 37 sistemas. A conferência jurídica e a medição de custos e cobertura poderão alterar o desenho.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "LGPD",
+        "PL2338",
+        "CTX-01",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-BIZ",
+        "CF-11"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0188-R5",
+      "text": "Financiar, por chamadas competitivas, conjuntos de teste documentados e avaliações independentes para português brasileiro e variedades regionais, com acesso de pesquisa e empresas e proteção de dados. A combinação hipotética da escala linguística brasileira com a rede científica pública pode gerar avaliação adaptada difícil de reproduzir integralmente fora desse contexto. Publicar custos e resultados comparativos; se modelos existentes já tiverem desempenho regional equivalente, rever o investimento. Dados de línguas indígenas não devem ser coletados ou abertos presumindo autorização: as comunidades pertinentes precisam participar da definição das condições de uso.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-18",
+        "CF-03",
+        "CF-09",
+        "CF-14",
+        "LGPD",
+        "PBIA-HPC"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0189-R5",
+      "text": "Acrescentar linha identificável de requalificação para trabalhadores afetados pela adoção de IA, com tempo remunerado de formação, participação de trabalhadores no desenho e prioridade inicial ao Norte e Nordeste. Publicar anualmente acesso, conclusão, custos e resultados por região e rever a prioridade conforme os dados. Na premissa fictícia, 31% das ocupações formais têm alta exposição, o que não equivale a perdas de empregos.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-19",
+        "BRF-CTX-LABOR",
+        "BRF-POS-WRK",
+        "CF-11"
+      ],
+      "agentId": "agent:business-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0190-R5",
+      "text": "Acrescentar ao eixo de governança do PBIA um protocolo administrativo de fiscalização escalonada: ANPD e autoridades setoriais, cada qual dentro de sua competência vigente, documentam critérios de triagem por dano potencial, designam responsáveis e publicam anualmente demanda recebida, capacidade disponível e critérios de seleção. O acompanhamento deve apresentar cenários de pessoal e custeio sujeitos à decisão orçamentária. Não atribuir poderes do SIA antes da aprovação do PL 2338. Rever o dimensionamento após inventário verificável de sistemas e carga de trabalho; os 140 fiscais são premissa fictícia.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "GM-05",
+        "GM-13",
+        "GM-14",
+        "BRF-POS-REG",
+        "BRF-CTX-GOVCAP",
+        "CTX-01",
+        "CTX-05"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0191-R5",
+      "text": "Redigir GM-10 em duas partes identificadas: (1) direitos aplicáveis sob a LGPD, inclusive quanto a decisões tomadas unicamente com base em tratamento automatizado; (2) avaliação de impacto e salvaguardas de IA ainda propostas, cujo alcance depende da conferência do texto atualizado do PL 2338. Como orientação para iniciativas do PBIA, oferecer avaliação proporcional ao dano potencial, com atualização após mudanças relevantes e versão pública que proteja dados pessoais. A orientação não deve ser descrita como obrigação geral vigente nem dispensar salvaguardas pelo porte do fornecedor. Conferir o PL e o fundamento de cada eventual exigência administrativa antes de alterar seu status.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "GM-03",
+        "GM-04",
+        "LGPD",
+        "PL2338",
+        "CTX-01",
+        "BRF-POS-BIZ"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0192-R5",
+      "text": "Acrescentar à IA Brasil um piloto, em serviços federais que comuniquem decisões desfavoráveis a pessoas, de registro do sistema utilizado e encaminhamento de contestação à revisão por responsável humano identificado. Testar integração facultativa com o canal do serviço no gov.br, nunca como porta exclusiva, preservando atendimento telefônico ou assistido. Registrar somente dados necessários, definir responsabilidades pelo tratamento e publicar métricas agregadas de cobertura, prazo, correções, custo e falhas. A combinação hipotética da escala dos serviços digitais brasileiros com controle externo pode gerar um padrão de supervisão difícil de reproduzir sem essa base instalada; a viabilidade, a proteção de dados e o custo devem ser avaliados no piloto, sem presumir nova competência da ANPD.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "GM-03",
+        "LGPD",
+        "CF-01",
+        "CF-11",
+        "CF-13",
+        "EBIA-TCU",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0193-R5",
+      "text": "Adicionar diretriz de acessibilidade territorial para serviços federais apoiados pelo PBIA que usem IA em decisões desfavoráveis: oferecer orientação e encaminhamento da contestação por telefone ou atendimento assistido, além da via digital; identificar o órgão responsável pela resposta; e acompanhar disponibilidade e resultados por região. Implantar por etapas, priorizando serviços com maior potencial de dano, após verificar a rede de atendimento e seu custo. CF-11 é hipótese de trabalho: dados de acesso, demanda e efetividade por região devem orientar a expansão, sem presumir que a LGPD já imponha esse canal a toda decisão apoiada por IA.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-11",
+        "CF-01",
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "GM-20",
+        "LGPD"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0194-R5",
+      "text": "GM-05 passa a dizer: a designação da autoridade de dados para supervisionar o SIA não é capacidade de fiscalização nem obrigação vigente. O SIA e o PL 2338 permanecem proposed (CTX-01, IND-PL2338-STATUS). Enquanto o marco não vigorar, a articulação entre GM-13 e GM-14 limita-se às competências já vigentes, em especial a revisão de decisão tomada unicamente com base em tratamento automatizado (GM-03, LGPD). Qualquer fiscalização de IA é escalonada por risco e dano potencial: a autoridade publica, no relatório anual, demanda recebida, pessoal disponível e critério de seleção, sem prometer auditoria universal. Na premissa fictícia, 140 servidores (IND-AI-INSPECTORS, CTX-05, BRF-CTX-GOVCAP) não equivalem a supervisão do mercado nem dos sistemas públicos já em produção. Esta perspectiva não legisla e não amplia mandato. Evidência que alteraria o texto: norma vigente com competência e dotação específicas de fiscalização de IA, ou inventário auditado de fila e pessoal.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "CTX-01",
+        "CTX-05",
+        "CF-10",
+        "IND-AI-INSPECTORS",
+        "IND-PL2338-STATUS",
+        "BRF-CTX-GOVCAP",
+        "BRF-POS-REG",
+        "PL2338",
+        "LGPD",
+        "GM-05",
+        "GM-13",
+        "GM-03",
+        "GM-14"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0195-R5",
+      "text": "GM-02 passa a dizer: o eixo de apoio ao processo regulatório não substitui o marco legal (CTX-04, PBIA-AXES) e o ciclo de cerca de R$ 23 bi encerra em 2028, sujeito à programação anual (PBIA-BUDGET). Antes da posse de janeiro de 2027 (CTX-03), o grupo de acompanhamento publica cenários plurianuais de custo e fonte, separando supervisão e fiscalização escalonada de infraestrutura e de crédito à inovação (GM-22). Não se presume corte nem manutenção após 2028: IND-POST2028-FUNDING igual a 1,0 é premissa fictícia. Se a execução ficar aquém dos relatos divergentes (CTX-02), a linha de supervisão entra na decisão identificável de priorização, com pessoal e ferramentas, não só coordenação. Conflito de interesse declarado: esta perspectiva tem interesse institucional em orçamento de supervisão; proteger a linha não autoriza ampliar mandato sem norma. Evidência que reduziria a emenda: programação já aprovada que cubra fiscalização até e depois de 2028.",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-02",
+        "GM-22",
+        "CTX-02",
+        "CTX-03",
+        "CTX-04",
+        "PBIA-AXES",
+        "PBIA-BUDGET",
+        "IND-POST2028-FUNDING",
+        "BRF-POS-REG"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0196-R5",
+      "text": "GM-20 é reformulado, não removido. IA Brasil (CPQD, Serpro e Dataprev) não coloca em produção, nem mantém sem responsável identificado, sistema público que produza decisão desfavorável tomada unicamente com base em tratamento automatizado sem a revisão já prevista na LGPD (GM-03, GM-13): explicação inteligível, canal de revisão humana com prazo e via também não exclusivamente digital. Isso não converte GM-10 nem o PL 2338 em obrigação vigente (CTX-01). Para os demais sistemas de alto impacto, avaliação de impacto específica de IA e contestação reforçada permanecem diretriz administrativa recomendada, distinta do direito vigente, até conferência do texto do projeto. Na premissa fictícia há 37 sistemas federais em produção, 6 com avaliação publicada e 2 com canal de contestação documentado (BRF-CTX-PUBSVC, IND-PUBLIC-AI-SYSTEMS); BRF-POS-AFF relata negativas sem explicação. Se CF-01 se confirmar, gov.br é trilho complementar, não porta exclusiva (CF-11). Risco de manter o texto atual: escalar T6 com fiscalização insuficiente (T5).",
+      "classification": "syntheticPerspective",
+      "sourceIds": [
+        "GM-20",
+        "GM-03",
+        "GM-10",
+        "GM-13",
+        "LGPD",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "CTX-01",
+        "CF-01",
+        "CF-11"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0197-R5",
+      "text": "GM-13 passa a registrar uma ponte operacional, como hipótese e não como achado: a autoridade de dados já em operação (CF-10) aplica, no que a LGPD já alcança (GM-03), a revisão de decisão unicamente automatizada dos sistemas públicos que negam ou condicionam benefício, com pedido registrado também no trilho de identidade e serviço digital (CF-01, hipótese de trabalho) e trilha auditável para o controle externo já demonstrado na EBIA (EBIA-TCU, CF-13). Não se cria supervisão regulatória automatizada, não se substitui revisão humana e não se espera o SIA (GM-05, proposed). A vantagem só seria distintiva se a base instalada de identidade e serviço digital de escala nacional, a autoridade de dados já operando e a justiciabilidade externa se confirmarem juntas; a regra genérica de contestação qualquer país copia. Custos e riscos: integração onde só 18% dos órgãos têm unidade de governança de IA (BRF-CTX-GOVCAP, fictício), exclusão se o canal for só digital (CF-11) e dúvida explícita de capacidade da autoridade para IA (CF-10). 140 fiscais são premissa fictícia e não sustentam mandato novo. Conflito de interesse: interesse em articular supervisão, não em legislar. Evidência que mudaria a emenda: cobertura medida do gov.br no Norte e Nordeste, custo de piloto em parte dos 37 sistemas e base legal da circulação de logs.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-10",
+        "CF-01",
+        "CF-13",
+        "CF-11",
+        "GM-13",
+        "GM-03",
+        "GM-05",
+        "LGPD",
+        "EBIA-TCU",
+        "BRF-CTX-GOVCAP",
+        "IND-AI-INSPECTORS",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:regulators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0198-R5",
+      "text": "Redação proposta para GM-10: Estabelece a obrigatoriedade de disponibilização de explicação em linguagem simples e canais de contestação humana acessíveis para qualquer sistema de IA utilizado pelo setor público ou prestadores de serviços essenciais que profira decisão desfavorável a direitos sociais. Determina que o cidadão receba os motivos claros da negativa automatizada e tenha acesso a procedimento de revisão por servidor humano habilitado a alterar a decisão, com prazos peremptórios. Fixa a exigência de atendimento por meios não digitais (presenciais em unidades públicas e telefônicos gratuitos), assegurando a eficácia imediata das garantias de revisão da LGPD (GM-03) frente ao contexto de 37 sistemas já ativos e apenas 2 com contestação documentada (BRF-CTX-PUBSVC, BRF-POS-AFF).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD",
+        "GM-03",
+        "GM-10"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0199-R5",
+      "text": "Redação proposta para GM-20: Condiciona os projetos e a implantação de IA no serviço público (IA Brasil via CPQD, Serpro e Dataprev) à preservação e manutenção obrigatória de canais de atendimento presencial e híbrido. Veda expressamente a desativação de postos físicos de assistência ao cidadão ou a imposição de barreiras digitais exclusivas em processos de concessão ou manutenção de direitos sociais e benefícios previdenciários. Determina que novos sistemas só entrem em produção após comprovação de canais documentados de revisão humana e avaliação de impacto algorítmico publicada, revertendo a precariedade observada nos sistemas federais em operação (BRF-CTX-PUBSVC, BRF-POS-AFF, BRF-POS-PUBOP).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-PUBOP",
+        "GM-20"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0200-R5",
+      "text": "Redação proposta para novo componente: Mecanismo de Salvaguarda contra Exclusão Digital e Desigualdade Regional na IA Pública. Determina que a governança de IA no setor público incorpore parâmetros de tolerância à baixa conectividade e diversidade regional (CF-11). Veda o bloqueio automatizado ou a suspensão de benefícios sociais baseados unicamente em falhas de conectividade, exigências de autenticação biométrica remota incompatível com dispositivos de baixo custo ou ausência de sinal de internet. Exige que sistemas nacionais prevejam trilhas operacionais assíncronas e alternativas de validação documental física nas regiões com menor cobertura de infraestrutura.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:affectedGroups-02",
+      "challengedBy": []
+    },
+    {
+      "id": "C0201-R5",
+      "text": "Redação proposta para GM-10: Distinguir o que já é exigível pela LGPD (GM-03) do que permanece apenas proposto no PL 2338, que não é obrigação vigente (CTX-01). Para sistemas de IA em produção no serviço público que decidam concessão, manutenção, revisão ou cancelamento de benefícios e direitos sociais, o órgão responsável deve, já sob a LGPD e deveres da administração: (1) comunicar o motivo específico da decisão em linguagem simples no mesmo ato da negativa; (2) identificar o servidor ou a unidade com poder de revisão humana e de correção; (3) oferecer contestação com protocolo e prazo, por canal digital e também por telefone e atendimento presencial assistido; (4) registrar o pedido e o resultado da revisão. A revisão de decisão tomada unicamente com base em tratamento automatizado, prevista na LGPD, não substitui essa operacionalização. Evidência que alteraria a proposta: texto conferido do PL e levantamento de canais já existentes além da premissa fictícia de 2 de 37 sistemas (BRF-CTX-PUBSVC).",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD",
+        "GM-03",
+        "GM-10",
+        "CTX-01",
+        "IND-PUBLIC-AI-SYSTEMS"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0202-R5",
+      "text": "Novo componente: Canal presencial e telefônico obrigatório de explicação e contestação para decisões de IA sobre direitos sociais. O órgão que opera o sistema deve manter atendimento assistido na rede de serviços públicos e linha telefônica com protocolo, prazo e responsável identificado, com prioridade de implantação onde a conectividade é menor. O portal digital não pode ser a única via. Sem canal não digital, o direito existe no papel e desaparece na ponta. CF-11 é hipótese de trabalho, não achado; evidência de cobertura equivalente de contestação digital no Norte e no Nordeste reduziria a necessidade deste componente.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-11",
+        "CF-01",
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0203-R5",
+      "text": "Redação proposta para GM-20: A iniciativa IA Brasil (CPQD, Serpro e Dataprev) e o eixo de serviço público do PBIA só podem colocar em produção ou expandir sistemas que decidam direitos sociais se, cumulativamente: houver avaliação de impacto em direitos publicada, cobrindo acesso ao benefício, discriminação e exclusão digital; existir canal de contestação humana documentado, também fora do meio digital; e forem mantidas vias híbridas de atendimento. Sistemas já em produção sem essas condições entram em regime de adequação com prazo público. Manter a difusão sem essa trava escala eficiência do órgão contra o beneficiário. Os números de 37 sistemas, 6 avaliações e 2 canais são premissa fictícia (BRF-CTX-PUBSVC) e descrevem lacuna operacional, não prova estatística nacional.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "GM-02",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "BRF-POS-PUBOP"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0204-R5",
+      "text": "Novo componente, complementar a GM-20 e alinhado à ressalva de que gov.br não pode ser porta exclusiva: quando o benefício for pago, suspenso ou negado com apoio de IA, o mesmo ato operacional deve entregar o motivo em linguagem simples, o identificador do sistema e o caminho de revisão humana. Se Pix e gov.br (CF-01) se confirmarem como trilho de escala, usá-los como canal complementar, nunca como única porta. Quem não autentica no gov.br deve obter a mesma explicação e o mesmo pedido de revisão por telefone e atendimento presencial. A vantagem, se CF-01 e CF-13 se confirmarem, é amarrar rights-redress ao trilho que já interrompe o benefício, sob administração justiciável; se o desenho for só aplicativo, vira barreira onde a cobertura é menor (CF-11). CF-01 e CF-11 são hipóteses de trabalho.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CF-01",
+        "CF-13",
+        "CF-11",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF",
+        "GM-20"
+      ],
+      "agentId": "agent:affectedGroups-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0205-R6",
+      "text": "No ramo pl2338-approved (IND-PL2338-STATUS = enactedNotEffective), C0134-R2 continua válido e muda de função. Antes era substituto da lei; passa a ser ponte até a vigência. Aprovado e ainda sem efeito, o PL não obriga os 37 sistemas federais em produção (BRF-CTX-PUBSVC, fictício), dos quais 6 têm avaliação de impacto publicada e 2 têm canal de contestação humana. Até a vigência, o exigível segue sendo a revisão de decisão unicamente automatizada da LGPD (GM-03). O regime de transição precisa agora ser calibrado pelo texto aprovado, não pelo mecanismo inferido de GM-10. O próprio PL2338-SENADO só documenta a estrutura geral: níveis de risco, alto risco e SIA sob a ANPD. Escalonar os sistemas existentes pelo dano potencial, e não pela ordem de contratação, evita que o gestor chegue à vigência com passivo concentrado. Risco no ramo: antecipar obrigações que a regulamentação do SIA venha a definir de outro modo, o que gera retrabalho contratual sob orçamento anual. Mudaria a avaliação: texto final com prazo de adequação explícito e regime próprio para sistemas legados.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "PL2338-SENADO",
+        "BRF-CTX-PUBSVC",
+        "IND-PUBLIC-AI-SYSTEMS",
+        "LGPD",
+        "GM-03",
+        "GM-10",
+        "BRF-POS-PUBOP"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0206-R6",
+      "text": "No ramo pl2338-stalled, C0135-R2 continua válido e fica mais forte. Sem marco geral em 2027, GM-11 segue apenas proposto e só trata de responsabilidade civil. O gestor que contrata ou mantém IA continua sem parâmetro de diligência e sob controle externo atuante (CF-13, EBIA-TCU). O risco duplo descrito em BRF-POS-PUBOP se prolonga: paralisar a adoção ou adotar sem documentar. No ramo, o padrão de diligência teria de se apoiar em instrumentos vigentes, a LGPD (GM-03) e a regra administrativa. Não pode presumir o SIA (GM-05). Limite: um padrão infralegal não blinda o gestor perante o controle externo; só reduz a incerteza se for reconhecido por quem fiscaliza. Nota de conflito: esta perspectiva se beneficia da segurança jurídica do gestor. Mudaria a avaliação: orientação já publicada por órgão de controle sobre diligência mínima na adoção de IA.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CTX-01",
+        "IND-PL2338-STATUS",
+        "GM-11",
+        "GM-03",
+        "GM-05",
+        "LGPD",
+        "EBIA-TCU",
+        "CF-13",
+        "BRF-POS-PUBOP"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0207-R6",
+      "text": "No ramo pbia-funding-cut, C0133-R2 continua válido, mas muda de prioridade. Há uma inconsistência no ramo: a hipótese fala em corte a partir de 2027, mas o patch altera apenas IND-POST2028-FUNDING para 0,5. Em qualquer leitura, contratos de IA sem plano de saída ficam mais arriscados. Se a linha do PBIA que custeia um sistema encolher, o órgão, sob orçamento anual e lei de licitações, herda o custo de manter ou migrar sem cláusula de portabilidade. A dependência de nuvem estrangeira (IND-FOREIGN-COMPUTE-SHARE = 0,85, fictício; CF-12) encarece essa saída. O ramo, porém, enfraquece a parte cara da proposta. Plano de saída completo para todos os 37 sistemas (BRF-CTX-PUBSVC) compete com o próprio custeio. O ajuste é exigir portabilidade e saída primeiro nos contratos novos e nos sistemas de maior dano potencial. Mudaria a avaliação: estimativa do custo de migração por sistema, ausente no pacote.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "IND-POST2028-FUNDING",
+        "PBIA-BUDGET",
+        "PBIA-AXES",
+        "BRF-POS-PUBOP",
+        "BRF-CTX-PUBSVC",
+        "IND-FOREIGN-COMPUTE-SHARE",
+        "BRF-CTX-COMPUTE",
+        "CF-12",
+        "GM-20"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0208-R6",
+      "text": "No ramo new-government-priorities, C0136-R2 só se sustenta parcialmente. O núcleo continua válido: registro público dos sistemas estatais e dados agregados de contestação alimentando o monitoramento (GM-15, GM-16) e o controle externo (CF-13). O desenho de ponto ÚNICO no gov.br não se sustenta. Se a coordenação institucional da IA mudar, concentrar registro e contestação em uma só plataforma amarra o direito do cidadão à prioridade de quem a coordena. Isso soma-se à contestação C0175-R3: quem não autentica no gov.br fica sem porta (CF-11). Reformulo a leitura: gov.br como trilho complementar, com via telefônica ou assistida e responsável identificado, na linha de C0192-R5 e C0204-R5. O registro deve ter formato aberto, que sobreviva a mudança de coordenação. CF-01 segue hipótese de trabalho. Mudaria a avaliação: compromisso do novo governo, ausente do pacote (CTX-03), de manter a plataforma e o registro.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "CTX-03",
+        "CF-01",
+        "CF-11",
+        "CF-13",
+        "GM-15",
+        "GM-16",
+        "GM-20",
+        "BRF-CTX-PUBSVC",
+        "BRF-POS-AFF"
+      ],
+      "agentId": "agent:publicOperators-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0209-R6",
+      "text": "O achado continua válido, com atualização de status: aprovação sem alterações relevantes não torna o PL 2338 imediatamente exigível neste ramo, que o marca como aprovado, mas ainda não eficaz. GM-10 deve distinguir direitos já aplicáveis pela LGPD, disposições aprovadas ainda sem eficácia e orientações administrativas proporcionais ao dano potencial. A publicação do texto final e a data de início de eficácia poderiam alterar essa distinção.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "GM-03",
+        "GM-04",
+        "LGPD",
+        "PL2338",
+        "IND-PL2338-STATUS"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0210-R6",
+      "text": "O achado continua válido e ganha urgência: sem votação em 2027, o protocolo de triagem e a publicação da capacidade disponível não devem esperar o SIA. ANPD e autoridades setoriais só atuariam dentro das competências vigentes; os 140 fiscais são premissa fictícia, não dimensionamento verificado. Dados de demanda, equipes e competências efetivas poderiam mudar a priorização.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "GM-05",
+        "GM-13",
+        "GM-14",
+        "BRF-CTX-GOVCAP",
+        "BRF-POS-REG",
+        "LGPD",
+        "IND-AI-INSPECTORS"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0211-R6",
+      "text": "O achado continua válido, mas não autoriza prometer novas equipes: sob a hipótese de financiamento reduzido pela metade a partir de 2027, o acompanhamento deve explicitar quais triagens, ferramentas e custos de fiscalização cabem no orçamento e quais ficam descobertos. Preservar a seleção por dano potencial, sem presumir poder sancionatório novo. A programação orçamentária efetiva e a demanda de casos mudariam o escalonamento; o valor pós-2028 do indicador é premissa do ramo, não execução observada.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "PBIA-BUDGET",
+        "PBIA-AXES",
+        "BRF-CTX-GOVCAP",
+        "BRF-POS-REG",
+        "IND-POST2028-FUNDING"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0212-R6",
+      "text": "O achado continua válido apenas como piloto condicional, não como compromisso da nova coordenação: registrar decisões desfavoráveis e encaminhar revisão humana em canais digitais facultativos e atendimento assistido permite testar a contestação sem depender do SIA. Antes de implantá-lo, a coordenação redefinida teria de identificar órgão operador, responsável pela resposta, competência e custeio. Suas prioridades não constam do pacote; esses atos e métricas de acesso por região poderiam mudar ou interromper o piloto.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-20",
+        "GM-03",
+        "LGPD",
+        "CTX-03",
+        "CF-01",
+        "CF-11",
+        "BRF-CTX-PUBSVC"
+      ],
+      "agentId": "agent:regulators-03",
+      "challengedBy": []
+    },
+    {
+      "id": "C0213-R6",
+      "text": "Continua válido, com ajuste: distinguir direitos vigentes de salvaguardas de IA permanece necessário. Neste ramo, o marco é tratado como aprovado, mas ainda não vigente; não basta atribuir força imediata a suas disposições. O texto final e a data de vigência poderiam alterar a redação proposta para GM-10.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-10",
+        "LGPD",
+        "PL2338"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0214-R6",
+      "text": "Continua válido: a falta de votação em 2027 não elimina a necessidade de examinar transmissão, água e emissões antes de apoiar novas instalações. Operadores e comunidades vizinhas continuam afetados; a União precisaria verificar competência e instrumento aplicável para instituir as condicionantes. Estudos locais e inventário de exigências já existentes poderiam alterar seu desenho.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "CF-02",
+        "BRF-POS-INF",
+        "PL2338"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0215-R6",
+      "text": "Continua válido e se torna mais urgente: neste ramo, o corte começa em 2027, não apenas depois de 2028. O grupo de acompanhamento deveria apresentar custos de operação e manutenção, pesquisa e fiscalização, com critérios públicos para escalonar investimentos e proteger serviços essenciais, sem presumir prioridade automática para infraestrutura. O detalhamento do corte e dos compromissos contratuais poderia mudar a priorização.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-02",
+        "GM-15",
+        "PBIA-BUDGET",
+        "IND-POST2028-FUNDING"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    },
+    {
+      "id": "C0216-R6",
+      "text": "Continua válido como critério para decisões futuras, mas sua execução depende de quem receber a coordenação e os recursos no novo arranjo. O responsável designado deveria publicar regras de acesso, preços e beneficiários e comparar ampliações com alternativas interoperáveis, incluindo custos elétricos e ambientais. Um diagnóstico da nova coordenação, contratos e acesso regional poderia alterar reservas e cronograma; a mudança de governo não demonstra, por si, cancelamento da infraestrutura.",
+      "classification": "hypothesis",
+      "sourceIds": [
+        "GM-17",
+        "PBIA-HPC",
+        "BRF-POS-INF",
+        "CF-02",
+        "CF-11",
+        "CTX-03"
+      ],
+      "agentId": "agent:infrastructure-01",
+      "challengedBy": []
+    }
+  ],
+  "minorityOpinions": [
+    {
+      "claimId": "C0096-R2",
+      "rationale": "Sustenta-se integralmente a tese C0096-R2 frente à contestação C0172-R3. Da perspectiva de moradores de regiões com baixa conectividade (CF-11, BRF-POS-AFF), a desigualdade territorial não é mera restrição negativa, mas a premissa fática e normativa que força o desenho institucional a inovar. Países do Norte Global desenham governança de IA pressupondo conectividade ubíqua e exclusividade digital. No Brasil, ao contrário, a combinação entre uma infraestrutura pública digital de alcance massivo (CF-01: gov.br, Pix), o imperativo de não exclusão perante a disparidade regional (CF-11) e o controle externo justiciável (CF-13, LGPD) cria uma oportunidade distintiva: conceber uma governança de IA pública estruturalmente resiliente, que exige tolerância à baixa conectividade, multicanalidade obrigatória e contestação acessível na ponta. Essa exigência em GM-20 não é ônus desproporcional, mas garantia elementar para evitar que a automação dos 37 sistemas federais em operação (BRF-CTX-PUBSVC) resulte em indeferimentos opacos de direitos sociais.",
+      "sourceIds": [
+        "BRF-POS-AFF",
+        "BRF-CTX-PUBSVC",
+        "LGPD"
+      ],
+      "perspectiveAgentIds": [
+        "agent:affectedGroups-02"
+      ]
+    }
+  ],
+  "tensions": [
+    {
+      "id": "T001",
+      "description": "Tese de affectedGroups (C0096-R2) contestada por 1 assento(s) de publicOperators; 0 apoio(s) sintético(s).",
+      "supportingClaimIds": [
+        "C0096-R2"
+      ],
+      "counterClaimIds": [
+        "C0172-R3"
+      ]
+    },
+    {
+      "id": "T002",
+      "description": "Tese de research (C0099-R2) contestada por 1 assento(s) de infrastructure; 1 apoio(s) sintético(s).",
+      "supportingClaimIds": [
+        "C0099-R2"
+      ],
+      "counterClaimIds": [
+        "C0165-R3"
+      ]
+    },
+    {
+      "id": "T003",
+      "description": "Tese de research (C0100-R2) contestada por 1 assento(s) de research; 0 apoio(s) sintético(s).",
+      "supportingClaimIds": [
+        "C0100-R2"
+      ],
+      "counterClaimIds": [
+        "C0162-R3"
+      ]
+    },
+    {
+      "id": "T004",
+      "description": "Tese de business (C0107-R2) contestada por 1 assento(s) de civilSociety; 0 apoio(s) sintético(s).",
+      "supportingClaimIds": [
+        "C0107-R2",
+        "C0187-R5"
+      ],
+      "counterClaimIds": [
+        "C0173-R3"
+      ]
+    },
+    {
+      "id": "T005",
+      "description": "Tese de publicOperators (C0136-R2) contestada por 1 assento(s) de affectedGroups; 0 apoio(s) sintético(s).",
+      "supportingClaimIds": [
+        "C0136-R2"
+      ],
+      "counterClaimIds": [
+        "C0175-R3"
+      ]
+    }
+  ],
+  "limitations": [
+    "Conselho sintético: perspectivas geradas por modelos de linguagem a partir de fontes documentais; não representam pessoas, órgãos ou grupos reais.",
+    "Contagens de apoio são resultados internos desta execução e nunca percentuais de cidadãos, eleitores ou stakeholders reais.",
+    "Efeitos dos ramos contrafactuais são efeitos simulados sob suposições declaradas, não previsões.",
+    "Achados de conformidade vêm do motor jurídico e se limitam ao status declarado das fontes; nenhum achado deriva de voto sintético.",
+    "Fontes constam como verificationStatus=pending: o runtime não verifica vigência nem conteúdo online.",
+    "Modelos compartilham vieses e corpora; dissenso e consenso podem ser artefatos do modelo.",
+    "Mundo fictício: indicadores marcados [FICTÍCIO] são inventados; conclusões não se transferem ao Brasil real sem validação empírica.",
+    "45 turno(s) sem resposta válida (recusa, erro ou contrato JSON violado); ver deliberation-events.jsonl.",
+    "O conselho só propõe: nenhuma mudança no modelo de governança é aplicada sem decisão de pessoas (scse govern apply).",
+    "As expectativas da R1 são geradas por modelos de linguagem; a matriz de cobertura mede concordância entre assentos sintéticos, não necessidade real.",
+    "Traços de contexto (CF-xx) são hipóteses de trabalho ainda por verificar; achados Q3 dependem deles."
+  ],
+  "unresolvedQuestions": [
+    "Peço evidência sobre a distribuição regional da capacidade de conexão elétrica e de conectividade para data centers (Norte/Nordeste versus Sudeste) e sobre o efeito distributivo da localização da computação pública. O modelo não cobre regional-inequality (lacuna na matriz) e esta é uma limitação declarada da minha perspectiva. O pacote traz apenas 71% do talento no Sudeste (BRF-CTX-TALENT, fictício) e CF-11.",
+    "Peço o instrumento que tornaria exigíveis a blindagem plurianual pós-2028 e as cotas regionais de acesso à infraestrutura e ao fomento. O diagnóstico de que GM-02 se encerra em 2028 e depende de programação anual está em PBIA-BUDGET, PBIA-AXES e CTX-02; CTX-03 não traz as prioridades do governo que assume em janeiro de 2027. A blindagem e a cota não aparecem nessas fontes. IND-PBIA-ACTIONS-DELIVERED, 25 de 54, é premissa fictícia e não pode ser lida como execução documentada ao lado de CTX-02. A concentração de 71% dos especialistas no Sudeste vem de BRF-CTX-TALENT, também fictício, e CF-11 é hipótese de trabalho. Sem norma, programação aprovada ou regra de acesso com critério, custo e elegibilidade publicados, a tese mistura omissão real de continuidade com mecanismo não sustentado e com o interesse de quem se beneficia do plano. Fecharia o pedido um texto de trava orçamentária já aprovada para depois de 2028 e uma regra de acesso regional auditável.",
+    "Que evidências comparativas demonstrariam a vantagem de modelos de pesos abertos para línguas indígenas e os custos de energia e transmissão? O pacote não documenta posições de povos indígenas e comunidades tradicionais: antes de coletar ou abrir dados, é necessário consultá-los sobre condições de participação e uso, sem presumir autorização. Evidência de desempenho superior e acordos apropriados poderiam fortalecer a proposta.",
+    "Peço evidência sobre a 'supervisão regulatória automatizada' integrada ao barramento do gov.br. O pacote não descreve esse barramento, sua capacidade nem quem o opera; CF-01 é hipótese de trabalho, não achado. Faltam quatro informações. (1) Quem implementa e custeia a integração nos órgãos, já que só 18% têm unidade de governança de IA (BRF-CTX-GOVCAP). (2) Que dados de decisão e de log circulariam, e sob qual base da LGPD. (3) Quem responde administrativamente se o registro automatizado falhar ou estiver incompleto. (4) Se a automação substitui ou apenas prioriza a revisão humana, dados os 140 fiscais (IND-AI-INSPECTORS). Um piloto com custo estimado e cobertura medida em alguns dos 37 sistemas (BRF-CTX-PUBSVC) bastaria para eu avaliar.",
+    "Peço evidência sobre a viabilidade de integrar ao gov.br um protocolo de registro algorítmico sob supervisão da ANPD. CF-01 é hipótese de trabalho, e CF-10 diz que a capacidade da ANPD para IA é a dúvida. Com 140 servidores (IND-AI-INSPECTORS, fictício) e só 18% dos órgãos com unidade de governança de IA (BRF-CTX-GOVCAP), quem opera e audita o protocolo? Também falta evidência sobre cobertura de gov.br entre populações do Norte e Nordeste (CF-11) e sobre custo. Sem isso, a vantagem permanece hipótese; a mesma ressalva vale para minha própria tese C0116-R2.",
+    "Que comparação independente demonstra que a computação nacional subsidiada seria mais barata e ambientalmente melhor do que alternativas, considerados transmissão, operação e chips importados? Solicito também estimativas do custo da exclusividade para startups sobre o acesso de universidades e sobre recursos para requalificação. A matriz renovável e a dependência fictícia de nuvem estrangeira não demonstram, por si, baixo custo nem benefício líquido.",
+    "Qual fundamento vigente e qual competência permitiriam exigir imediatamente, para toda IA pública de alto impacto, avaliação prévia, periódica e publicada de direitos fundamentais? A LGPD oferece proteção de dados e direitos aplicáveis, mas GM-10 é mecanismo inferido e proposto; os 6 de 37 sistemas com avaliação publicada, número fictício, mostram uma lacuna operacional, não provam por si essa obrigação geral. Peço também critério para publicação sem expor dados protegidos.",
+    "Peço evidência: o consórcio de modelos abertos com HPC renovável (C0100-R2) pressupõe energia e transmissão para treino em escala. Peço estimativa de demanda energética e localização prevista da computação, além de dados de acesso regional. O pacote só traz BRF-POS-INF, BRF-CTX-COMPUTE e CF-11, e este último não quantifica a conexão elétrica por região. Reconheço que o efeito distributivo regional é meu ponto cego.",
+    "Que evidência sustenta incluir línguas indígenas em um consórcio de pesos abertos? CF-14 registra pluralismo, mas o pacote não documenta posições de povos indígenas nem condições autorizadas de coleta, uso ou abertura desses dados; BRF-POS-RES defende dados abertos de qualidade, não necessariamente pesos abertos. Solicito condições de participação e decisão das comunidades pertinentes, avaliação de riscos de divulgação e comparação de custos e desempenho com alternativas de acesso restrito. Sem isso, a abertura não deve ser presumida.",
+    "Que dados estimam o custo efetivo de conformidade para startups e sustentam a afirmação de que seria proibitivo? Peço também os dispositivos do texto atualizado do PL aos quais a simplificação se aplicaria e uma comparação entre documentação simplificada e dispensas, inclusive quanto a danos em usos de alto risco. Eu apoiaria simplificação proporcional com salvaguardas preservadas; evidência de custos baixos ou de proteção insuficiente mudaria o desenho."
+  ],
+  "nextActions": [
+    "Validar fontes e status normativo nas bases oficiais antes de qualquer uso.",
+    "Submeter tensões e relatório minoritário a especialistas independentes com rubrica publicada.",
+    "Testar hipóteses dos ramos contrafactuais com dados e pessoas reais."
+  ],
+  "governanceReview": {
+    "modelId": "BR-AI-GOVERNANCE",
+    "modelVersion": "0.1.0",
+    "contextId": "brasil-2026-11-14",
+    "asOfDate": "2026-11-14",
+    "status": "pendingHumanReview",
+    "lenses": {
+      "omission": [
+        "C0081-R2",
+        "C0082-R2",
+        "C0085-R2",
+        "C0086-R2",
+        "C0089-R2",
+        "C0090-R2",
+        "C0091-R2",
+        "C0093-R2",
+        "C0094-R2",
+        "C0097-R2",
+        "C0098-R2",
+        "C0101-R2",
+        "C0103-R2",
+        "C0105-R2",
+        "C0106-R2",
+        "C0109-R2",
+        "C0110-R2",
+        "C0113-R2",
+        "C0114-R2",
+        "C0115-R2",
+        "C0117-R2",
+        "C0118-R2",
+        "C0121-R2",
+        "C0122-R2",
+        "C0129-R2",
+        "C0130-R2",
+        "C0133-R2",
+        "C0134-R2",
+        "C0135-R2",
+        "C0137-R2",
+        "C0138-R2",
+        "C0141-R2",
+        "C0142-R2",
+        "C0145-R2",
+        "C0146-R2",
+        "C0148-R2",
+        "C0150-R2",
+        "C0152-R2",
+        "C0153-R2",
+        "C0154-R2",
+        "C0156-R2",
+        "C0157-R2",
+        "C0183-R4",
+        "C0185-R4"
+      ],
+      "excess": [
+        "C0083-R2",
+        "C0087-R2",
+        "C0095-R2",
+        "C0099-R2",
+        "C0102-R2",
+        "C0107-R2",
+        "C0111-R2",
+        "C0119-R2",
+        "C0123-R2",
+        "C0131-R2",
+        "C0139-R2",
+        "C0143-R2",
+        "C0149-R2",
+        "C0158-R2",
+        "C0184-R4"
+      ],
+      "advantage": [
+        "C0084-R2",
+        "C0088-R2",
+        "C0092-R2",
+        "C0096-R2",
+        "C0100-R2",
+        "C0104-R2",
+        "C0108-R2",
+        "C0112-R2",
+        "C0116-R2",
+        "C0120-R2",
+        "C0124-R2",
+        "C0132-R2",
+        "C0136-R2",
+        "C0140-R2",
+        "C0144-R2",
+        "C0147-R2",
+        "C0151-R2",
+        "C0159-R2"
+      ]
+    },
+    "coverage": {
+      "topicsExpected": 20,
+      "gaps": [
+        "energy-environment",
+        "regional-inequality",
+        "participation"
+      ],
+      "fragile": [
+        "risk-classification",
+        "impact-assessment",
+        "liability",
+        "labor-relations"
+      ]
+    },
+    "seedTensions": [
+      {
+        "id": "T1",
+        "findings": 19
+      },
+      {
+        "id": "T2",
+        "findings": 15
+      },
+      {
+        "id": "T3",
+        "findings": 11
+      },
+      {
+        "id": "T4",
+        "findings": 13
+      },
+      {
+        "id": "T5",
+        "findings": 26
+      },
+      {
+        "id": "T6",
+        "findings": 27
+      }
+    ],
+    "proposalCount": 77,
+    "packetFile": "revision-packet.json"
+  }
+}

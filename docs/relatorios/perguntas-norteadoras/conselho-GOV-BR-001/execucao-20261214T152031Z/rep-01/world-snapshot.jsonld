@@ -1,0 +1,1446 @@
+{
+  "@context": {
+    "scse": "https://hrai-go.aeonbridge.io/ontology/scse#"
+  },
+  "@type": "scse:WorldSnapshot",
+  "snapshotHash": "e39ad2c7deeb7a565f0764c8163b25ace73176dd9745880f896a95660c507c92",
+  "scenario": {
+    "scenarioId": "GOV-BR-001",
+    "mode": "governanceReview",
+    "jurisdiction": {
+      "code": "BR",
+      "name": "Brazil"
+    },
+    "asOfDate": "2026-11-14",
+    "question": "Frente ao Brasil em 14 de novembro de 2026, o que o modelo de governança nacional de IA deveria considerar e não considera, o que considera e não deveria, e que especificidades do contexto brasileiro deveriam orientar o desenho para uma vantagem competitiva distintiva?",
+    "regulatorySources": [
+      {
+        "id": "PL2338",
+        "title": "PL 2338/2023",
+        "status": "proposed",
+        "kind": "bill",
+        "uri": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262"
+      },
+      {
+        "id": "LGPD",
+        "title": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
+        "status": "effective",
+        "kind": "law",
+        "uri": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+      },
+      {
+        "id": "PBIA-DOC",
+        "title": "Plano Brasileiro de Inteligência Artificial 2024-2028",
+        "status": "effective",
+        "kind": "policyDocument",
+        "uri": "https://indico.rnp.br/event/155/contributions/1369/attachments/569/876/Plano_Brasileiro_de_IA.pdf"
+      },
+      {
+        "id": "EBIA-DOC",
+        "title": "Portaria MCTI 4.979/2021 (EBIA)",
+        "status": "effective",
+        "kind": "regulation",
+        "uri": "https://ses.sp.bvs.br/wp-content/uploads/2021/07/U_PT-MCTI-GM-4979_130721.pdf"
+      }
+    ],
+    "contextSources": [
+      {
+        "id": "WORLD-BRF",
+        "title": "Brasil fictício (world pack: estratos e posições documentadas)",
+        "status": "unknown",
+        "kind": "other",
+        "uri": "urn:scse:world:brasil-ficticio"
+      }
+    ],
+    "governance": {
+      "modelPath": "model/brasil-governanca-v0.json",
+      "contextPath": "context",
+      "taxonomyPath": "taxonomy.json",
+      "lenses": [
+        "omission",
+        "excess",
+        "advantage"
+      ],
+      "seedTensions": [
+        {
+          "id": "T1",
+          "title": "Continuidade do plano × supervisão e avaliação",
+          "description": "Se o orçamento pós-2028 encolher, o que se protege primeiro: infraestrutura e pesquisa, ou a capacidade de supervisionar e avaliar?",
+          "strata": [
+            "research",
+            "regulators"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "Soberania computacional × custo e energia",
+          "description": "Reduzir a dependência de nuvem estrangeira exige capacidade nacional, energia e chips, com custo para quem usa IA hoje.",
+          "strata": [
+            "infrastructure",
+            "business"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "Difusão da IA × emprego e desigualdade regional",
+          "description": "Adoção rápida e ganho de produtividade de um lado; ocupações expostas e requalificação desigual entre regiões do outro.",
+          "strata": [
+            "workers",
+            "business"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "Direitos × custo de conformidade",
+          "description": "Avaliação de impacto e transparência algorítmica de um lado; a carga de documentação para PMEs e startups do outro.",
+          "strata": [
+            "civilSociety",
+            "business"
+          ]
+        },
+        {
+          "id": "T5",
+          "title": "Auditoria × capacidade de fiscalizar",
+          "description": "Exigir auditoria em todo sistema público de alto impacto depende de quem consegue fiscalizar e de quantos sistemas já estão em produção.",
+          "strata": [
+            "regulators",
+            "publicOperators"
+          ]
+        },
+        {
+          "id": "T6",
+          "title": "Eficiência × contestação humana",
+          "description": "A triagem automática acelera o atendimento; o cidadão precisa entender e contestar uma negativa.",
+          "strata": [
+            "publicOperators",
+            "affectedGroups"
+          ]
+        }
+      ]
+    },
+    "council": {
+      "strategy": "documentedPerspectiveCoverage",
+      "targetSeats": 20,
+      "requiredReview": true
+    },
+    "simulation": {
+      "rounds": 6,
+      "replicates": 1,
+      "randomSeed": 2026,
+      "tokenBudget": 8000000,
+      "maxCostUsd": 9,
+      "branches": [
+        {
+          "id": "pl2338-approved",
+          "hypothesis": "A Câmara aprova o PL 2338 sem alterações relevantes ao texto do Senado.",
+          "patch": {
+            "IND-PL2338-STATUS": "enactedNotEffective"
+          },
+          "assumptions": [
+            "Premissa de cenário, não previsão."
+          ]
+        },
+        {
+          "id": "pl2338-stalled",
+          "hypothesis": "O PL 2338 não é votado em 2027 e o Brasil segue sem marco legal geral.",
+          "patch": {
+            "IND-PL2338-STATUS": "proposed"
+          },
+          "assumptions": [
+            "Premissa de cenário, não previsão."
+          ]
+        },
+        {
+          "id": "pbia-funding-cut",
+          "hypothesis": "O financiamento do PBIA cai pela metade a partir de 2027.",
+          "patch": {
+            "IND-POST2028-FUNDING": 0.5
+          },
+          "assumptions": [
+            "Premissa de cenário, não previsão."
+          ]
+        },
+        {
+          "id": "new-government-priorities",
+          "hypothesis": "O governo empossado em 2027 redefine as prioridades e a coordenação institucional da IA.",
+          "patch": {
+            "coordinationChange": true
+          },
+          "assumptions": [
+            "Premissa de cenário, não previsão.",
+            "O resultado da eleição não consta do pacote."
+          ]
+        }
+      ]
+    }
+  },
+  "world": {
+    "worldId": "brasil-ficticio-2026",
+    "label": "Brasil fictício (base 2026, horizonte 2033)",
+    "fictional": true,
+    "disclosure": "Mundo sintético inspirado no Brasil. Indicadores marcados synthetic=true são inventados para a simulação; os demais vêm de fontes secundárias ainda não verificadas (verificationStatus=pending). Nenhum assento representa pessoa, órgão ou entidade real.",
+    "jurisdiction": {
+      "code": "BR",
+      "name": "Brazil"
+    },
+    "baseDate": "2026-11-14",
+    "horizon": {
+      "start": 2026,
+      "end": 2033,
+      "milestones": [
+        {
+          "year": 2028,
+          "event": "Fim do ciclo orçamentário do PBIA 2024-2028"
+        },
+        {
+          "year": 2030,
+          "event": "Eleições gerais (premissa de calendário)"
+        },
+        {
+          "year": 2033,
+          "event": "Horizonte de 7 anos da simulação"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "PBIA-DOC",
+        "title": "Plano Brasileiro de Inteligência Artificial 2024-2028 (apresentação)",
+        "uri": "https://indico.rnp.br/event/155/contributions/1369/attachments/569/876/Plano_Brasileiro_de_IA.pdf",
+        "kind": "policyDocument",
+        "synthetic": false,
+        "reliability": "medium",
+        "excerpt": "Plano nacional com eixos de infraestrutura, formação, serviços públicos, inovação empresarial e apoio regulatório/governança."
+      },
+      {
+        "id": "PBIA-BUDGET",
+        "title": "Plano de IA prevê R$ 23 bilhões",
+        "uri": "https://timesbrasil.com.br/brasil/plano-de-ia-preve-r-23-bilhoes-para-reduzir-dependencia-tecnologica-do-brasil/",
+        "kind": "other",
+        "synthetic": false,
+        "reliability": "medium",
+        "excerpt": "Previsão de R$ 23,03 bilhões entre 2024 e 2028, de fontes diversas (crédito, recursos públicos e contrapartida privada)."
+      },
+      {
+        "id": "PBIA-GOV",
+        "title": "Governo forma grupo ministerial para executar o PBIA",
+        "uri": "https://teletime.com.br/23/07/2025/governo-forma-grupo-ministerial-para-executar-plano-brasileiro-de-ia/",
+        "kind": "other",
+        "synthetic": false,
+        "reliability": "medium",
+        "excerpt": "Grupo de trabalho coordenado pelo MCTI para monitorar a execução, com relatório anual de acompanhamento."
+      },
+      {
+        "id": "PBIA-HPC",
+        "title": "Governo e supercomputador do PBIA",
+        "uri": "https://www.mobiletime.com.br/noticias/20/08/2026/governo-supercomputador2/",
+        "kind": "other",
+        "synthetic": false,
+        "reliability": "medium",
+        "excerpt": "Edital de supercomputador e infraestrutura nacional de processamento voltada a modelos em português."
+      },
+      {
+        "id": "PL2338",
+        "title": "PL 2338/2023",
+        "uri": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+        "kind": "bill",
+        "synthetic": false,
+        "reliability": "high",
+        "excerpt": "Projeto aprovado no Senado em 2024 e em tramitação na Câmara; status deve ser conferido na ficha oficial a cada execução."
+      },
+      {
+        "id": "LGPD",
+        "title": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
+        "uri": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+        "kind": "law",
+        "synthetic": false,
+        "reliability": "high",
+        "excerpt": "Regime vigente de proteção de dados pessoais, incluindo tratamento automatizado e direitos do titular."
+      },
+      {
+        "id": "BRF-CTX-COMPUTE",
+        "title": "[Fictício] Panorama de capacidade computacional do Brasil fictício",
+        "uri": "urn:scse:brasil-ficticio:ctx:compute",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "85% da capacidade de GPU usada por empresas nacionais está em nuvens de controle estrangeiro; demanda de energia de data centers cresce 18% a.a."
+      },
+      {
+        "id": "BRF-CTX-TALENT",
+        "title": "[Fictício] Censo de talentos em IA do Brasil fictício",
+        "uri": "urn:scse:brasil-ficticio:ctx:talent",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "42 mil profissionais especializados; 71% no Sudeste; evasão anual de 9% para o exterior."
+      },
+      {
+        "id": "BRF-CTX-GOVCAP",
+        "title": "[Fictício] Capacidade institucional de supervisão de IA",
+        "uri": "urn:scse:brasil-ficticio:ctx:govcap",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "18% dos órgãos federais têm unidade de governança de IA; autoridade setorial dispõe de 140 servidores dedicados à fiscalização de IA."
+      },
+      {
+        "id": "BRF-CTX-PUBSVC",
+        "title": "[Fictício] IA em serviços públicos",
+        "uri": "urn:scse:brasil-ficticio:ctx:pubsvc",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "37 sistemas de IA em produção em serviços federais; 6 com avaliação de impacto publicada; 2 com canal de contestação humana documentado."
+      },
+      {
+        "id": "BRF-CTX-LABOR",
+        "title": "[Fictício] Exposição ocupacional à IA",
+        "uri": "urn:scse:brasil-ficticio:ctx:labor",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "31% das ocupações formais com alta exposição a automação cognitiva; menor cobertura de requalificação no Norte e Nordeste."
+      },
+      {
+        "id": "BRF-POS-REG",
+        "title": "[Fictício] Nota técnica de autoridade reguladora sintética",
+        "uri": "urn:scse:brasil-ficticio:pos:regulators",
+        "kind": "guidance",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Defende regulação baseada em risco com fiscalização escalonada e alerta para déficit de pessoal e orçamento para supervisão."
+      },
+      {
+        "id": "BRF-POS-PUBOP",
+        "title": "[Fictício] Relato de órgãos operadores de serviços digitais",
+        "uri": "urn:scse:brasil-ficticio:pos:publicOperators",
+        "kind": "other",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Ganhos de produtividade esperados; preocupação com compras públicas, dependência de fornecedores e responsabilização administrativa."
+      },
+      {
+        "id": "BRF-POS-BIZ",
+        "title": "[Fictício] Posicionamento de associações empresariais e startups",
+        "uri": "urn:scse:brasil-ficticio:pos:business",
+        "kind": "other",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Startups pedem acesso a computação subsidiada e regras proporcionais ao porte; grandes integradores priorizam previsibilidade jurídica."
+      },
+      {
+        "id": "BRF-POS-RES",
+        "title": "[Fictício] Carta de rede de pesquisa interdisciplinar",
+        "uri": "urn:scse:brasil-ficticio:pos:research",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Defende continuidade plurianual do financiamento, dados abertos de qualidade e avaliação independente de impacto do plano."
+      },
+      {
+        "id": "BRF-POS-CIV",
+        "title": "[Fictício] Manifesto de organizações de direitos digitais",
+        "uri": "urn:scse:brasil-ficticio:pos:civilSociety",
+        "kind": "other",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Exige avaliação de impacto em direitos, transparência algorítmica no setor público e participação social na governança."
+      },
+      {
+        "id": "BRF-POS-WRK",
+        "title": "[Fictício] Agenda sindical sobre IA no trabalho",
+        "uri": "urn:scse:brasil-ficticio:pos:workers",
+        "kind": "other",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Pede negociação coletiva sobre adoção de IA, supervisão humana e requalificação financiada."
+      },
+      {
+        "id": "BRF-POS-AFF",
+        "title": "[Fictício] Relatos de grupos diretamente afetados",
+        "uri": "urn:scse:brasil-ficticio:pos:affectedGroups",
+        "kind": "other",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Beneficiários de programas sociais relatam negativas automatizadas sem explicação e dificuldade de contestação."
+      },
+      {
+        "id": "BRF-POS-INF",
+        "title": "[Fictício] Estudo setorial de energia, dados e soberania",
+        "uri": "urn:scse:brasil-ficticio:pos:infrastructure",
+        "kind": "research",
+        "synthetic": true,
+        "reliability": "synthetic",
+        "excerpt": "Matriz elétrica favorece data centers, mas há gargalo de transmissão e dependência de chips importados."
+      }
+    ],
+    "contextIndicators": [
+      {
+        "id": "IND-PBIA-BUDGET-BRL-BN",
+        "name": "Orçamento previsto PBIA 2024-2028",
+        "value": 23.03,
+        "unit": "R$ bi",
+        "synthetic": false,
+        "sourceIds": [
+          "PBIA-BUDGET"
+        ]
+      },
+      {
+        "id": "IND-PBIA-ACTIONS-DELIVERED",
+        "name": "Ações do PBIA com entregas (premissa do mundo fictício)",
+        "value": "25/54",
+        "unit": "ações",
+        "synthetic": true,
+        "sourceIds": [],
+        "note": "Relatos secundários divergem; adotado como premissa sintética."
+      },
+      {
+        "id": "IND-POST2028-FUNDING",
+        "name": "Financiamento pós-2028 como fração do ciclo atual",
+        "value": 1.0,
+        "unit": "fração",
+        "synthetic": true,
+        "sourceIds": []
+      },
+      {
+        "id": "IND-FOREIGN-COMPUTE-SHARE",
+        "name": "Participação de nuvem estrangeira na computação de IA",
+        "value": 0.85,
+        "unit": "fração",
+        "synthetic": true,
+        "sourceIds": [
+          "BRF-CTX-COMPUTE"
+        ]
+      },
+      {
+        "id": "IND-AI-TALENT",
+        "name": "Profissionais especializados em IA",
+        "value": 42000,
+        "unit": "pessoas",
+        "synthetic": true,
+        "sourceIds": [
+          "BRF-CTX-TALENT"
+        ]
+      },
+      {
+        "id": "IND-AI-INSPECTORS",
+        "name": "Servidores dedicados à fiscalização de IA",
+        "value": 140,
+        "unit": "pessoas",
+        "synthetic": true,
+        "sourceIds": [
+          "BRF-CTX-GOVCAP"
+        ]
+      },
+      {
+        "id": "IND-PUBLIC-AI-SYSTEMS",
+        "name": "Sistemas de IA em produção em serviços federais",
+        "value": 37,
+        "unit": "sistemas",
+        "synthetic": true,
+        "sourceIds": [
+          "BRF-CTX-PUBSVC"
+        ]
+      },
+      {
+        "id": "IND-HIGH-EXPOSURE-JOBS",
+        "name": "Ocupações formais com alta exposição",
+        "value": 0.31,
+        "unit": "fração",
+        "synthetic": true,
+        "sourceIds": [
+          "BRF-CTX-LABOR"
+        ]
+      },
+      {
+        "id": "IND-PL2338-STATUS",
+        "name": "Status do marco legal de IA",
+        "value": "proposed",
+        "unit": "status",
+        "synthetic": false,
+        "sourceIds": [
+          "PL2338"
+        ]
+      }
+    ],
+    "strata": [
+      {
+        "id": "regulators",
+        "label": "Reguladores / fiscalização",
+        "seats": 3,
+        "profile": "perspective.deep",
+        "sourceIds": [
+          "BRF-POS-REG",
+          "BRF-CTX-GOVCAP",
+          "PL2338",
+          "LGPD"
+        ],
+        "documentedPositions": [
+          "Regulação baseada em risco",
+          "Fiscalização escalonada",
+          "Déficit de capacidade de supervisão"
+        ],
+        "interests": [
+          "exigibilidade",
+          "recursos",
+          "independência"
+        ],
+        "constraints": [
+          "não legisla; aplica norma vigente"
+        ],
+        "blindSpots": [
+          "custos de conformidade de pequenas empresas"
+        ],
+        "conflictOfInterest": "Interesse institucional em ampliar mandato e orçamento.",
+        "variants": [
+          "autoridade de proteção de dados sintética",
+          "regulador setorial sintético",
+          "órgão de controle externo sintético"
+        ]
+      },
+      {
+        "id": "publicOperators",
+        "label": "Poder público operador",
+        "seats": 2,
+        "profile": "perspective.deep",
+        "sourceIds": [
+          "BRF-POS-PUBOP",
+          "BRF-CTX-PUBSVC",
+          "PBIA-DOC"
+        ],
+        "documentedPositions": [
+          "Produtividade em serviços",
+          "Riscos de compras e fornecedor único"
+        ],
+        "interests": [
+          "eficiência",
+          "segurança jurídica do gestor"
+        ],
+        "constraints": [
+          "lei de licitações",
+          "orçamento anual"
+        ],
+        "blindSpots": [
+          "experiência do cidadão contestando decisões"
+        ],
+        "conflictOfInterest": "Avaliado por metas de digitalização.",
+        "variants": [
+          "empresa pública de TI sintética",
+          "secretaria estadual de serviços digitais sintética"
+        ]
+      },
+      {
+        "id": "business",
+        "label": "Empresas / startups",
+        "seats": 3,
+        "profile": "perspective.standard",
+        "sourceIds": [
+          "BRF-POS-BIZ",
+          "BRF-CTX-COMPUTE",
+          "PBIA-BUDGET"
+        ],
+        "documentedPositions": [
+          "Acesso a computação",
+          "Proporcionalidade por porte",
+          "Previsibilidade jurídica"
+        ],
+        "interests": [
+          "custo",
+          "mercado",
+          "crédito"
+        ],
+        "constraints": [
+          "concorrência com provedores globais"
+        ],
+        "blindSpots": [
+          "externalidades sobre trabalhadores e afetados"
+        ],
+        "conflictOfInterest": "Beneficiário potencial de crédito e subsídio do plano.",
+        "variants": [
+          "startup de IA em estágio inicial sintética",
+          "integradora nacional de grande porte sintética",
+          "PME usuária de IA sintética"
+        ]
+      },
+      {
+        "id": "research",
+        "label": "Pesquisa interdisciplinar",
+        "seats": 3,
+        "profile": "perspective.deep",
+        "sourceIds": [
+          "BRF-POS-RES",
+          "PBIA-DOC",
+          "PBIA-HPC",
+          "BRF-CTX-TALENT"
+        ],
+        "documentedPositions": [
+          "Continuidade plurianual",
+          "Dados abertos",
+          "Avaliação independente"
+        ],
+        "interests": [
+          "financiamento",
+          "autonomia científica"
+        ],
+        "constraints": [
+          "dependência de editais"
+        ],
+        "blindSpots": [
+          "urgência operacional do setor público"
+        ],
+        "conflictOfInterest": "Beneficiária direta de recursos do plano.",
+        "variants": [
+          "direito e regulação",
+          "computação e infraestrutura",
+          "economia e ciências sociais"
+        ]
+      },
+      {
+        "id": "civilSociety",
+        "label": "Sociedade civil e direitos",
+        "seats": 3,
+        "profile": "perspective.standard",
+        "sourceIds": [
+          "BRF-POS-CIV",
+          "LGPD",
+          "PL2338",
+          "BRF-CTX-PUBSVC"
+        ],
+        "documentedPositions": [
+          "Avaliação de impacto em direitos",
+          "Transparência algorítmica",
+          "Participação social"
+        ],
+        "interests": [
+          "direitos fundamentais",
+          "accountability"
+        ],
+        "constraints": [
+          "baixa capacidade técnica e financeira"
+        ],
+        "blindSpots": [
+          "custo fiscal das salvaguardas"
+        ],
+        "conflictOfInterest": "Agenda de advocacy própria.",
+        "variants": [
+          "direitos digitais",
+          "defesa do consumidor",
+          "acessibilidade"
+        ]
+      },
+      {
+        "id": "workers",
+        "label": "Trabalhadores / profissões",
+        "seats": 2,
+        "profile": "perspective.standard",
+        "sourceIds": [
+          "BRF-POS-WRK",
+          "BRF-CTX-LABOR"
+        ],
+        "documentedPositions": [
+          "Negociação coletiva",
+          "Supervisão humana",
+          "Requalificação financiada"
+        ],
+        "interests": [
+          "emprego",
+          "autonomia profissional"
+        ],
+        "constraints": [
+          "representação desigual entre setores"
+        ],
+        "blindSpots": [
+          "ganhos de produtividade agregados"
+        ],
+        "conflictOfInterest": "Defesa de categorias representadas.",
+        "variants": [
+          "central sindical sintética",
+          "conselho profissional sintético"
+        ]
+      },
+      {
+        "id": "affectedGroups",
+        "label": "Grupos diretamente afetados",
+        "seats": 2,
+        "profile": "perspective.standard",
+        "sourceIds": [
+          "BRF-POS-AFF",
+          "BRF-CTX-PUBSVC",
+          "LGPD"
+        ],
+        "documentedPositions": [
+          "Explicação de decisões",
+          "Contestação acessível"
+        ],
+        "interests": [
+          "acesso a direitos sociais"
+        ],
+        "constraints": [
+          "baixa voz institucional"
+        ],
+        "blindSpots": [
+          "restrições técnicas de implantação"
+        ],
+        "conflictOfInterest": "Nenhum declarado.",
+        "variants": [
+          "beneficiários de programas sociais sintéticos",
+          "moradores de regiões com baixa conectividade sintéticos"
+        ]
+      },
+      {
+        "id": "infrastructure",
+        "label": "Infraestrutura / ambiente",
+        "seats": 2,
+        "profile": "perspective.standard",
+        "sourceIds": [
+          "BRF-POS-INF",
+          "BRF-CTX-COMPUTE",
+          "PBIA-HPC"
+        ],
+        "documentedPositions": [
+          "Soberania computacional",
+          "Gargalo de energia e transmissão",
+          "Dependência de chips"
+        ],
+        "interests": [
+          "investimento em infraestrutura"
+        ],
+        "constraints": [
+          "cadeia global de semicondutores"
+        ],
+        "blindSpots": [
+          "efeitos distributivos regionais"
+        ],
+        "conflictOfInterest": "Operadores de data center se beneficiam de incentivos.",
+        "variants": [
+          "setor elétrico sintético",
+          "operadores de data center sintéticos"
+        ]
+      }
+    ],
+    "unrepresented": [
+      {
+        "perspective": "Povos indígenas e comunidades tradicionais",
+        "reason": "Sem fonte documental no pacote; não simulado para não inventar posição."
+      }
+    ]
+  },
+  "seatPlan": {
+    "regulators": 3,
+    "publicOperators": 2,
+    "business": 3,
+    "research": 3,
+    "civilSociety": 3,
+    "workers": 2,
+    "affectedGroups": 2,
+    "infrastructure": 2
+  },
+  "governance": {
+    "model": {
+      "modelId": "BR-AI-GOVERNANCE",
+      "version": "0.1.0",
+      "title": "Modelo de governança nacional de IA do Brasil (leitura inicial)",
+      "description": "Leitura do arranjo brasileiro de governança de IA em 14/11/2026: instrumentos em vigor (EBIA, PBIA, LGPD), o marco legal ainda em tramitação (PL 2338) e as instituições envolvidas. Fonte de entrada para o conselho. Montado a partir de fontes secundárias; cada componente está com verification=pending.",
+      "jurisdiction": {
+        "code": "BR",
+        "name": "Brazil"
+      },
+      "effectiveAsOf": "2026-11-14",
+      "status": "draft",
+      "objectives": [
+        "Promover o desenvolvimento e a difusão de IA no Brasil com proteção de direitos fundamentais.",
+        "Reduzir a dependência tecnológica externa.",
+        "Dar segurança jurídica a quem desenvolve e usa IA."
+      ],
+      "assumptions": [
+        "O PL 2338 segue em tramitação e não constitui obrigação vigente.",
+        "O PBIA termina o ciclo orçamentário em 2028 e não substitui o marco legal."
+      ],
+      "components": [
+        {
+          "id": "GM-01",
+          "kind": "instrument",
+          "title": "Estratégia Brasileira de IA (EBIA, 2021)",
+          "description": "Estratégia nacional instituída pela Portaria MCTI nº 4.617/2021 e alterada pela Portaria nº 4.979/2021, com eixos temáticos e ações estratégicas. Serviu de base ao PBIA.",
+          "topics": [
+            "international-alignment",
+            "workforce-skills",
+            "public-sector-use",
+            "security-defense",
+            "oversight-institutions"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "EBIA-DOC",
+            "EBIA-TCU"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "A lista de eixos varia entre fontes (fala-se em nove eixos e 73 ações). Conferir no documento oficial; os tópicos acima são leitura do autor do modelo."
+        },
+        {
+          "id": "GM-02",
+          "kind": "instrument",
+          "title": "Plano Brasileiro de IA (PBIA) 2024-2028",
+          "description": "Plano com cerca de R$ 23 bi no período, de orçamento, FNDCT e contrapartidas privadas, organizado em cinco eixos: infraestrutura e desenvolvimento; difusão, formação e capacitação; IA no serviço público; inovação empresarial; apoio ao processo regulatório e de governança. Não substitui o marco legal.",
+          "topics": [
+            "funding-continuity",
+            "compute-infrastructure",
+            "workforce-skills",
+            "public-sector-use",
+            "sme-competition",
+            "oversight-institutions"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-DOC",
+            "PBIA-AXES",
+            "PBIA-BUDGET"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-03",
+          "kind": "instrument",
+          "title": "Lei Geral de Proteção de Dados (Lei 13.709/2018)",
+          "description": "Regime vigente de proteção de dados pessoais, com direitos do titular e revisão de decisões tomadas apenas com base em tratamento automatizado.",
+          "topics": [
+            "data-governance",
+            "rights-redress",
+            "transparency"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "effective",
+          "sourceIds": [
+            "LGPD"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-04",
+          "kind": "instrument",
+          "title": "PL 2338/2023 (marco legal de IA)",
+          "description": "Projeto aprovado no Senado em 10/12/2024 e em tramitação na Câmara. Substitutivo do relator Eduardo Gomes. Não é obrigação vigente.",
+          "topics": [
+            "risk-classification",
+            "rights-redress",
+            "liability",
+            "oversight-institutions",
+            "copyright-ip",
+            "labor-relations",
+            "security-defense"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338",
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-05",
+          "kind": "institution",
+          "title": "Sistema Nacional de Regulação e Governança de IA (SIA), supervisionado pela ANPD",
+          "description": "Sistema de coordenação criado pelo PL 2338, supervisionado pela Autoridade Nacional de Proteção de Dados, com articulação entre autoridades setoriais.",
+          "topics": [
+            "oversight-institutions",
+            "enforcement-capacity"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-06",
+          "kind": "mechanism",
+          "title": "Classificação por níveis de risco, com proibição de risco excessivo",
+          "description": "O PL divide os sistemas por nível de risco, com regime distinto para alto risco e proibição de usos de risco excessivo, como armas autônomas sem intervenção humana.",
+          "topics": [
+            "risk-classification"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-07",
+          "kind": "mechanism",
+          "title": "Regime de alto risco, incluindo o uso em saúde",
+          "description": "Obrigações reforçadas para sistemas de alto risco. Segundo a imprensa, o texto aprovado no Senado classifica o uso na saúde como de alto risco.",
+          "topics": [
+            "risk-classification",
+            "rights-redress"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "Os tópicos além de risk-classification são leitura do autor do modelo; conferir no texto."
+        },
+        {
+          "id": "GM-08",
+          "kind": "mechanism",
+          "title": "Direitos autorais e IA no PL",
+          "description": "O texto trata de direitos autorais entre os temas regulados. O conteúdo exato das regras sobre treinamento de modelos precisa ser conferido no texto.",
+          "topics": [
+            "copyright-ip"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-09",
+          "kind": "mechanism",
+          "title": "Trabalho e segurança no PL",
+          "description": "O texto cria regras para temas como trabalho e segurança. O alcance exato precisa ser conferido no texto.",
+          "topics": [
+            "labor-relations",
+            "security-defense"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-10",
+          "kind": "mechanism",
+          "title": "Avaliação de impacto algorítmico e direitos das pessoas afetadas",
+          "description": "Mecanismo esperado em marcos de IA baseados em risco: avaliação de impacto prévia e direitos de explicação e contestação.",
+          "topics": [
+            "impact-assessment",
+            "rights-redress",
+            "transparency"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "NÃO confirmado nas fontes consultadas. Conferir no texto do PL antes de tratar como parte do modelo."
+        },
+        {
+          "id": "GM-11",
+          "kind": "mechanism",
+          "title": "Responsabilização civil por danos de sistemas de IA",
+          "description": "Regras de responsabilidade civil ao longo da cadeia de IA.",
+          "topics": [
+            "liability"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "NÃO confirmado nas fontes consultadas. Conferir no texto do PL."
+        },
+        {
+          "id": "GM-12",
+          "kind": "mechanism",
+          "title": "Sandbox regulatório e ambiente de testes",
+          "description": "Ambiente experimental supervisionado para inovação em IA.",
+          "topics": [
+            "innovation-sandbox"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "proposed",
+          "sourceIds": [
+            "PL2338"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "NÃO confirmado nas fontes consultadas. Conferir no texto do PL."
+        },
+        {
+          "id": "GM-13",
+          "kind": "institution",
+          "title": "Autoridade Nacional de Proteção de Dados (ANPD)",
+          "description": "Autoridade com mandato vigente em proteção de dados e designada pelo PL para supervisionar o SIA.",
+          "topics": [
+            "data-governance",
+            "rights-redress",
+            "enforcement-capacity"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "effective",
+          "sourceIds": [
+            "LGPD",
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-14",
+          "kind": "institution",
+          "title": "Reguladores setoriais existentes",
+          "description": "Autoridades de setores regulados que passariam a articular-se ao SIA nas respectivas competências.",
+          "topics": [
+            "oversight-institutions",
+            "enforcement-capacity"
+          ],
+          "topicsBasis": "inferred",
+          "legalStatus": "effective",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending",
+          "origin": "documented",
+          "notes": "Quais autoridades e com que competências em IA deve ser detalhado pelos revisores."
+        },
+        {
+          "id": "GM-15",
+          "kind": "institution",
+          "title": "Grupo de trabalho interministerial do PBIA, coordenado pelo MCTI",
+          "description": "Grupo criado em 2025 para monitorar a execução do plano, com relatório anual de acompanhamento.",
+          "topics": [
+            "monitoring-learning",
+            "oversight-institutions"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-GOV"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-16",
+          "kind": "metric",
+          "title": "Painel público de acompanhamento do PBIA",
+          "description": "Sistema público de monitoramento da execução das 54 ações do plano. Os relatos sobre o nível de execução divergem entre fontes.",
+          "topics": [
+            "monitoring-learning",
+            "transparency"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-GOV",
+            "PBIA-AXES"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-17",
+          "kind": "resource",
+          "title": "Infraestrutura nacional de computação (supercomputador e armazenamento)",
+          "description": "Edital de supercomputador e infraestrutura nacional de processamento e armazenamento de dados.",
+          "topics": [
+            "compute-infrastructure",
+            "data-sovereignty"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-HPC"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-18",
+          "kind": "resource",
+          "title": "Modelos de linguagem em português",
+          "description": "Desenvolvimento de modelos de IA em português, na infraestrutura nacional.",
+          "topics": [
+            "language-culture",
+            "compute-infrastructure"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-HPC",
+            "PBIA-DOC"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-19",
+          "kind": "resource",
+          "title": "Formação de especialistas e capacitação de servidores",
+          "description": "Metas de formação de profissionais de IA e de capacitação de servidores públicos.",
+          "topics": [
+            "workforce-skills",
+            "public-sector-use"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-DOC",
+            "PBIA-AXES"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-20",
+          "kind": "resource",
+          "title": "IA Brasil: IA no serviço público (CPQD, Serpro e Dataprev)",
+          "description": "Iniciativa para aplicar IA em serviços públicos com empresas públicas de tecnologia.",
+          "topics": [
+            "public-sector-use"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-DOC"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-21",
+          "kind": "institution",
+          "title": "Centro Nacional de Transparência Algorítmica e IA Confiável (UFMG)",
+          "description": "Centro de pesquisa apoiado pelo PBIA, com R$ 50 milhões previstos em dois anos.",
+          "topics": [
+            "transparency",
+            "open-source-science"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-DOC"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        },
+        {
+          "id": "GM-22",
+          "kind": "resource",
+          "title": "Crédito e apoio à inovação empresarial em IA",
+          "description": "Eixo do PBIA de inovação empresarial, com recursos do FNDCT e contrapartidas privadas.",
+          "topics": [
+            "sme-competition",
+            "funding-continuity"
+          ],
+          "topicsBasis": "documented",
+          "legalStatus": "policy",
+          "sourceIds": [
+            "PBIA-AXES",
+            "PBIA-BUDGET"
+          ],
+          "verification": "pending",
+          "origin": "documented"
+        }
+      ],
+      "retiredComponents": [],
+      "history": []
+    },
+    "taxonomyId": "gov-topics",
+    "contextId": "brasil-2026-11-14",
+    "context": {
+      "contextId": "brasil-2026-11-14",
+      "validFrom": "2026-11-14",
+      "jurisdiction": {
+        "code": "BR",
+        "name": "Brazil"
+      },
+      "label": "Brasil em 14 de novembro de 2026",
+      "disclosure": "Contexto híbrido: fatos documentados em fontes secundárias (verification=pending), traços de contexto ainda por verificar e premissas fictícias marcadas como tais. Os traços CF-xx são hipóteses de trabalho, não achados.",
+      "evidence": [
+        {
+          "id": "EBIA-DOC",
+          "title": "Portaria MCTI 4.979/2021 (altera o anexo da Portaria 4.617/2021, que institui a EBIA)",
+          "uri": "https://ses.sp.bvs.br/wp-content/uploads/2021/07/U_PT-MCTI-GM-4979_130721.pdf",
+          "kind": "regulation",
+          "synthetic": false,
+          "reliability": "medium",
+          "excerpt": "A Portaria MCTI 4.617/2021 instituiu a Estratégia Brasileira de IA; a Portaria 4.979/2021 alterou seu anexo. O documento traz eixos temáticos e ações estratégicas; a contagem de eixos varia entre fontes secundárias (nove eixos e 73 ações)."
+        },
+        {
+          "id": "EBIA-TCU",
+          "title": "TCU: primeira etapa do acompanhamento da Estratégia Brasileira de IA",
+          "uri": "https://portal.tcu.gov.br/data/files/6D/03/8F/FC/857519101C466F09F18818A8/Primeira%20etapa%20do%20acompanhamento%20da%20Estrat%C3%A9gia%20Brasileira%20de%20Intelig%C3%AAncia%20Artificial.pdf",
+          "kind": "other",
+          "synthetic": false,
+          "reliability": "high",
+          "excerpt": "O Tribunal de Contas da União realizou acompanhamento da implementação da EBIA, o que mostra existência de controle externo sobre a política de IA."
+        },
+        {
+          "id": "PBIA-AXES",
+          "title": "Um ano de PBIA: o que está sendo feito? (DPL News)",
+          "uri": "https://dplnews.com/um-ano-de-plano-brasileiro-de-inteligencia-artificial-o-que-esta-sendo-feito/",
+          "kind": "other",
+          "synthetic": false,
+          "reliability": "medium",
+          "excerpt": "O PBIA tem cinco eixos: infraestrutura e desenvolvimento de IA; difusão, formação e capacitação; IA para melhoria do serviço público; IA para inovação empresarial; apoio ao processo regulatório e de governança. Investimento projetado de cerca de R$ 23 bi (orçamento, FNDCT, contrapartidas privadas), sujeito à programação anual. O plano não se interpõe ao marco legal, busca apoiá-lo. A reportagem aponta falta de dados sobre impactos concretos."
+        },
+        {
+          "id": "PL2338-SENADO",
+          "title": "Senado aprova PL da inteligência artificial (Brasil de Fato, 10/12/2024)",
+          "uri": "https://www.brasildefato.com.br/2024/12/10/senado-aprova-pl-da-inteligencia-artificial",
+          "kind": "other",
+          "synthetic": false,
+          "reliability": "medium",
+          "excerpt": "O Senado aprovou em 10/12/2024 o PL 2338/2023, substitutivo do senador Eduardo Gomes. O texto cria o Sistema Nacional de Regulação e Governança de IA, supervisionado pela ANPD; divide os sistemas por níveis de risco, com regime distinto para alto risco e proibição de risco excessivo; trata de direitos autorais, trabalho e segurança. Seguiu para a Câmara."
+        }
+      ],
+      "facts": [
+        {
+          "id": "CTX-01",
+          "title": "Marco legal ainda em tramitação",
+          "text": "Em 14/11/2026 o PL 2338/2023 segue em tramitação na Câmara dos Deputados, com votação adiada mais de uma vez. Outros projetos sobre IA foram apresentados na Câmara em 2026 (relatos citam PL 704/2026 e PL 762/2026). Conferir a ficha oficial.",
+          "basis": "documented",
+          "sourceIds": [
+            "PL2338",
+            "PL2338-SENADO"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CTX-02",
+          "title": "PBIA na metade final do ciclo",
+          "text": "O ciclo orçamentário do PBIA (2024-2028) entra em seus últimos dois anos. Os relatos de execução divergem entre fontes: de 30-35% das ações executadas ou em execução a 56% com entregas.",
+          "basis": "documented",
+          "sourceIds": [
+            "PBIA-AXES",
+            "PBIA-BUDGET"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CTX-03",
+          "title": "Transição de governo",
+          "text": "As eleições gerais de 2026 ocorreram em outubro; o governo e a nova legislatura federais assumem em janeiro de 2027. O resultado e as prioridades do próximo governo não constam do pacote de evidências.",
+          "basis": "calendar",
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "CTX-04",
+          "title": "Governança de IA apoiada no PBIA",
+          "text": "Um dos cinco eixos do PBIA apoia o processo regulatório e de governança, e o plano afirma não se interpor ao marco legal. Um grupo interministerial do MCTI monitora a execução com relatório anual.",
+          "basis": "documented",
+          "sourceIds": [
+            "PBIA-AXES",
+            "PBIA-GOV"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CTX-05",
+          "title": "Capacidade de fiscalização (premissa fictícia)",
+          "text": "No mundo simulado, 140 servidores se dedicam à fiscalização de IA e 18% dos órgãos federais têm unidade de governança de IA. São premissas inventadas para a simulação.",
+          "basis": "synthetic",
+          "sourceIds": [
+            "BRF-CTX-GOVCAP",
+            "IND-AI-INSPECTORS"
+          ],
+          "verification": "pending"
+        }
+      ],
+      "features": [
+        {
+          "id": "CF-01",
+          "kind": "asset",
+          "title": "Infraestrutura pública digital de escala nacional",
+          "description": "Pagamentos instantâneos (Pix) e identidade e serviços digitais (gov.br) alcançam grande parte da população e podem servir de base para IA no serviço público.",
+          "basis": "assertion",
+          "sourceIds": [
+            "BRF-CTX-PUBSVC"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-02",
+          "kind": "asset",
+          "title": "Matriz elétrica com forte participação renovável",
+          "description": "Eletricidade majoritariamente renovável é relevante para computação intensiva. Limites: gargalos de transmissão e a demanda crescente de data centers.",
+          "basis": "assertion",
+          "sourceIds": [
+            "BRF-POS-INF",
+            "BRF-CTX-COMPUTE"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-03",
+          "kind": "asset",
+          "title": "Português do Brasil em escala continental",
+          "description": "Mais de 200 milhões de falantes e baixa representação do português brasileiro em corpora e avaliações dos grandes modelos criam espaço para dados, modelos e avaliações próprios.",
+          "basis": "assertion",
+          "sourceIds": [
+            "PBIA-HPC",
+            "PBIA-DOC"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-04",
+          "kind": "asset",
+          "title": "Biodiversidade, Amazônia e bioeconomia",
+          "description": "Ativos de dados biológicos e ambientais de relevância global. Tensões: soberania, repartição de benefícios e direitos de povos e comunidades tradicionais.",
+          "basis": "assertion",
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-05",
+          "kind": "asset",
+          "title": "Dados de saúde pública em escala (SUS)",
+          "description": "Base de saúde pública de escala nacional. O texto do PL aprovado no Senado trata o uso de IA na saúde como alto risco, o que une oportunidade e risco.",
+          "basis": "assertion",
+          "sourceIds": [
+            "PL2338-SENADO"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-06",
+          "kind": "asset",
+          "title": "Agronegócio e dados de campo e clima",
+          "description": "Setor produtivo de peso global com dados de campo, clima e logística.",
+          "basis": "assertion",
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-07",
+          "kind": "asset",
+          "title": "Mercado doméstico amplo e liderança regional",
+          "description": "Demanda interna grande e posição de referência na América Latina para padrões e para modelos adaptados à região.",
+          "basis": "assertion",
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-08",
+          "kind": "capability",
+          "title": "Protagonismo diplomático recente",
+          "description": "Presidência do G20 em 2024 e sede da COP30 em Belém em 2025 dão acesso a foros globais onde se definem padrões de IA e de clima.",
+          "basis": "assertion",
+          "sourceIds": [],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-09",
+          "kind": "capability",
+          "title": "Base científica pública",
+          "description": "Universidades e institutos públicos, e o Centro de Transparência Algorítmica da UFMG, apoiado pelo PBIA.",
+          "basis": "assertion",
+          "sourceIds": [
+            "PBIA-DOC"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-10",
+          "kind": "capability",
+          "title": "Autoridade de dados já em operação",
+          "description": "A ANPD existe, tem experiência com a LGPD e é designada pelo PL para supervisionar o SIA. A capacidade para IA é a dúvida.",
+          "basis": "documented",
+          "sourceIds": [
+            "LGPD",
+            "PL2338-SENADO",
+            "BRF-CTX-GOVCAP"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-11",
+          "kind": "constraint",
+          "title": "Desigualdade regional e digital",
+          "description": "Acesso, infraestrutura e requalificação são desiguais entre regiões, com menor cobertura no Norte e no Nordeste.",
+          "basis": "assertion",
+          "sourceIds": [
+            "BRF-CTX-LABOR"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-12",
+          "kind": "constraint",
+          "title": "Dependência de computação e chips estrangeiros",
+          "description": "A maior parte da computação de IA roda em nuvens de controle estrangeiro e depende de aceleradores importados.",
+          "basis": "assertion",
+          "sourceIds": [
+            "BRF-CTX-COMPUTE",
+            "BRF-POS-INF"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-13",
+          "kind": "capability",
+          "title": "Controle externo e cultura de contestação",
+          "description": "Tribunal de Contas, Ministério Público e Judiciário atuam sobre políticas públicas e podem tornar a governança de IA justiciável.",
+          "basis": "assertion",
+          "sourceIds": [
+            "EBIA-TCU"
+          ],
+          "verification": "pending"
+        },
+        {
+          "id": "CF-14",
+          "kind": "asset",
+          "title": "Pluralismo linguístico e cultural",
+          "description": "Línguas indígenas, variedades do português e culturas regionais são fonte de dados e de requisitos de inclusão.",
+          "basis": "assertion",
+          "sourceIds": [],
+          "verification": "pending"
+        }
+      ],
+      "unrepresented": [
+        {
+          "perspective": "Povos indígenas e comunidades tradicionais",
+          "reason": "Sem fonte documental no pacote; não simulado para não inventar posição."
+        },
+        {
+          "perspective": "Judiciário, Ministério Público e TCU",
+          "reason": "Sem fonte de posição no pacote; só aparecem como traço de contexto (CF-13)."
+        },
+        {
+          "perspective": "Congresso Nacional",
+          "reason": "O PL está nas mãos do Legislativo, cuja posição não foi documentada no pacote."
+        },
+        {
+          "perspective": "Segurança pública e defesa",
+          "reason": "Sem fonte de posição no pacote."
+        },
+        {
+          "perspective": "Setores regulados (financeiro, saúde, telecomunicações)",
+          "reason": "Sem fonte de posição no pacote."
+        },
+        {
+          "perspective": "Agronegócio",
+          "reason": "Sem fonte de posição no pacote."
+        }
+      ]
+    }
+  }
+}
