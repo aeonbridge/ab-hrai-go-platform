@@ -1,6 +1,8 @@
-# Conselho sintético do HRAI-GO — GOV-BR-001, execução de 14/12/2026
+# PILOTO — conselho sintético do HRAI-GO, GOV-BR-001, 14/12/2026, 15:20 UTC
 
-Consolidação das perspectivas da execução `20261214T152031Z-stratified-weighted` (run `GOV-BR-001-stratified-weighted-r1-845915c0`). A saída bruta está em `execucao-20261214T152031Z/`, nesta mesma pasta.
+> **Este é o piloto.** Só R1 e R2 estão completas; 45 turnos caíram por crédito (HTTP 402). Não use os números daqui como resultado do conselho. O consolidado vigente é o da execução `20261214T174641Z-curador-det`, em `../README.md`.
+
+Consolidação das perspectivas da execução `20261214T152031Z-stratified-weighted` (run `GOV-BR-001-stratified-weighted-r1-845915c0`). A saída bruta está nesta mesma pasta.
 
 > Simulação deliberativa sintética sobre um Brasil fictício. Os assentos são perspectivas geradas por modelos de linguagem; não representam pessoas, órgãos ou grupos reais. Números marcados como fictícios no pacote de mundo (por exemplo, 140 fiscais de IA e 2 de 37 sistemas federais com canal de contestação humana) são inventados. Nada aqui é parecer jurídico, consulta pública ou previsão.
 
@@ -82,7 +84,7 @@ Só 3 assentos responderam, nos 4 ramos (PL 2338 aprovado sem vigência, PL para
 
 1. Rodar de novo com mais crédito livre no OpenRouter ou com menos chamadas em paralelo, para completar R3 a R7. Três réplicas permitiriam medir estabilidade.
 2. Corrigir o ramo `pbia-funding-cut` para que a hipótese e o patch digam a mesma coisa.
-3. Decidir as propostas em `execucao-20261214T152031Z/decisions.template.json` (aceitar, modificar, rejeitar ou adiar). O conselho só propõe.
+3. Decidir as propostas em `decisions.template.json` (aceitar, modificar, rejeitar ou adiar). O conselho só propõe.
 
 ## 5. O que ficou de fora desta pasta
 
