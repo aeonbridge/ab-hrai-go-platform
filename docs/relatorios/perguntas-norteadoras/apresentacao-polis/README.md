@@ -6,6 +6,8 @@ Página da apresentação do HRAI-GO: Human-centred Regulatory AI, Governance Ob
 
 Abra `index.html` direto no navegador. Tudo é local: `vendor/three.min.js` (r128), `vendor/motion.js` e as fontes em `fonts/`. Não há CDN nem chamada de rede.
 
+Para a turma participar pelo celular, siga `ao-vivo/README.md`: o servidor acrescenta três slides (37 no total). Aberta como arquivo, a apresentação não muda.
+
 ## Arquivos
 
 | Arquivo | Conteúdo |
@@ -14,6 +16,8 @@ Abra `index.html` direto no navegador. Tudo é local: `vendor/three.min.js` (r12
 | `app.js` | Interação, gráficos e sala 3D do conselho |
 | `data.js` | Perguntas e tensões do Polis (snapshot público do contexto, v 1136ca4e, 14/12/2026) e dados do mundo fictício |
 | `council.js` | Resultado consolidado e eventos da execução `20261214T174641Z-curador-det` (fonte: `../conselho-GOV-BR-001/`); gerado por `scripts/build_apresentacao_conselho.py`, não edite à mão |
+| `ao-vivo/` | Sala ao vivo: telão, celular e moderação (servidor em `scripts/ao_vivo/servidor.py`) |
+| `vendor/qrcode.js` | qrcode-generator 2.0.4, Kazuhiko Arase, licença MIT |
 
 ## Limites
 

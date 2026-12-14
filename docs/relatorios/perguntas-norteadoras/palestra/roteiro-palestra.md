@@ -29,11 +29,13 @@ Os três números que sustentam a tese, todos do relatório QN:
 | 1. Problema | Por que não basta copiar princípios? | 1,5 min |
 | 2. Método | Como comparar jurisdições sem usar o AI Act como régua? | 3 min |
 | 3. Resultados | O que o grafo responde a QN1, QN2 e QN3? | 4 min |
-| 4. E se? | O que a resposta inicial ainda não viu? | 1,5 min |
-| 5. Conselho sintético | O que muda quando modelos se contestam, e onde começa a decisão humana? | 2,5 min |
+| 4. E se? | O que a resposta inicial ainda não viu? | 1 min |
+| 5. Conselho sintético | O que muda quando modelos se contestam, e onde começa a decisão humana? | 3 min |
 | 6. Fechamento | O que muda para o Brasil e para a ética de IA? | 1,5 min |
 
 ## Roteiro slide a slide
+
+**Antes de começar:** abra a sala ao vivo (`../apresentacao-polis/ao-vivo/README.md`) e deixe o QR code projetado enquanto a turma chega; entrar não pode gastar tempo de fala. Peça a alguém para moderar.
 
 Dez slides em 14 minutos, com 1 minuto de folga. Se atrasar, corte o slide 4 para uma frase e deixe só duas perguntas no slide 8.
 
@@ -56,13 +58,14 @@ Dez slides em 14 minutos, com 1 minuto de folga. Se atrasar, corte o slide 4 par
 7. **QN3, não considerado e deveria (1:20).** Na tela: SIA sem fonte estável de financiamento; treino de modelos com dados do SUS sem regra específica.
    - O SUS é ao mesmo tempo o maior ativo de dados de saúde do país e a maior exposição de dados sensíveis em uso estatal.
    - Transição: "Até aqui é o que o grafo responde. Agora, o que ele ainda não perguntou."
-8. **E se? (1:30).** Na tela: 31 perguntas, 27 especulativas, 0 respondentes; 3 a 4 perguntas especulativas do Polis, escolhidas na seção de verificação abaixo, cada uma ligada à QN que tensiona.
+8. **E se? (1:00).** Na tela: 31 perguntas, 27 especulativas, 0 respondentes; 2 perguntas especulativas do Polis, escolhidas na seção de verificação abaixo, cada uma ligada à QN que tensiona.
    - Explique a lente: perguntas "e se?" geradas para alta divergência, não respostas.
    - Feche com a pergunta que mais incomoda a resposta inicial.
-9. **Conselho sintético e decisão humana (2:30).** Na tela: a sala 3D de `../apresentacao-polis/` (seção "Vinte assentos em oito estratos"), depois três números: 39 contestações, 12 teses revistas, 108 de 152 afirmações além das fontes.
+9. **Conselho sintético e decisão humana (3:00, com 40 segundos de voto).** Na tela: a sala 3D de `../apresentacao-polis/` (seção "Vinte assentos em oito estratos"), depois três números: 39 contestações, 12 teses revistas, 108 de 152 afirmações além das fontes.
    - Deixe a sala rodar uns 15 segundos: "Vinte assentos sintéticos, quatro provedores, sete rodadas. Entre as rodadas, o motor recolhe as respostas e manda o contexto da próxima."
    - **O que a contestação mudou:** um assento propôs o gov.br como canal único de contestação. Outros lembraram quem não tem acesso digital. Ele refez: o gov.br vira o protocolo, não a porta. Foram 12 teses revistas depois de contestadas.
    - **A frase do slide:** "O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar." São controle externo e cultura de contestação, gov.br e Pix, e desigualdade regional. O conselho escolheu entre 14 traços que eu pus no cenário; não descobriu estes três.
+   - **Sala ao vivo:** "Agora é com vocês: peguem o celular e digam se estas três se sustentam, se vocês contestam ou se falta fonte." Espere uns 30 segundos no slide "Estas três devem orientar o modelo brasileiro?" e leia só o que chamar atenção. Se a sala falhar, siga sem ela.
    - **O que mexe na nossa resposta:** dois assentos aceitaram que a matriz renovável, sozinha, não é vantagem brasileira, porque outros países podem replicar. Isso questiona um item da QN1 que eu aprovei.
    - **A proposta mais apoiada:** contestação presencial, por telefone e em linguagem simples onde o acesso digital é desigual (6 de 20 assentos, de 3 provedores).
    - **O freio:** outro modelo auditou as afirmações e achou que 108 de 152, sete em cada dez, vão além das fontes. "Por isso o conselho propõe e eu decido, e a decisão fica registrada."
