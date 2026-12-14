@@ -16,7 +16,7 @@ O **piloto** do mesmo dia (`execucao-20261214T152031Z/`, só R1 e R2 completas) 
 | Custo registrado | US$ 11,89 (teto: US$ 12, checado só entre rodadas) |
 | Término | `status: completed`, `stopReason: null`, última rodada R7 |
 | Turnos sem resposta | 0 de 111 |
-| Curadoria | determinística (agrupamento em código), 5 contextos curados encadeados por hash, R3 a R7 |
+| Curadoria | determinística (agrupamento em código), 5 contextos curados, R3 a R7; o hash de cada um está no registro de eventos, que é encadeado |
 | Eventos | 587, cadeia de hashes íntegra |
 
 | Rodada | Turnos | O que saiu |
