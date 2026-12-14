@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hrai-go.aeonbridge.io/schemas/scse/curated-context.schema.json",
-  "title": "SCSE curated context (contrato 0.1.0)",
+  "title": "SCSE curated context (contrato 0.2.0)",
   "description": "Instância do contrato definido em ontologies/scse/curadoria/SCSE_Curated_Context.ttl. Cada chave é mapeada a um termo da ontologia por curated-context.context.jsonld. As invariantes I1-I7 (cobertura, dissenso, fontes, trechos literais, hash) são checadas em código por scse.curation.validate.",
   "type": "object",
   "additionalProperties": false,
@@ -12,7 +12,7 @@
     "@context": {"type": "string"},
     "@id": {"type": "string", "pattern": "^urn:scse:"},
     "@type": {"const": "CuratedContext"},
-    "contract": {"const": "https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.1.0"},
+    "contract": {"const": "https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.2.0"},
     "run": {"type": "string", "pattern": "^urn:scse:run:"},
     "feedsRound": {"$ref": "#/$defs/roundId"},
     "summarizesUpTo": {"$ref": "#/$defs/roundId"},
@@ -31,7 +31,10 @@
           "type": "object", "additionalProperties": false, "required": ["@type", "provider", "model"],
           "properties": {"@type": {"const": "CuratorAgent"}, "provider": {"type": "string"}, "model": {"type": "string"}}},
         "inputTokens": {"type": "integer", "minimum": 0},
-        "outputTokens": {"type": "integer", "minimum": 0}
+        "outputTokens": {"type": "integer", "minimum": 0},
+        "promptHash": {"$ref": "#/$defs/sha256"},
+        "fallbackReason": {"type": "string", "maxLength": 500},
+        "placedByEngine": {"type": "integer", "minimum": 0}
       }
     },
     "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
@@ -60,8 +63,8 @@
     },
     "claim": {
       "type": "object", "additionalProperties": false,
-      "required": ["@id", "@type", "kind", "status", "round", "author", "stratum", "change", "classification",
-                   "excerpt", "excerptTruncated", "sourceIds", "contextFeatureIds", "tensionIds", "supporters",
+      "required": ["@id", "@type", "kind", "status", "round", "author", "stratum", "topic", "componentId", "change", "classification",
+                   "title", "excerpt", "excerptTruncated", "sourceIds", "contextFeatureIds", "tensionIds", "supporters",
                    "challengedBy", "target", "branch"],
       "properties": {
         "@id": {"type": "string"},
@@ -71,8 +74,11 @@
         "round": {"$ref": "#/$defs/roundId"},
         "author": {"type": "string"},
         "stratum": {"type": "string"},
+        "topic": {"type": ["string", "null"]},
+        "componentId": {"type": ["string", "null"]},
         "change": {"enum": ["add", "modify", "remove", "keep", null]},
         "classification": {"enum": ["syntheticPerspective", "hypothesis", "unknown"]},
+        "title": {"type": ["string", "null"]},
         "excerpt": {"type": "string"},
         "excerptTruncated": {"type": "boolean"},
         "sourceIds": {"$ref": "#/$defs/ids"},

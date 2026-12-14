@@ -38,7 +38,8 @@ def cmd_run(args) -> int:
     opts = RunOptions(providers=providers, assignment=args.assignment, mode=args.mode, seats=args.seats,
                       replicates=args.replicates, rounds=args.rounds, dry_run=args.dry_run,
                       critic=args.critic, synthesize=args.synthesize, workers=args.workers, label=args.label,
-                      transport=args.transport)
+                      transport=args.transport, curator=args.curator, curator_provider=args.curator_provider,
+                      max_cost=args.max_cost)
     if not args.dry_run:
         unverified = config.unverified_models(providers or config.required_providers, args.transport)
         if unverified:
@@ -220,6 +221,13 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--critic", action="store_true", help="crítica cruzada entre providers na R7")
     r.add_argument("--synthesize", action="store_true", help="descrições de tensões por modelo sintetizador")
     r.add_argument("--dry-run", action="store_true", help="usa provider mock offline")
+    r.add_argument("--curator", choices=["off", "deterministic", "model"], default="off",
+                   help="contexto curado (contrato scse/curadoria) no lugar do histórico completo: "
+                        "deterministic agrupa em código, model pede o agrupamento a um modelo curador")
+    r.add_argument("--curator-provider", default="rotate",
+                   help="provider do curador no modo model (padrão: rotate, alterna entre os providers a cada rodada)")
+    r.add_argument("--max-cost", type=float, metavar="USD",
+                   help="teto de custo da execução; sobrescreve simulation.maxCostUsd (checado entre rodadas)")
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--label")
     r.add_argument("--out", default="runs")

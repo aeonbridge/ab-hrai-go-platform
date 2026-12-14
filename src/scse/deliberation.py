@@ -134,6 +134,7 @@ class DeliberationEngine:
         self.token_budget = sim.get("tokenBudget")
         self.max_cost = sim.get("maxCostUsd")
         self.stopped_reason: str | None = None
+        self.credit_exhausted: str | None = None  # set on HTTP 402: later calls are skipped, the run stops
         self._factory = providers_factory or (lambda spec: build_provider(spec, dry_run=dry_run))
         self._providers: dict[str, Provider] = {}
         self.http_trace = None
@@ -185,6 +186,8 @@ class DeliberationEngine:
         self.models_used.add(f"{provider.spec.provider}:{result.model_served}")
 
     def _check_budget(self) -> None:
+        if self.credit_exhausted:
+            raise BudgetExceeded(self.credit_exhausted)
         tokens = sum(u.input_tokens + u.output_tokens for u in self.usage.values())
         cost = sum(u.cost_usd for u in self.usage.values())
         if self.token_budget and tokens > self.token_budget:
@@ -199,6 +202,9 @@ class DeliberationEngine:
         stats = {"provider": provider.name, "model": provider.spec.id, "schemaValid": False,
                  "repaired": False, "refusal": False, "error": None, "attempts": 0}
         repairs = int(defaults.get("repair_attempts", 1))
+        if self.credit_exhausted:  # the provider account has no credit left: do not pay for more failures
+            stats["error"] = f"skipped: {self.credit_exhausted}"
+            return None, stats
         prompt = user
         for attempt in range(repairs + 1):
             result = None
@@ -212,6 +218,8 @@ class DeliberationEngine:
                     break
                 except ProviderError as exc:
                     stats["error"] = str(exc)
+                    if exc.status == 402:
+                        self.credit_exhausted = f"HTTP 402 em {provider.name}: crédito ou limite da chave esgotado"
                     if not exc.retryable or transport_try == 2:
                         return None, stats
                     time.sleep(2 ** transport_try)
@@ -256,6 +264,8 @@ class DeliberationEngine:
                     break
             self._run_round("R7", len(rounds))
             self._audit()
+            if self.credit_exhausted:
+                raise BudgetExceeded(self.credit_exhausted)
             if self.use_critic:
                 self._critic()
         except BudgetExceeded as exc:
@@ -290,6 +300,7 @@ class DeliberationEngine:
 
     def _run_round(self, round_id: str, round_index: int) -> int:
         self.ledger.emit("round.started", round_id=round_id, name=self._round_name(round_id))
+        self._before_round(round_id)
         seats = self._speaking_order(round_index)
         if round_id == "R7":
             seats = [s for s in seats if self._turn_inputs(s, "R7")["challenges_to_own"]]
@@ -355,6 +366,9 @@ class DeliberationEngine:
 
     def _decorate_claim(self, claim, action: dict, target) -> None:
         return None
+
+    def _before_round(self, round_id: str) -> None:
+        """Hook run after round.started and before any prompt of the round is built."""
 
     def _after_round(self, round_id: str) -> None:
         return None

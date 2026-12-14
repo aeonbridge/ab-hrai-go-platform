@@ -16,6 +16,7 @@ import re
 from .base import CompletionRequest, CompletionResult, Provider
 
 _CTX = re.compile(r"<turn_context>\s*(\{.*?\})\s*</turn_context>", re.S)
+_CURATED = re.compile(r"<curated_context>(.*?)</curated_context>", re.S)
 
 # probability knobs per persona: (cite_unknown_source, challenge, withdraw_when_challenged)
 _PERSONAS = {
@@ -49,10 +50,17 @@ class MockProvider(Provider):
         return [self.spec.id]
 
     def complete(self, req: CompletionRequest) -> CompletionResult:
-        if req.schema_name in ("critic_review", "gov_critic", "synthesis", "ping"):
+        if req.schema_name in ("critic_review", "gov_critic", "gov_curator", "synthesis", "ping"):
             return self._aux(req)
         match = _CTX.search(req.user)
         ctx = json.loads(match.group(1)) if match else {}
+        curated = _CURATED.search(req.user)
+        if curated and "visibleFindings" not in ctx:  # read the findings from the curated context, as a seat would
+            view = json.loads(curated.group(1))
+            ctx["visibleFindings"] = [
+                {"id": m["id"], "lens": k["lens"], "componentId": k.get("componentId") or m.get("componentId"),
+                 "topic": k.get("topic") or m.get("topic"), "change": m.get("change"), "by": m["by"]}
+                for k in view["clusters"] for m in k["members"] if k["lens"] != "none"]
         digest = hashlib.sha256(f"{self.persona}|{req.seed}|{req.user}".encode()).hexdigest()
         rng = random.Random(int(digest[:16], 16))
         p_bad, p_challenge, p_withdraw = _PERSONAS.get(self.persona, _PERSONAS["mock"])
@@ -79,6 +87,18 @@ class MockProvider(Provider):
                                     "verdict": rng.choices(verdicts, weights=[6, 3, 1])[0],
                                     "genericity": rng.choices(["specific", "generic", "unclear"], weights=[6, 3, 1])[0],
                                     "note": "revisão mock"} for it in items]}
+        elif req.schema_name == "gov_curator":  # groups by lens + topic/component; extends a cluster when it can
+            data = json.loads(req.user)
+            existing = {(c["lens"], c["id"]) for c in data["existingClusters"]}
+            groups: dict[tuple, list] = {}
+            for c in data["newClaims"]:
+                groups.setdefault((c["lens"], c["topic"] or c["componentId"]), []).append(c["id"])
+            payload = {"clusters": [{"extends": next((cid for (lens, cid) in sorted(existing) if lens == key[0]), None)
+                                     if rng.random() < 0.3 else None,
+                                     "gist": f"[mock] achados de lente {key[0]} sobre {key[1] or 'tema geral'}.",
+                                     "claimIds": ids} for key, ids in sorted(groups.items(), key=str)]}
+            if payload["clusters"] and rng.random() < 0.2:  # exercise the engine's repair path
+                payload["clusters"][-1]["claimIds"] = payload["clusters"][-1]["claimIds"][:-1] or ["C9999-R9"]
         elif req.schema_name == "critic_review":
             items = json.loads(req.user)
             verdicts = ["groundedInSources", "extrapolatesSources", "unsupported"]

@@ -16,8 +16,10 @@
     dcterms:title "HRAI-GO: Human-centred Regulatory AI, Governance Observatory — SCSE Curated Context Contract"@en ;
     dcterms:description "Minimal contract for the structured deliberation state that a curator produces after each round and the council sends to every seat instead of the full claim history. Structure (ids, status, support, challenges, dissent, sources) is filled by the engine; only cluster grouping and gists are filled by the curator model. Sources stay addressable by id so the critic checks claims against the originals, never against the summary."@en ;
     owl:imports <https://hrai-go.aeonbridge.io/ontology/scse> ;
-    owl:versionIRI <https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.1.0> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionIRI <https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.2.0> ;
+    owl:priorVersion <https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.1.0> ;
+    owl:versionInfo "0.2.0" ;
+    rdfs:comment "0.2.0 (gaps found while wiring the curator into the rounds): cluster ids are stable across versions of the context; Curation records promptHash, fallbackReason and placedByEngine; claims carry their title (dcterms:title) and their own topic and componentId, which a model-made cluster mixing topics no longer lifts."@en .
 
 # ------------------------------------------------------------------ anotação: quem preenche
 scc:filledBy a owl:AnnotationProperty ;
@@ -36,7 +38,7 @@ scc:CuratedContext a owl:Class ;
         [ a owl:Restriction ; owl:onProperty scc:ledgerHash ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
         [ a owl:Restriction ; owl:onProperty scc:contextVersion ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:label "Curated context"@en ;
-    rdfs:comment "Structured state of the deliberation after a round, sent to the seats of the next round. Invariants checked by the engine: (I1) every active public claim of the ledger appears exactly once, as a cluster member or as the challenging claim of an open challenge; (I2) every active challenge appears as an OpenChallenge; (I3) every minority opinion is preserved; (I4) members of a cluster share the same lens; (I5) every cited id exists in the frozen snapshot; (I6) excerpts are verbatim prefixes of the claim text; (I7) stateHash is the SHA-256 of the canonical JSON without stateHash."@en .
+    rdfs:comment "Structured state of the deliberation after a round, sent to the seats of the next round. Invariants checked by the engine: (I1) every active public claim of the ledger appears exactly once, as a cluster member or as the challenging claim of an open challenge; (I2) every active challenge appears as an OpenChallenge; (I3) every minority opinion is preserved; (I4) members of a cluster share the same lens; (I5) every cited id exists in the frozen snapshot; (I6) excerpts are verbatim prefixes of the claim text; (I7) stateHash is the SHA-256 of the canonical JSON without stateHash. A cluster keeps its @id from one version to the next while it has members, so seats can follow it across rounds."@en .
 
 scc:Curation a owl:Class ;
     rdfs:subClassOf prov:Activity ,
@@ -115,6 +117,12 @@ scc:fullChars a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:C
 scc:curatedChars a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratedContext ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
 scc:curationMethod a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
     rdfs:comment "\"model\" or \"deterministic\" (fallback, or curator disabled)."@en .
+scc:promptHash a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "SHA-256 of the curator's system and user prompt, so the framing of each round can be audited and replayed. Absent when no model was called."@en .
+scc:fallbackReason a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:string ; scc:filledBy "engine" ;
+    rdfs:comment "Why the curator's grouping was not used for this round (call failed, refused or broke the contract); the engine then grouped deterministically."@en .
+scc:placedByEngine a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" ;
+    rdfs:comment "Number of new claims the curator left out, repeated or misplaced, which the engine grouped deterministically so that I1 holds."@en .
 scc:inputTokens a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
 scc:outputTokens a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:Curation ; rdfs:range xsd:nonNegativeInteger ; scc:filledBy "engine" .
 scc:provider a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain scc:CuratorAgent ; rdfs:range xsd:string ; scc:filledBy "engine" .

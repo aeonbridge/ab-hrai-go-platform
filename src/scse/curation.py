@@ -1,6 +1,6 @@
 """Curated context: the structured deliberation state sent to the seats instead of the full claim history.
 
-The contract is the ontology ``ontologies/scse/curadoria/SCSE_Curated_Context.ttl`` (v0.1.0), mapped to JSON by
+The contract is the ontology ``ontologies/scse/curadoria/SCSE_Curated_Context.ttl`` (v0.2.0), mapped to JSON by
 ``schemas/scse/curated-context.context.jsonld`` and validated by ``schemas/scse/curated-context.schema.json`` plus
 the invariants I1-I7 in :func:`validate`.
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-CONTRACT_IRI = "https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.1.0"
+CONTRACT_IRI = "https://hrai-go.aeonbridge.io/ontology/scse/curadoria/0.2.0"
 CONTEXT_REF = "https://hrai-go.aeonbridge.io/schemas/scse/curated-context.context.jsonld"
 _SCHEMA_PATH = Path(__file__).resolve().parents[2] / "schemas/scse/curated-context.schema.json"
 SCHEMA = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -70,7 +70,8 @@ def project_claim(c, limit: int | None = None) -> dict:
     return {
         "@id": _get(c, "id"), "@type": "ArgumentClaim", "kind": _get(c, "kind"), "status": _get(c, "status"),
         "round": _get(c, "roundId"), "author": _get(c, "agentId"), "stratum": _get(c, "stratumId"),
-        "change": _get(c, "change"), "classification": _get(c, "classification"),
+        "topic": _get(c, "topic"), "componentId": _get(c, "componentId"),
+        "change": _get(c, "change"), "classification": _get(c, "classification"), "title": _get(c, "title"),
         "excerpt": text, "excerptTruncated": cut,
         "sourceIds": list(_get(c, "sourceIds") or []), "contextFeatureIds": list(_get(c, "contextFeatureIds") or []),
         "tensionIds": list(_get(c, "tensionIds") or []), "supporters": list(_get(c, "supporters") or []),
@@ -133,14 +134,27 @@ def _contested(members: list) -> bool:
 
 
 def _split_by_lens(groups: list[dict], claims: dict) -> list[dict]:
-    """Enforce I4 on a curator grouping: a cluster never mixes lenses."""
+    """Enforce I4 on a curator grouping: a cluster never mixes lenses. The first lens keeps the cluster id."""
     out = []
     for g in groups:
         by_lens: dict[str, list[str]] = {}
         for cid in g["claimIds"]:
             by_lens.setdefault(lens_of(claims[cid]), []).append(cid)
-        for ids in by_lens.values():
-            out.append({"claimIds": ids, "gist": g["gist"]})
+        for i, ids in enumerate(by_lens.values()):
+            out.append({"claimIds": ids, "gist": g.get("gist"), **({"id": g["id"]} if g.get("id") and i == 0 else {})})
+    return out
+
+
+def _assign_ids(groups: list[dict]) -> list[dict]:
+    """Keep the ids a group already has (stable across versions); number the rest after the highest."""
+    used = {g["id"] for g in groups if g.get("id")}
+    nxt = max((int(i[1:]) for i in used), default=0)
+    out = []
+    for g in groups:
+        if not g.get("id"):
+            nxt += 1
+            g = {**g, "id": f"K{nxt:02d}"}
+        out.append(g)
     return out
 
 
@@ -158,13 +172,13 @@ def build(*, run_id: str, feeds_round: str, summarizes_up_to: str, claims: dict,
     challenges = [c for c in vis if _get(c, "kind") == "challenge"]
     groups = _split_by_lens(groups, claims) if groups is not None else group_deterministic(to_group)
     clusters = []
-    for i, g in enumerate(groups, start=1):
+    for g in _assign_ids([g for g in groups if g["claimIds"]]):
         members = [claims[cid] for cid in g["claimIds"]]
         lens = lens_of(members[0])
         topics = {_get(m, "topic") for m in members}
         comps = {_get(m, "componentId") for m in members}
         clusters.append({
-            "@id": f"K{i:02d}", "@type": "ArgumentCluster", "lens": lens,
+            "@id": g["id"], "@type": "ArgumentCluster", "lens": lens,
             "topic": topics.pop() if len(topics) == 1 else None,
             "componentId": comps.pop() if len(comps) == 1 else None,
             "gist": (g.get("gist") or "").strip()[:GIST_MAX] or "(sem resumo)",
@@ -194,22 +208,31 @@ def state_hash(ctx: dict) -> str:
 
 
 # ------------------------------------------------------------------ what the seats read
-def seat_view(ctx: dict) -> dict:
+def seat_view(ctx: dict, *, own: set[str] | None = None, requests: bool = True) -> dict:
     """The projection of the instance that goes into a seat's prompt.
 
     Same content as the instance, written for token economy: fields shared by a cluster are lifted to the cluster,
     empty and default values are dropped (status is always active; the round is the id suffix; the stratum is in
     the author id), and supporters become a count, as in the uncurated view. See SEAT_VIEW_LEGEND.
+
+    ``own`` scopes the view to one seat (rounds whose actions only touch the seat's own claims: R4 revision and R7
+    minority): only clusters holding one of its claims and the challenges to them are kept. ``requests=False`` drops
+    the evidence requests (the uncurated prompt shows them only in R3-R5).
     """
-    def member(m: dict) -> dict:
+    def member(m: dict, k: dict) -> dict:
         out = {"id": m["@id"], "by": m["author"]}
         if m["kind"] != "thesis":
             out["kind"] = m["kind"]
+        for key in ("topic", "componentId"):  # only when the cluster does not already carry it
+            if m[key] and not k[key]:
+                out[key] = m[key]
         for key, short in (("change", "change"), ("target", "target"), ("branch", "branch")):
             if m[key]:
                 out[short] = m[key]
         if m["classification"] != "syntheticPerspective":
             out["cls"] = m["classification"]
+        if m["title"]:
+            out["title"] = m["title"]
         out["text"] = m["excerpt"] + ("…" if m["excerptTruncated"] else "")
         for key, short in (("sourceIds", "src"), ("contextFeatureIds", "cf"), ("tensionIds", "t"),
                            ("challengedBy", "challengedBy")):
@@ -228,6 +251,8 @@ def seat_view(ctx: dict) -> dict:
 
     clusters = []
     for k in ctx["clusters"]:
+        if own is not None and not any(m["@id"] in own for m in k["members"]):
+            continue
         head = {"id": k["@id"], "lens": k["lens"]}
         for key in ("topic", "componentId"):
             if k[key]:
@@ -235,7 +260,7 @@ def seat_view(ctx: dict) -> dict:
         if k["contested"]:
             head["contested"] = True
         head["gist"] = k["gist"]
-        head["members"] = [member(m) for m in k["members"]]
+        head["members"] = [member(m, k) for m in k["members"]]
         clusters.append(head)
     return {
         "version": ctx["contextVersion"], "stateHash": ctx["stateHash"][:12],
@@ -243,9 +268,10 @@ def seat_view(ctx: dict) -> dict:
         "clusters": clusters,
         "openChallenges": [{"on": x["challengedClaim"], "id": x["challengingClaim"], "by": x["author"],
                             **({"answered": True} if x["answered"] else {}),
-                            **{k: v for k, v in short(x, ()).items()}} for x in ctx["openChallenges"]],
+                            **{k: v for k, v in short(x, ()).items()}} for x in ctx["openChallenges"]
+                           if own is None or x["challengedClaim"] in own],
         "minorityOpinions": [{"on": x["claim"], **short(x, ("author",))} for x in ctx["minorityOpinions"]],
-        "evidenceRequests": [{"by": x["author"], **short(x, ())} for x in ctx["evidenceRequests"]],
+        "evidenceRequests": [{"by": x["author"], **short(x, ())} for x in ctx["evidenceRequests"]] if requests else [],
     }
 
 
@@ -253,7 +279,8 @@ SEAT_VIEW_LEGEND = (
     "Legenda: cada cluster agrupa achados da mesma lente; `gist` é texto do CURADOR, não uma posição, e pode errar: "
     "decida pelos trechos dos autores. Em cada achado: `id` (cite este ID em targetClaimId), `by` (assento autor), "
     "`text` (trecho literal do autor; … indica corte), `src`/`cf` (fontes e traços citados), `t` (tensões), "
-    "`sup` (nº de apoios), `challengedBy` (IDs das contestações), `cls` (quando não é syntheticPerspective). "
+    "`title` (rótulo dado pelo autor), `sup` (nº de apoios), `challengedBy` (IDs das contestações), "
+    "`cls` (quando não é syntheticPerspective). O `id` do cluster se mantém de uma rodada para a outra. "
     "`openChallenges` lista cada contestação ativa (`on` = achado contestado) e `minorityOpinions` o dissenso preservado.")
 
 

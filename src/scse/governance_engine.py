@@ -19,7 +19,7 @@ from .governance import LENSES, build_packet, coverage_matrix
 
 
 class GovernanceEngine(DeliberationEngine):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, curator: str = "off", curator_provider: str | None = None, **kwargs):
         super().__init__(*args, **kwargs)
         if self.snapshot.governance is None:
             raise ValueError("GovernanceEngine needs a governanceReview scenario")
@@ -28,6 +28,11 @@ class GovernanceEngine(DeliberationEngine):
         self._validator = Draft202012Validator(self._schema)
         self._aggregated: list[dict] = []
         self._coverage: list[dict] = []
+        self._last_round: str | None = None
+        self.curator = None
+        if curator and curator != "off":
+            from .curator import ContextCurator
+            self.curator = ContextCurator(self, curator, curator_provider)
 
     # --------------------------------------------------------------- hooks
     def _round_name(self, round_id):
@@ -49,6 +54,10 @@ class GovernanceEngine(DeliberationEngine):
                       "coverage": [self._cov_view(r) for r in self._coverage if r["expectedBySeats"]]}
         elif round_id == "R5":
             extras = {"coverage": [self._cov_view(r) for r in self._coverage if r["gap"] or r["fragile"]]}
+        if self.curator is not None:
+            view = self.curator.view_for({c.id for c in inputs["own_claims"]}, round_id)
+            if view is not None:
+                extras["curated"] = view
         return gp.user_prompt(round_id, seat, inputs, self.bundle, extras)
 
     def _turn_schema(self):
@@ -74,7 +83,12 @@ class GovernanceEngine(DeliberationEngine):
                 e["titles"].add(c.title)
         return out
 
+    def _before_round(self, round_id):
+        if self.curator is not None and round_id != "R1":
+            self.curator.curate(round_id, self._last_round)
+
     def _after_round(self, round_id):
+        self._last_round = round_id
         if round_id != "R1":
             return
         exp = self.expectations()

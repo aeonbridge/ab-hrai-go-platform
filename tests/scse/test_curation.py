@@ -1,4 +1,4 @@
-"""Curated context contract (ontology scse/curadoria 0.1.0): ontology <-> JSON-LD context <-> JSON Schema <-> instances."""
+"""Curated context contract (ontology scse/curadoria 0.2.0): ontology <-> JSON-LD context <-> JSON Schema <-> instances."""
 import copy
 import json
 from pathlib import Path

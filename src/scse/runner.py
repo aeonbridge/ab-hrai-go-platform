@@ -29,6 +29,9 @@ class RunOptions:
     workers: int = 8
     label: str | None = None
     transport: str | None = None
+    curator: str = "off"                 # off | deterministic | model (governanceReview only)
+    curator_provider: str | None = None  # None/"rotate" rotates over the council's providers
+    max_cost: float | None = None        # overrides simulation.maxCostUsd (checked between rounds)
     extra_limitations: list[str] = field(default_factory=list)
 
 
@@ -108,6 +111,12 @@ def run_scenario(scenario_path: str | Path, config: ModelConfig, opts: RunOption
         scenario["simulation"]["replicates"] = opts.replicates
     if opts.rounds:
         scenario["simulation"]["rounds"] = opts.rounds
+    if opts.max_cost is not None:
+        scenario["simulation"]["maxCostUsd"] = opts.max_cost
+    if opts.curator != "off" and scenario["mode"] != "governanceReview":
+        raise ConfigError("--curator só vale para cenários governanceReview")
+    if opts.curator_provider not in (None, "", "rotate") and opts.curator_provider not in (opts.providers or config.required_providers):
+        raise ConfigError(f"--curator-provider {opts.curator_provider!r} não está entre os providers da execução")
     snapshot = prepare(scenario, scenario_path=scenario_path, seats_override=opts.seats)
     providers = opts.providers or config.required_providers
     problems = preflight(config, providers, opts.dry_run, opts.transport)
@@ -123,8 +132,10 @@ def run_scenario(scenario_path: str | Path, config: ModelConfig, opts: RunOption
         roster = compose(snapshot, config, providers=providers, assignment=opts.assignment, mode=opts.mode,
                          seed=int(sim["randomSeed"]), replicate=rep, transport=opts.transport)
         run_id = f"{scenario['scenarioId']}-{label}-r{rep + 1}-{sha256_json([snapshot.snapshot_hash, seed, label])[:8]}"
+        engine_kwargs = {}
         if scenario["mode"] == "governanceReview":
             from .governance_engine import GovernanceEngine as engine_cls
+            engine_kwargs = {"curator": opts.curator, "curator_provider": opts.curator_provider}
         else:
             engine_cls = DeliberationEngine
         trace_enabled = not opts.dry_run and any(
@@ -134,7 +145,8 @@ def run_scenario(scenario_path: str | Path, config: ModelConfig, opts: RunOption
         trace_path = (base / f"rep-{rep + 1:02d}" / "http" / "openrouter-http.jsonl") if trace_enabled else None
         engine = engine_cls(snapshot, roster, config, run_id=run_id, seed=seed, dry_run=opts.dry_run,
                                     max_workers=opts.workers, critic=opts.critic, synthesize=opts.synthesize,
-                                    transport=opts.transport, openrouter_trace_path=str(trace_path) if trace_path else None)
+                                    transport=opts.transport, openrouter_trace_path=str(trace_path) if trace_path else None,
+                                    **engine_kwargs)
         limitations = list(opts.extra_limitations)
         try:
             engine.run()
