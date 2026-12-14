@@ -60,8 +60,9 @@ Dez slides em 14 minutos, com 1 minuto de folga. Se atrasar, corte o slide 4 par
    - Explique a lente: perguntas "e se?" geradas para alta divergência, não respostas.
    - Feche com a pergunta que mais incomoda a resposta inicial.
 9. **Conselho sintético e decisão humana (2:30).** Na tela: a sala 3D de `../apresentacao-polis/` (seção "Vinte assentos em oito estratos"), depois três números: 39 contestações, 12 teses revistas, 108 de 152 afirmações além das fontes.
-   - Deixe a sala rodar uns 20 segundos: "Vinte assentos sintéticos, quatro provedores, sete rodadas. Entre as rodadas, o motor recolhe as respostas e manda o contexto da próxima."
+   - Deixe a sala rodar uns 15 segundos: "Vinte assentos sintéticos, quatro provedores, sete rodadas. Entre as rodadas, o motor recolhe as respostas e manda o contexto da próxima."
    - **O que a contestação mudou:** um assento propôs o gov.br como canal único de contestação. Outros lembraram quem não tem acesso digital. Ele refez: o gov.br vira o protocolo, não a porta. Foram 12 teses revistas depois de contestadas.
+   - **A frase do slide:** "O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar." São controle externo e cultura de contestação, gov.br e Pix, e desigualdade regional. O conselho escolheu entre 14 traços que eu pus no cenário; não descobriu estes três.
    - **O que mexe na nossa resposta:** dois assentos aceitaram que a matriz renovável, sozinha, não é vantagem brasileira, porque outros países podem replicar. Isso questiona um item da QN1 que eu aprovei.
    - **A proposta mais apoiada:** contestação presencial, por telefone e em linguagem simples onde o acesso digital é desigual (6 de 20 assentos, de 3 provedores).
    - **O freio:** outro modelo auditou as afirmações e achou que 108 de 152, sete em cada dez, vão além das fontes. "Por isso o conselho propõe e eu decido, e a decisão fica registrada."
@@ -140,4 +141,5 @@ Numa disciplina de ética, professor e turma vai atacar o método antes dos resu
 2. "Quem decide o que entra na resposta?" O autor, com registro de decisão (D-11); a plataforma propõe, a pessoa decide, e a decisão fica rastreável.
 3. "Isso não é só uma opinião com grafo em volta?" Cada item de QN2 e QN3 cita a especificidade e o artigo em que se apoia; dá para discordar de um item apontando a aresta do grafo.
 4. "Quanto custa rodar esse conselho?" A execução completa custou US$ 11,89 no OpenRouter, para 129 chamadas. Resumir o contexto entre rodadas encolheu o que cada assento lê em cerca de 40%, mas o total ficou acima dos US$ 9,4 previstos, porque 44% da conta é o que os modelos escrevem e raciocinam.
-5. "Se rodar de novo, dá a mesma coisa?" Não sei. Frente ao piloto incompleto, 20 das 28 propostas reapareceram, com os mesmos modelos. Falta replicar.
+5. "As três do conselho entram na QN1?" Ainda não. Falta fonte real, comparação com as outras jurisdições e decisão registrada. Dois dos três traços se apoiam em dados do mundo fictício do cenário.
+6. "Se rodar de novo, dá a mesma coisa?" Não sei. Frente ao piloto incompleto, 20 das 28 propostas reapareceram, com os mesmos modelos. Falta replicar.

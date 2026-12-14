@@ -20,6 +20,7 @@ Deck: [HRAI-GO · Ética em IA · slides 17/12](https://docs.google.com/presenta
 | 9 Conselho | descrição | ensaio com 14 participantes fictícios | 20 assentos sintéticos, 8 estratos, 4 provedores, 7 rodadas, 1 réplica |
 | 9 Conselho | três números | — | 39 contestações · 12 teses revistas · 108 de 152 afirmações além das fontes |
 | 9 Conselho | achado principal | — | "gov.br como protocolo da contestação, não como porta única" |
+| 9 Conselho | frase central | — | "O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar": controle externo e contestação · gov.br e Pix · desigualdade regional |
 | 9 Conselho | se citar o piloto | 63 de 96; 45 turnos perdidos | tirar, ou rotular como piloto |
 | 9 Conselho | imagem | — | captura da sala 3D, ou alternar para `apresentacao-polis/index.html` |
 | 10 Limites | limite novo | — | "Uma réplica; o crítico também é modelo" |

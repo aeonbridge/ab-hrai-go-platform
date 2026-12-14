@@ -51,6 +51,8 @@ O **piloto** do mesmo dia (`execucao-20261214T152031Z/`, só R1 e R2 completas) 
 1. **gov.br como protocolo único da contestação, não como porta única (M005).** Era "canal único"; duas contestações lembraram quem não tem acesso digital, e o assento refez a proposta: qualquer via abre o mesmo protocolo rastreável.
 2. **A matriz renovável, sozinha, deixou de ser vantagem.** Dois assentos (C0196-R4 e C0201-R4) aceitaram a contestação de que ela é replicável por países de perfil semelhante e depende de transmissão. Isso tensiona o item 3 da QN1 em `../relatorio-QN.md`. É argumento de modelo, não evidência; a decisão é do autor.
 
+3. **O grafo deu 8 especificidades; o conselho deu mais peso a outras três, por verificar:** controle externo e cultura de contestação (CF-13, 17 das 77 teses da R2), infraestrutura pública digital (CF-01, 15) e desigualdade regional (CF-11, 14). O conselho escolheu entre os 14 traços do cenário, que são hipóteses; não os descobriu. Detalhe no RT-VIS-03, seção "Especificidades do grafo e do conselho sintético".
+
 ### 2.4 A deliberação mudou posições
 
 38 das 39 contestações recaíram sobre 12 teses, e as 12 foram revistas. A mais contestada (8 vezes) foi a de supervisão automatizada ligada a gov.br, Pix e SUS. Por isso só resta **uma tensão aberta**: ciência aberta em camadas para modelos em português (C0205-R4) contra a falta de estimativa de capacidade, energia e custeio (C0244-R5). O autor da tese manteve a posição como minoria. Poucas tensões abertas não querem dizer consenso: o protocolo só dá uma rodada de resposta e os modelos tendem a ceder.

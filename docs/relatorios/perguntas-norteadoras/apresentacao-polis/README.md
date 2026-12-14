@@ -10,7 +10,7 @@ Abra `index.html` direto no navegador. Tudo é local: `vendor/three.min.js` (r12
 
 | Arquivo | Conteúdo |
 |---|---|
-| `index.html` | Página, com 29 seções em rolagem vertical |
+| `index.html` | Página, com 34 seções em rolagem vertical (4 criadas por `app.js`) |
 | `app.js` | Interação, gráficos e sala 3D do conselho |
 | `data.js` | Perguntas e tensões do Polis (snapshot público do contexto, v 1136ca4e, 14/12/2026) e dados do mundo fictício |
 | `council.js` | Resultado consolidado e eventos da execução `20261214T174641Z-curador-det` (fonte: `../conselho-GOV-BR-001/`); gerado por `scripts/build_apresentacao_conselho.py`, não edite à mão |

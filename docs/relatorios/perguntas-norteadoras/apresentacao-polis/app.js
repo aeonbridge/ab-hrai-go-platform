@@ -106,7 +106,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 /* ---------- rodapé e contador ---------- */
 const S=[...document.querySelectorAll("section")],N=S.length,pad=n=>String(n).padStart(2,"0");
 const ctx=new Set(["blocos","snapshot","tensoes","saliencia","lentes","rodada-t2","destaque","mapa","apendice","apx-t1","apx-t2","apx-t3","apx-t5"]);
-const csl=new Set(["conselho","protocolo","resultado"]);
+const csl=new Set(["conselho","protocolo","resultado","especificidades"]);
 S.forEach((s,i)=>{const f=document.createElement("div");f.className="foot";
  const src=ctx.has(s.id)?"Contexto Polis “Governança de IA no Brasil como estratégia de nação”, v1, capturado em 14/12/2026":csl.has(s.id)?"Cenário GOV-BR-001 e mundo “Brasil fictício”, repositório ab-hrai-go-platform":"";
  f.innerHTML=`<span class="m"><i></i>HRAI-GO</span><span class="src">${esc(src)}</span><span>${pad(i+1)} / ${pad(N)}</span>`;s.appendChild(f)});
