@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moderação · HRAI-GO</title><link rel="stylesheet" href="/ao-vivo/ao-vivo.css"></head><body>
+<header><h1>Moderação da sala</h1><p class="m">Não projete esta página. O endereço dela dá controle da sala.</p><div class="est" id="est" role="status">Conectando…</div>
+<div class="fl"><button class="bt" id="aberta" aria-pressed="false"></button><button class="bt" id="auto" aria-pressed="false"></button><button class="bt" id="res">Baixar resumo</button></div></header>
+<main id="l"></main>
+<script>
+(()=>{"use strict";const $=i=>document.getElementById(i);
+const m=location.hash.match(/chave=([\w-]+)/);if(m){sessionStorage.setItem("hraigo.chave",m[1]);history.replaceState(null,"",location.pathname)}
+const H={"X-Chave":sessionStorage.getItem("hraigo.chave")||"","Content-Type":"application/json"};let st=null,it={},len={};
+const est=(t,e)=>{$("est").textContent=t;$("est").className="est"+(e?" erro":"")};
+async function ctl(b){try{const r=await fetch("/api/controle",{method:"POST",headers:H,body:JSON.stringify(b)});if(!r.ok)throw new Error((await r.json()).erro);await ler()}catch(e){est("Não foi possível aplicar: "+e.message,true)}}
+function bt(t,f,c){const b=document.createElement("button");b.className="bt"+(c?" "+c:"");b.textContent=t;b.onclick=f;return b}
+async function ler(){try{const r=await fetch("/api/moderacao",{headers:H});if(!r.ok)throw new Error((await r.json()).erro);const n=await r.json();
+ est(`${n.pessoas} ${n.pessoas===1?"aparelho":"aparelhos"} · ${n.votantes} reagiram · ${n.pendentes} à espera`);$("aberta").textContent=n.aberta?"Pausar participação":"Reabrir participação";$("auto").textContent="Aprovar tudo sozinho: "+(n.auto?"sim":"não");$("auto").setAttribute("aria-pressed",n.auto);
+ if(st&&st.v===n.v)return;st=n;const ord={pendente:0,aprovada:1,recusada:2};
+ $("l").replaceChildren(...n.textos.sort((a,b)=>ord[a.estado]-ord[b.estado]).map(t=>{const d=document.createElement("div");d.className="it";const k=document.createElement("p");k.className="m";k.textContent=`${t.estado} · ${len[t.lente]} · ${it[t.item]}`;const p=document.createElement("h2");p.textContent=t.texto;const f=document.createElement("div");f.className="fl";
+  if(t.estado!=="aprovada")f.append(bt("Aprovar",()=>ctl({id:t.id,estado:"aprovada"}),"ok"));if(t.estado!=="recusada")f.append(bt(t.estado==="aprovada"?"Tirar da tela":"Recusar",()=>ctl({id:t.id,estado:"recusada"})));d.append(k,p,f);return d}));
+ if(!n.textos.length)$("l").textContent="Nenhuma contribuição ainda."}catch(e){est(e.message,true)}}
+$("aberta").onclick=()=>st&&ctl({aberta:!st.aberta});$("auto").onclick=()=>st&&ctl({auto:!st.auto});
+$("res").onclick=async()=>{const r=await fetch("/api/resumo",{headers:H});if(!r.ok)return est("Chave inválida.",true);const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download="sala-ao-vivo-resumo.md";a.click()};
+fetch("/api/itens").then(r=>r.json()).then(j=>{j.itens.forEach(i=>it[i.id]=i.t);len=j.lentes;ler();setInterval(ler,2500)}).catch(()=>est("Sem conexão com a sala. Recarregue.",true))})();
+</script></body></html>

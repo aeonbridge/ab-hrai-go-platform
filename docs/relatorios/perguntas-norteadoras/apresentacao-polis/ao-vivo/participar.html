@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Participar · HRAI-GO</title><link rel="stylesheet" href="/ao-vivo/ao-vivo.css"></head><body>
+<header><h1>O que é específico do Brasil na governança de IA?</h1>
+<p class="m">HRAI-GO: Human-centred Regulatory AI, Governance Observatory. Participação anônima: não pedimos nome nem e-mail, e não escreva dados pessoais. É um exercício de sala, não uma consulta pública.</p>
+<div class="est" id="est" role="status">Conectando…</div></header>
+<nav><div role="tablist"><button role="tab" data-a="agora" aria-selected="true">Agora</button><button role="tab" data-a="explorar" aria-selected="false">Explorar</button><button role="tab" data-a="escrever" aria-selected="false">Escrever</button><button role="tab" data-a="sala" aria-selected="false">Sala</button></div></nav>
+<main>
+<div id="agora"></div>
+<div id="explorar" hidden><div class="fl" id="filtros"></div><div id="lista"></div></div>
+<form id="escrever" hidden><h2>Leve um ponto para a mesa</h2>
+<label for="lente">O que você quer apontar?</label><select id="lente" required></select>
+<label for="ancora">Em qual especificidade do Brasil isso se apoia?</label><select id="ancora" required></select>
+<label for="texto">Sua contribuição</label><textarea id="texto" maxlength="280" required placeholder="Até 280 caracteres"></textarea>
+<p class="m" id="conta">0 de 280</p><button class="bt ok" id="env">Enviar</button><p id="ret" role="status" style="margin-top:12px"></p>
+<p class="m">O texto aparece para a sala depois que a moderação aprovar.</p></form>
+<div id="sala" hidden></div>
+</main><script src="/ao-vivo/participar.js"></script></body></html>

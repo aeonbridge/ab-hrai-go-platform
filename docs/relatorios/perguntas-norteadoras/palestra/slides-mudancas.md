@@ -23,5 +23,6 @@ Deck: [HRAI-GO · Ética em IA · slides 17/12](https://docs.google.com/presenta
 | 9 Conselho | frase central | — | "O grafo me deu 8 especificidades; o conselho deu mais peso a outras três, que agora preciso verificar": controle externo e contestação · gov.br e Pix · desigualdade regional |
 | 9 Conselho | se citar o piloto | 63 de 96; 45 turnos perdidos | tirar, ou rotular como piloto |
 | 9 Conselho | imagem | — | captura da sala 3D, ou alternar para `apresentacao-polis/index.html` |
+| 9 Conselho | voto da turma | — | alternar para o telão ao vivo, slide "Estas três devem orientar o modelo brasileiro?" |
 | 10 Limites | limite novo | — | "Uma réplica; o crítico também é modelo" |
-| Notas do orador | tempos | 1:30 no slide 9, 2:00 no 8 | 2:30 no slide 9, 1:30 no 8, 1:20 nos slides 5 a 7 |
+| Notas do orador | tempos | 1:30 no slide 9, 2:00 no 8 | 3:00 no slide 9 (com o voto da turma), 1:00 no 8, 1:20 nos slides 5 a 7 |
