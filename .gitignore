@@ -4,6 +4,9 @@ __pycache__/
 runs/
 .env
 
+# AppleDouble files that macOS writes on non-native volumes
+._*
+
 # Keep local brainstorm server credentials and runtime state out of commits.
 .superpowers/brainstorm/.last-token
 .superpowers/brainstorm/.last-port
