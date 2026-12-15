@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HRAI-GO · Como usar: cinco perguntas no celular, a sala inteira vê</title>
+<meta name="description" content="Entre numa sala do HRAI-GO (Human-centred Regulatory AI, Governance Observatory) pelo celular, responda cinco perguntas e veja sua escolha aparecer ao vivo no telão, ao lado do que um conselho sintético esperava. Sem cadastro.">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070C16'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E8A33D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fontes.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+/* Landing de uso. Mesmo vocabulário visual da câmara: tinta noturna, latão, verde-água, vidro, anel. 80% uso, 15% possibilidades, 5% método. */
+*{box-sizing:border-box}
+:root{--latao:var(--color-action-primary-bg);--latao-2:#F5D49A;--agua:#38C2B4;--coral:#FF7A59;--tinta:var(--color-bg-canvas);--linha:rgba(214,226,240,.14);--txt2:#CBD5E2;--r:18px;--gut:clamp(18px,5vw,72px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--tinta);color:var(--color-text-primary);font:17px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 600px at 78% -5%,#17294A 0%,transparent 70%),radial-gradient(700px 500px at 0% 60%,#0B2A2B 0%,transparent 70%),var(--tinta)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--color-text-link)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--color-border-focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:500 11.5px/1.3 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--latao)}
+.vidro{background:var(--color-bg-glass);border:1px solid var(--linha);border-radius:var(--r);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.bt{display:inline-flex;align-items:center;gap:.55rem;border-radius:999px;padding:.85rem 1.4rem;font-weight:600;font-size:16px;text-decoration:none;border:1px solid rgba(214,226,240,.28);background:rgba(7,12,22,.55);color:var(--color-text-primary);transition:transform .25s,background .25s,border-color .25s}
+.bt:hover{border-color:var(--latao);transform:translateY(-1px)}
+.bt.pri{background:var(--latao);border-color:var(--latao);color:var(--color-action-primary-fg)}
+.bt.pri:hover{background:var(--color-action-primary-bgHover)}
+.bt[disabled]{opacity:.4;pointer-events:none}
+
+/* os parágrafos de seção não podem engolir o estilo do eyebrow e da etiqueta de exemplo */
+section p.eyebrow,.wrap p.eyebrow,.tela p.eyebrow{font:500 11.5px/1.3 var(--font-mono);letter-spacing:.18em;color:var(--latao)}
+p.ex{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-tone-ochre-fg)}
+
+/* cabeçalho */
+.cab{position:sticky;top:0;z-index:20;background:linear-gradient(#070C16F2,#070C16C0);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.cab-in{display:flex;align-items:center;gap:1.4rem;min-height:62px}
+.marca{display:flex;align-items:center;gap:.6rem;font:800 18px/1 var(--font-display);color:var(--color-text-primary);text-decoration:none}
+.marca i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--latao);box-shadow:0 0 14px rgba(232,163,61,.55)}
+.cab nav{display:flex;gap:1.2rem;margin-left:auto;font-size:14.5px}
+.cab nav a{color:var(--txt2);text-decoration:none}.cab nav a:hover{color:var(--color-text-primary)}
+.cab .bt{padding:.5rem 1rem;font-size:14.5px}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:center;padding:clamp(28px,6vh,72px) 0 48px;isolation:isolate}
+.hero>.wrap{width:100%}
+.hero-cena{position:absolute;inset:0 0 0 40%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
+.hero-cena canvas{width:100%;height:100%;display:block}
+.sem3d .hero-cena{background:radial-gradient(circle at 60% 50%,transparent 0 120px,rgba(232,163,61,.18) 121px 123px,transparent 124px 210px,rgba(56,194,180,.14) 211px 213px,transparent 214px)}
+.sem3d .hero-cena canvas{display:none}
+.hero-txt{max-width:600px;position:relative}
+.hero .nome{font:500 11.5px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--latao);margin-bottom:22px}
+.hero h1{font:800 clamp(38px,5vw,72px)/.97 var(--font-display);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--latao);text-shadow:0 0 38px rgba(232,163,61,.4)}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);color:var(--txt2);margin:24px 0 30px;max-width:56ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.micro{font:500 12.5px/1.5 var(--font-mono);color:var(--color-text-tertiary);margin-top:18px}
+.numeros{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:20px;border-top:1px solid var(--linha)}
+.numeros div{font:500 12px/1.3 var(--font-mono);color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.08em}
+.numeros b{display:block;font:800 34px/1 var(--font-display);color:var(--color-text-primary);letter-spacing:-.03em;text-transform:none;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.qr-hero{position:absolute;right:var(--gut);bottom:28px;width:150px;padding:12px;text-align:center;font:500 11px/1.35 var(--font-mono);color:var(--color-text-tertiary)}
+.qr-hero .qr{background:#fff;border-radius:10px;padding:7px;margin-bottom:8px}.qr-hero svg{display:block;width:100%;height:auto}
+
+/* seções */
+section{padding:clamp(56px,10vh,120px) 0;position:relative}
+.cabeca{max-width:760px;margin-bottom:clamp(28px,5vh,56px)}
+.cabeca h2{font-size:clamp(30px,4.2vw,56px);margin:14px 0 16px}
+.cabeca p{color:var(--txt2);font-size:clamp(16px,1.3vw,19px)}
+html.js .rev{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+html.js .rev.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.js .rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* demonstração: celular + telão */
+.demo{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.celular{border-radius:42px;padding:12px;background:linear-gradient(160deg,#1C2B45,#0A1322);border:1px solid rgba(214,226,240,.22);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 0 0 2px #070C16;position:sticky;top:84px}
+.tela{border-radius:32px;background:var(--color-bg-surface);padding:22px 20px 20px;min-height:560px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.tela::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:5px;margin-left:-42px;border-radius:9px;background:#142036}
+.aviso-demo{font:500 10.5px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--color-tone-ochre-fg);background:var(--color-tone-ochre-bg);border:1px dashed var(--color-tone-ochre-border);border-radius:8px;padding:5px 8px;margin-top:10px}
+.prog{display:flex;gap:5px}.prog i{flex:1;height:4px;border-radius:9px;background:#1C2B45;transition:background .4s}.prog i.on{background:var(--latao)}
+.tela h3{font:700 21px/1.12 var(--font-display);letter-spacing:-.02em}
+.tela .apoio{font-size:13.5px;line-height:1.45;color:var(--color-text-tertiary)}
+.ops{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;padding-right:2px}
+.op{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid #1C2B45;background:#0A1322;font-size:14.5px;line-height:1.3;transition:border-color .2s,background .2s}
+.op:hover{border-color:#6F7F95}
+.op i{width:14px;height:14px;border-radius:50%;border:1.5px solid #6F7F95;display:block}
+.op[aria-pressed=true]{border-color:var(--latao);background:rgba(232,163,61,.09)}.op[aria-pressed=true] i{background:var(--latao);border-color:var(--latao);box-shadow:inset 0 0 0 3px #0A1322}
+.op small{font:500 10.5px/1.2 var(--font-mono);color:var(--color-text-tertiary)}
+.polos{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--txt2)}.polos span{max-width:46%}.polos span:last-child{text-align:right}
+.tela input[type=range]{width:100%;accent-color:var(--latao)}
+.mvs{display:flex;flex-wrap:wrap;gap:6px}.mv{border:1px solid #1C2B45;background:#0A1322;border-radius:999px;padding:6px 12px;font-size:13.5px}.mv[aria-pressed=true]{border-color:var(--latao);background:rgba(232,163,61,.12)}
+.tela textarea{width:100%;min-height:72px;border-radius:12px;border:1px solid #1C2B45;background:#0A1322;padding:10px;font-size:14px;resize:none}
+.nav-tela{display:flex;justify-content:space-between;gap:10px;margin-top:auto}
+.nav-tela .bt{padding:.6rem 1.1rem;font-size:14.5px}
+.fim-tela{text-align:left;display:flex;flex-direction:column;gap:12px}.fim-tela h3{font-size:25px}
+.eu{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--txt2)}.eu img{width:40px;height:40px;image-rendering:pixelated;border-radius:8px;background:#142036}
+.telao{border-radius:26px;padding:clamp(14px,2vw,26px);position:sticky;top:84px}
+.telao-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.telao svg{width:100%;height:auto;max-height:68vh;display:block;overflow:visible}
+.legenda{min-height:3.2em;font-size:15.5px;color:var(--txt2);border-top:1px solid var(--linha);padding-top:12px;margin-top:4px}
+.legenda b{color:var(--color-text-primary)}
+.eixo{margin-top:10px;position:relative;height:46px;opacity:.28;transition:opacity .5s}
+.eixo.on{opacity:1}
+.eixo .reta{position:absolute;left:0;right:0;top:20px;height:2px;background:linear-gradient(90deg,var(--agua),#6F7F95 50%,var(--coral));border-radius:9px}
+.eixo .est{position:absolute;top:14px;width:10px;height:14px;margin-left:-5px;border-radius:3px;background:#6F7F95;opacity:.8}
+.eixo .eu-m{position:absolute;top:8px;width:18px;height:26px;margin-left:-9px;border-radius:6px;background:var(--latao);box-shadow:0 0 16px rgba(232,163,61,.7);transition:left .25s}
+.eixo small{position:absolute;bottom:-14px;font:500 10px/1 var(--font-mono);color:var(--color-text-tertiary)}
+.eixo small:first-of-type{left:0}.eixo small:last-of-type{right:0}
+
+/* o que a sala vê */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cartao{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cartao .n{font:800 56px/.8 var(--font-display);color:var(--latao);letter-spacing:-.05em;opacity:.9}
+.cartao h3{font-size:24px}
+.cartao p{color:var(--txt2);font-size:16px}
+.vis{height:150px;margin-top:auto;border-radius:12px;background:rgba(7,12,22,.55);border:1px solid var(--linha);position:relative;overflow:hidden}
+.vis svg{position:absolute;inset:0;width:100%;height:100%}
+table.sala{width:100%;border-collapse:collapse;font-size:13px}
+table.sala th{font:500 10px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-tertiary);text-align:right;padding:4px 8px;font-weight:500}
+table.sala th:first-child,table.sala td:first-child{text-align:left}
+table.sala td{padding:3px 8px;border-top:1px solid var(--linha);font:500 12.5px/1.3 var(--font-mono);text-align:right}
+table.sala td:first-child{font-family:var(--font-sans);color:var(--txt2)}
+.s{color:#A78BFA}.h{color:var(--latao)}
+
+/* a mesa */
+.mesa-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.lista-uso{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-direction:column;gap:18px}
+.lista-uso li{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.lista-uso b{display:block;font:700 18px/1.2 var(--font-display);margin-bottom:3px}
+.lista-uso span{color:var(--txt2);font-size:15.5px}
+.lista-uso .ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(232,163,61,.5);display:grid;place-items:center;font:600 13px/1 var(--font-mono);color:var(--latao)}
+.camara-mock{padding:18px;display:flex;flex-direction:column;gap:12px}
+.abas{display:flex;gap:6px;font-size:13.5px}.abas span{padding:6px 12px;border-radius:999px;border:1px solid var(--linha);color:var(--color-text-tertiary)}.abas span.on{border-color:var(--latao);color:var(--color-text-primary);background:rgba(232,163,61,.1)}
+.fala{border:1px solid var(--linha);border-radius:14px;padding:12px 14px;background:rgba(7,12,22,.5)}
+.fala .quem{display:flex;align-items:center;gap:9px;font:500 12px/1 var(--font-mono);color:var(--color-text-tertiary);margin-bottom:8px}
+.fala .quem img{width:24px;height:24px;image-rendering:pixelated;border-radius:5px;background:#142036}
+.fala p{font-size:14.5px;color:var(--txt2);line-height:1.45}
+.reac{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.reac button{border:1px solid var(--linha);background:none;border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--txt2);transition:all .2s}
+.reac button[aria-pressed=true]{color:var(--color-text-primary)}
+.reac .ap[aria-pressed=true]{border-color:var(--agua);background:rgba(56,194,180,.12)}.reac .co[aria-pressed=true]{border-color:var(--coral);background:rgba(255,122,89,.12)}.reac .fo[aria-pressed=true]{border-color:#7CC4FF;background:rgba(124,196,255,.12)}
+.ex{font:500 10.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-tone-ochre-fg)}
+
+/* três jeitos */
+.jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.jeito{padding:28px;display:flex;flex-direction:column;gap:14px}
+.jeito h3{font-size:26px}.jeito p{color:var(--txt2);font-size:15.5px}
+.jeito ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.jeito li a{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;border:1px solid var(--linha);text-decoration:none;color:var(--color-text-primary);font-size:15px;transition:border-color .2s,background .2s}
+.jeito li a:hover{border-color:var(--latao);background:rgba(232,163,61,.07)}.jeito li a small{color:var(--color-text-tertiary);font:500 11px/1.6 var(--font-mono)}
+.jeito .bt{align-self:flex-start;margin-top:auto}
+.jeito .qr{background:#fff;border-radius:12px;padding:9px;width:150px}.jeito .qr svg{display:block;width:100%;height:auto}
+
+/* perguntas */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
+details{border-top:1px solid var(--linha);padding:18px 0}
+details:last-child,details:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--linha)}
+summary{font:700 19px/1.25 var(--font-display);letter-spacing:-.015em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--font-mono);color:var(--latao);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--txt2);margin-top:12px;font-size:16px;max-width:60ch}
+
+/* possibilidades */
+.poss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.poss article{padding:26px;border-radius:var(--r);border:1px dashed rgba(214,226,240,.24);display:flex;flex-direction:column;gap:12px}
+.poss h3{font-size:22px}.poss p{color:var(--txt2);font-size:15.5px}
+.etq{align-self:flex-start;font:500 10.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 9px;border:1px solid}
+.etq.real{color:var(--color-tone-civic-fg);border-color:var(--color-tone-civic-border)}
+.etq.prop{color:#C4B5FD;border-color:#8E7CF0}
+.etq.mostra{color:var(--color-tone-ochre-fg);border-color:var(--color-tone-ochre-border)}
+
+/* método */
+.metodo{border-top:1px solid var(--linha);padding-top:44px;padding-bottom:36px}
+.metodo-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,60px);align-items:start}
+.metodo h2{font-size:26px}.metodo p{color:var(--color-text-tertiary);font-size:15px;margin-top:10px}
+.prin{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:14px;color:var(--txt2)}
+.prin b{display:block;color:var(--color-text-primary);font-size:14.5px}
+.fecho{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+footer{border-top:1px solid var(--linha);padding:40px 0 44px;font-size:13.5px;color:var(--color-text-tertiary)}
+footer p+p{margin-top:6px}
+.rodape{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px 40px}
+.rodape h2{font:600 13px/1.2 var(--font-body,inherit);color:var(--color-text-primary,#fff);margin:0 0 14px;letter-spacing:.01em}
+.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rodape a{color:inherit;text-decoration:none}.rodape a:hover,.rodape a:focus-visible{color:var(--color-text-primary,#fff);text-decoration:underline}
+.rodape .nome{color:var(--color-text-primary,#fff);font-weight:600;margin:0 0 10px}
+.powered{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.powered a{display:inline-flex;background:#fff;border-radius:8px;padding:7px 12px}
+.powered img{height:20px;width:auto;display:block}
+.rodape-fim{margin-top:28px;padding-top:18px;border-top:1px solid var(--linha);display:flex;gap:6px 24px;flex-wrap:wrap}
+@media(max-width:820px){.rodape{grid-template-columns:1fr 1fr}.rodape>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.rodape{grid-template-columns:1fr}}
+
+@media (max-width:980px){
+  .hero-cena{inset:0;opacity:.32;-webkit-mask-image:none;mask-image:none}
+  .qr-hero{display:none}
+  .demo,.mesa-grid,.metodo-in{grid-template-columns:1fr}
+  .celular,.telao{position:static}
+  .tres,.jeitos,.poss{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}.prin{grid-template-columns:1fr}
+  .cab nav a:not(.bt){display:none}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="cab"><div class="wrap cab-in">
+  <a class="marca" href="../" aria-label="HRAI-GO, página inicial do observatório"><i aria-hidden="true"></i>HRAI-GO</a>
+  <nav aria-label="Seções desta página">
+    <a href="#passos">Como funciona</a><a href="#sala-ve">O que a sala vê</a><a href="#entrar">Como entrar</a><a href="#duvidas">Dúvidas</a>
+    <a class="bt pri" href="#entrar" id="cta-cab">Entrar na sala</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ 1. HERO ============ -->
+<div class="hero" id="topo">
+  <div class="hero-cena" aria-hidden="true"><canvas id="hero3d"></canvas></div>
+  <div class="wrap"><div class="hero-txt">
+    <p class="nome">HRAI-GO: Human-centred Regulatory AI, Governance Observatory</p>
+    <h1>Cinco perguntas no celular. <em>A sala inteira</em> vê o que você pensa.</h1>
+    <p class="sub">Você marca a tensão e a lacuna mais urgentes do modelo brasileiro de governança de IA. Sua escolha aparece ao vivo no telão, ao lado do que um conselho sintético esperava encontrar. Sem cadastro, sem instalar nada.</p>
+    <div class="acoes">
+      <a class="bt pri" id="cta-entrar" href="../#participar">Entrar na sala agora</a>
+      <a class="bt" href="#passos">Testar os cinco passos</a>
+    </div>
+    <p class="micro">Leva cerca de 30 segundos. Seu nome só aparece se você quiser.</p>
+    <div class="numeros" aria-label="O que você vai encontrar">
+      <div><b>5</b>perguntas</div><div><b data-n="setores">8</b>setores</div><div><b data-n="seeds">6</b>tensões</div><div><b data-n="lacunas">6</b>lacunas</div>
+    </div>
+  </div></div>
+  <aside class="qr-hero vidro" id="qrHero" aria-label="QR code para entrar na sala"><div class="qr" id="qrHeroSvg" role="img" aria-label="QR code da sala"></div>Aponte a câmera do celular</aside>
+</div>
+
+<!-- ============ 2. OS CINCO PASSOS (demo) ============ -->
+<section id="passos" aria-labelledby="h-passos"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">Passo a passo</p>
+    <h2 id="h-passos">Do QR code à sua luz na câmara, em cinco respostas.</h2>
+    <p>Responda abaixo como faria no celular. À direita, o telão reage a cada escolha, do jeito que a sala veria. Esta é uma demonstração: nada do que você marcar aqui é enviado.</p></div>
+  <div class="demo">
+    <div class="celular rev"><div class="tela" id="tela" aria-live="polite"></div></div>
+    <div class="telao vidro rev" aria-label="Simulação do telão">
+      <div class="telao-cab"><span class="eyebrow">O telão, ao vivo</span><span class="ex">simulação</span></div>
+      <svg id="svgTelao" viewBox="0 0 400 420" role="img" aria-label="Câmara vista de cima: anel externo com os oito setores, anel das tensões e anel das lacunas">
+        <defs><filter id="brilho" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#1C2B45" stroke-width="1"/>
+        <circle cx="200" cy="200" r="105" fill="none" stroke="#E8A33D" stroke-opacity=".28" stroke-width="1"/>
+        <circle cx="200" cy="200" r="58" fill="none" stroke="#A78BFA" stroke-opacity=".4" stroke-dasharray="4 4"/>
+        <g id="gSetores"></g><g id="gTensoes"></g><g id="gLacunas"></g><g id="gFeixes"></g>
+        <circle cx="200" cy="200" r="13" fill="#F5D49A" filter="url(#brilho)"/>
+        <circle id="luz" cx="0" cy="0" r="8" fill="#F5D49A" filter="url(#brilho)" style="transform:translate(200px,440px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .6s;opacity:0"/>
+      </svg>
+      <div class="eixo" id="eixo" aria-hidden="true"><div class="reta"></div><span class="eu-m" id="euM" style="left:50%"></span><small id="polo0"></small><small id="polo1"></small></div>
+      <p class="legenda" id="legenda" style="margin-top:22px">Escolha o seu setor no celular e veja sua luz entrar.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 3. O QUE A SALA VÊ ============ -->
+<section id="sala-ve" aria-labelledby="h-sala"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">Do outro lado da tela</p>
+    <h2 id="h-sala">O que a sala vê enquanto você responde.</h2>
+    <p>O telão não mostra uma lista de votos. Mostra uma câmara que se enche de gente e de escolhas.</p></div>
+  <div class="tres">
+    <article class="cartao vidro rev"><span class="n">1</span><h3>Sua luz entra pela plateia.</h3>
+      <p>Ela ocupa o anel externo, no arco do seu setor. Sem nome, sem cadastro: cada pessoa é uma luz.</p>
+      <div class="vis" aria-hidden="true"><svg viewBox="0 0 300 150"><g fill="none" stroke="#1C2B45"><circle cx="150" cy="185" r="150"/><circle cx="150" cy="185" r="110" stroke="#E8A33D" stroke-opacity=".3"/></g><g id="pontosAnel" fill="#F5D49A"></g></svg></div></article>
+    <article class="cartao vidro rev"><span class="n">2</span><h3>Sua escolha viaja até onde dói.</h3>
+      <p>A tensão e a lacuna que você marcou recebem o seu voto. Quanto mais gente marca, maior o anel.</p>
+      <div class="vis" aria-hidden="true"><svg viewBox="0 0 300 150"><g fill="none" stroke="#FF7A59"><circle cx="70" cy="75" r="14" id="an1"/><circle cx="150" cy="75" r="22"/><circle cx="240" cy="75" r="9"/></g><path d="M20 140 Q70 70 70 75" stroke="#E8A33D" fill="none" stroke-dasharray="3 4"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.2s" repeatCount="indefinite"/></path><path d="M120 148 Q140 100 150 75" stroke="#E8A33D" fill="none" stroke-dasharray="3 4"><animate attributeName="stroke-dashoffset" from="14" to="0" dur="1.2s" repeatCount="indefinite"/></path></svg></div></article>
+    <article class="cartao vidro rev"><span class="n">3</span><h3>Sala e conselho, lado a lado.</h3>
+      <p>Onde as duas colunas divergem, está a pauta. A divergência vira agenda, não ruído.</p>
+      <div class="vis" style="height:auto;padding:8px 6px" aria-label="Tabela de exemplo: áreas sem componente, esperadas pelo conselho e marcadas pela sala"><table class="sala"><thead><tr><th>Área sem componente</th><th>conselho</th><th>sala</th></tr></thead><tbody id="tbSala"></tbody></table><p class="ex" style="padding:6px 8px">Exemplo ilustrativo</p></div></article>
+  </div>
+</div></section>
+
+<!-- ============ 4. A MESA ============ -->
+<section id="mesa" aria-labelledby="h-mesa"><div class="wrap mesa-grid">
+  <div class="rev"><p class="eyebrow">Depois de enviar</p>
+    <h2 id="h-mesa" style="font-size:clamp(30px,4vw,52px);margin:14px 0 6px">A conversa não termina no passo cinco.</h2>
+    <ul class="lista-uso">
+      <li><span class="ic">1</span><div><b>Leve algo à mesa.</b><span>Escolha o que está em discussão (a tensão e a lacuna que você marcou ou uma fala recente) e diga o que faz com isso: sustentar, contestar, pedir evidência ou propor alternativa. São 280 caracteres.</span></div></li>
+      <li><span class="ic">2</span><div><b>Reaja ao que a sala escreveu.</b><span>Apoio, Contesto ou Falta fonte, num toque. Cada contribuição aponta para o que ela discute.</span></div></li>
+      <li><span class="ic">3</span><div><b>Mude de ideia quando quiser.</b><span>Suas escolhas ficam em Minhas escolhas e podem ser alteradas até o fim da sessão. Vale a última.</span></div></li>
+    </ul></div>
+  <div class="camara-mock vidro rev" aria-label="Exemplo da aba Mesa na câmara">
+    <div class="abas" aria-hidden="true"><span class="on">Mesa</span><span>Minhas escolhas</span><span>Agora</span></div>
+    <p class="ex">Exemplo ilustrativo: as falas abaixo foram escritas para esta página</p>
+    <div class="fala"><div class="quem"><img id="av1" alt=""><span>Corujinha Azul · sociedade civil</span></div><p>Sem auditoria independente, a regra vira promessa. Quem fiscaliza hoje já está sem pessoal.</p>
+      <div class="reac" role="group" aria-label="Reações de exemplo"><button class="ap" aria-pressed="false">↑ Apoio</button><button class="co" aria-pressed="false">⟂ Contesto</button><button class="fo" aria-pressed="false">? Falta fonte</button></div></div>
+    <div class="fala"><div class="quem"><img id="av2" alt=""><span>Lontra Verde · governo federal</span></div><p>Concordo em parte: começar pela capacidade que já existe e auditar onde houver maior risco.</p>
+      <div class="reac" role="group" aria-label="Reações de exemplo"><button class="ap" aria-pressed="false">↑ Apoio</button><button class="co" aria-pressed="false">⟂ Contesto</button><button class="fo" aria-pressed="false">? Falta fonte</button></div></div>
+  </div>
+</div></section>
+
+<!-- ============ 5. COMO ENTRAR ============ -->
+<section id="entrar" aria-labelledby="h-entrar"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">Escolha o seu caminho</p>
+    <h2 id="h-entrar">Três jeitos de entrar.</h2>
+    <p id="salaTexto">A sala vem do endereço (<code>?sala=nome</code>). Quem está na plateia e quem apresenta usam o mesmo nome.</p></div>
+  <div class="jeitos">
+    <article class="jeito vidro rev"><p class="eyebrow">Na plateia</p><h3>Pelo celular</h3>
+      <p>Escaneie o QR code do telão ou abra o link da sala. Cinco perguntas, uma por tela.</p>
+      <div class="qr" id="qrJeito" role="img" aria-label="QR code da sala"></div>
+      <a class="bt pri" id="lnkPart" href="../#participar">Responder agora</a></article>
+    <article class="jeito vidro rev"><p class="eyebrow">No palco</p><h3>No telão</h3>
+      <p>Projete a câmara em tela cheia: QR code, contagem de pessoas, tensões, lacunas e a mesa, tudo ao vivo. Setas ou espaço mudam de camada; <b>S</b> simula chegadas para o ensaio.</p>
+      <a class="bt pri" id="lnkTelao" href="../ao-vivo/?camada=tudo&telao=1">Abrir o telão</a></article>
+    <article class="jeito vidro rev"><p class="eyebrow">Por conta própria</p><h3>Explorando</h3>
+      <p>Sem sala e sem hora marcada.</p>
+      <ul>
+        <li><a href="../#conhecimento">Conhecimento <small id="smCon">modelo brasileiro</small></a></li>
+        <li><a href="../comparador/">Comparador <small>Brasil × UE</small></a></li>
+        <li><a href="../camara/">Tour 3D <small>Shadow Council</small></a></li>
+        <li><a href="../#monitoramento">Monitoramento <small>o que mudou</small></a></li>
+        <li><a href="../inventario/">Inventário <small>tudo o que existe</small></a></li>
+      </ul></article>
+  </div>
+</div></section>
+
+<!-- ============ 6. DÚVIDAS ============ -->
+<section id="duvidas" aria-labelledby="h-duv"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">Antes de entrar</p><h2 id="h-duv">O que as pessoas perguntam.</h2></div>
+  <div class="faq rev">
+    <details><summary>Preciso criar conta ou instalar algo?</summary><p>Não. Abre no navegador do celular. A participação é anônima: o sistema cria uma identidade temporária para a sua sessão.</p></details>
+    <details><summary>Meu nome aparece?</summary><p>Só se você quiser. Todos aparecem com um apelido e um avatar gerados. A identificação é opcional e dá para voltar a ficar anônimo a qualquer momento.</p></details>
+    <details><summary>Posso mudar o que respondi?</summary><p>Sim, até o fim da sessão. Vale a última resposta.</p></details>
+    <details><summary>Quem vê o que eu escolho?</summary><p>O telão mostra a sala em conjunto, e a câmara mostra as contribuições da mesa com o avatar de quem escreveu. O que você escreve na mesa fica visível para todos.</p></details>
+    <details><summary>Esses votos decidem alguma coisa?</summary><p>Não. Contagem de gente não é vontade social, e o telão não faz placar. Ele mostra onde a sala e o conselho divergem para orientar a conversa. Quem decide são pessoas.</p></details>
+    <details><summary>O que é o conselho sintético?</summary><p>Vinte perspectivas sintéticas, em oito estratos, cada uma com fontes e pontos cegos declarados. Onde não há fonte, a cadeira fica vazia. O conselho prepara a conversa com pessoas; não a substitui.</p></details>
+  </div>
+</div></section>
+
+<!-- ============ 7. POSSIBILIDADES ============ -->
+<section id="possibilidades" aria-labelledby="h-poss"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">Para onde isso pode ir</p><h2 id="h-poss">Além da palestra.</h2>
+    <p>O que já funciona e o que ainda é proposta, com a etiqueta de cada um.</p></div>
+  <div class="poss">
+    <article class="rev"><span class="etq real">Já funciona</span><h3>Qualquer grupo, qualquer sala</h3><p>Aula, oficina ou reunião interna: cada sala é um nome no endereço. O telão e os celulares só precisam usar o mesmo.</p></article>
+    <article class="rev"><span class="etq prop">Proposta de piloto</span><h3>Uma consulta pública real</h3><p>Pegar uma consulta já encerrada ligada ao PBIA, passar as contribuições pelo pipeline e comparar com a síntese oficial. A pergunta: a câmara acha algo relevante que a síntese não achou, em menos tempo?</p></article>
+    <article class="rev"><span class="etq mostra">Demonstração</span><h3>Reabrir quando o mundo muda</h3><p>Um evento normativo é detectado, as regras marcam o que reler, o conselho reavalia e uma pessoa ratifica, com nome. Nada muda de status sem revisão humana.</p></article>
+  </div>
+</div></section>
+</main>
+
+<!-- ============ 8. MÉTODO (5%) ============ -->
+<div class="wrap metodo"><div class="metodo-in">
+  <div><h2>Feito para resistir a um parecer, não só a uma demo.</h2>
+    <p>O modelo brasileiro vira algo que se vê, um conselho sintético o questiona às cegas e a sala confronta as lacunas.</p>
+    <div class="fecho"><a href="../apresentacao/">Apresentação em nove passos</a><a href="../inventario/">Relatórios e ontologias</a></div></div>
+  <div class="prin"><div><b>Proposta ≠ obrigação</b>A força jurídica tem cor e traço próprios.</div><div><b>Sem placar</b>Contagem de agentes não é vontade social.</div><div><b>Humano decide</b>Agente propõe; pessoa ratifica, com nome.</div><div><b>Origem sempre</b>Toda afirmação aponta para a sua fonte.</div></div>
+</div></div>
+
+<footer><div class="wrap">
+  <div class="rodape">
+    <div>
+      <p class="nome">HRAI-GO</p>
+      <p>Human-centred Regulatory AI, Governance Observatory. Plataforma de inteligência regulatória humano–IA.</p>
+      <p class="powered">Powered by <a href="https://aeonbridge.com/" rel="noopener" aria-label="Aeon Bridge Co."><img src="../assets/aeonbridge-logo.png" alt="Aeon Bridge" width="140" height="20"></a></p>
+    </div>
+    <nav aria-label="Plataforma"><h2>Plataforma</h2><ul>
+      <li><a href="#entrar" id="rd-entrar">Entrar na sala</a></li>
+      <li><a href="../ao-vivo/" id="rd-salas">Salas ao vivo (telão)</a></li>
+      <li><a href="../apresentacao/">Apresentação</a></li>
+      <li><a href="../inventario/">Inventário</a></li>
+    </ul></nav>
+    <nav aria-label="Explorar"><h2>Explorar</h2><ul>
+      <li><a href="../" data-obs>Observatório</a></li>
+      <li><a href="../comparador/">Comparador Brasil × UE</a></li>
+      <li><a href="../camara/">Tour 3D do Conselho</a></li>
+    </ul></nav>
+    <div><h2>Autoria e patrocínio</h2><ul>
+      <li>Autoria: Jefferson Wellington da Cunha</li>
+      <li>Patrocínio: <a href="https://aeonbridge.com/" rel="noopener">Aeon Bridge Co.</a></li>
+    </ul></div>
+  </div>
+</div></footer>
+
+<script src="../evento.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="../assets/modelo.js"></script>
+<script src="../assets/conteudo.js"></script>
+<script src="../vendor/pixel-avatar/parts.js"></script>
+<script src="../vendor/pixel-avatar/avatar.js"></script>
+<script src="../vendor/three/three.min.js"></script>
+<script>
+(() => {
+"use strict";
+const M = window.HRAIGO_MODELO, C = window.HRAIGO_CONTEUDO, EV = window.HRAIGO_EVENTO || {};
+const $ = s => document.querySelector(s);
+const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SVGNS = "http://www.w3.org/2000/svg";
+const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue; if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat().filter(x => x != null)); return e; };
+const sv = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+/* dados: os mesmos do site e da apresentação */
+const SETORES = C.setores, SEEDS = M.seeds.map(s => [s.id, s.title]);
+const GAPS = M.topics.filter(t => t.strength === "none").map(t => [t.id, t.label]);
+document.querySelectorAll("[data-n]").forEach(e => { e.textContent = { setores: SETORES.length, seeds: SEEDS.length, lacunas: GAPS.length }[e.dataset.n]; });
+
+/* sala e links de entrada (o link longo: não depende de redirecionamento) */
+const P = new URLSearchParams(location.search), SALA = P.get("sala") || EV.sala || "";
+const raiz = new URL("../", location.href);
+const urlPart = (() => { const u = new URL(raiz); if (SALA) u.searchParams.set("sala", SALA); u.hash = "participar"; return u.toString(); })();
+const urlTelao = (() => { const u = new URL("../ao-vivo/", location.href); if (SALA) u.searchParams.set("sala", SALA); u.searchParams.set("camada", "tudo"); u.searchParams.set("telao", "1"); return u.toString(); })();
+["#cta-entrar", "#lnkPart", "#rd-entrar"].forEach(s => $(s).href = urlPart); $("#rd-salas").href = urlTelao.replace("&telao=1", ""); $("#lnkTelao").href = urlTelao; $("#cta-cab").href = "#entrar";
+if (SALA) $("#salaTexto").innerHTML = `Você está na sala <b>${SALA.replace(/[<>&"]/g, "")}</b>. Quem está na plateia e quem apresenta usam o mesmo nome.`;
+try { const q = qrcode(0, "M"); q.addData(urlPart); q.make(); const svg = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true }); $("#qrHeroSvg").innerHTML = svg; $("#qrJeito").innerHTML = svg; } catch (e) { $("#qrHero").hidden = true; $("#qrJeito").hidden = true; }
+
+/* avatares de exemplo */
+try { $("#av1").src = PixelAvatar.url("exemplo-a", 4, "#E9EFF7"); $("#av2").src = PixelAvatar.url("exemplo-b", 4, "#E9EFF7"); } catch (e) { $("#av1").hidden = $("#av2").hidden = true; }
+document.querySelectorAll(".reac").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true"; g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", String(on)); }));
+
+/* tabela de exemplo: conselho (do conteúdo ilustrativo) × sala (números de exemplo) */
+{ const amostra = [["participation", 5], ["children-vulnerable", 4], ["energy-environment", 1]];
+  $("#tbSala").append(...amostra.map(([id, n]) => { const t = M.topics.find(x => x.id === id); return h("tr", {}, h("td", {}, t ? t.label : id), h("td", { class: "s" }, String((C.esperadoPor[id] || []).length)), h("td", { class: "h" }, String(n))); })); }
+{ const g = $("#pontosAnel"); for (let i = 0; i < 26; i++) { const a = Math.PI * (1.12 + .76 * (i / 25)) + Math.sin(i * 3.1) * .02, r = 110 + (i % 3) * 14; g.append(sv("circle", { cx: 150 + Math.cos(a) * r, cy: 185 + Math.sin(a) * r, r: 2.8 + (i % 4 === 0 ? 1.2 : 0), opacity: .55 + (i % 3) * .15 })); } }
+
+/* ===================== demonstração: celular + telão ===================== */
+const D = { passo: 0, setor: null, q1: null, q2: 0, q3: null, mv: null };
+const TOTAL = 5, G = sv("g"), CX = 200, CY = 200;
+const pol = (r, a) => [CX + Math.cos(a) * r, CY + Math.sin(a) * r];
+const arco = (r, a0, a1) => { const [x0, y0] = pol(r, a0), [x1, y1] = pol(r, a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+const setorAng = i => -Math.PI / 2 + (i + .5) / SETORES.length * Math.PI * 2;
+SETORES.forEach(([k, l], i) => { const a = setorAng(i), w = Math.PI * 2 / SETORES.length * .42; $("#gSetores").append(sv("path", { d: arco(150, a - w, a + w), id: "st-" + k, fill: "none", stroke: "#6F7F95", "stroke-width": 5, "stroke-linecap": "round", opacity: .45, style: "transition:stroke .5s,opacity .5s,stroke-width .5s" })); });
+const tensAng = i => -Math.PI / 2 + i / SEEDS.length * Math.PI * 2;
+SEEDS.forEach(([id], i) => { const [x, y] = pol(105, tensAng(i)); const g = sv("g", { id: "tn-" + id, style: `transform-origin:${x}px ${y}px;transition:transform .6s cubic-bezier(.2,.8,.2,1)` });
+  g.append(sv("circle", { cx: x, cy: y, r: 7, fill: "#0C1525", stroke: "#E8A33D", "stroke-width": 1.5, "stroke-opacity": .7 }));
+  const t = sv("text", { x, y: y + 3.4, "text-anchor": "middle", "font-size": 8.5, fill: "#F5D49A", "font-family": "IBM Plex Mono,monospace" }); t.textContent = id; g.append(t); $("#gTensoes").append(g); });
+const lacAng = i => -Math.PI / 2 + Math.PI / GAPS.length + i / GAPS.length * Math.PI * 2;
+GAPS.forEach(([id], i) => { const [x, y] = pol(58, lacAng(i)); const g = sv("g", { id: "lc-" + id, style: `transform-origin:${x}px ${y}px;transition:transform .7s cubic-bezier(.2,.8,.2,1)` });
+  g.append(sv("circle", { cx: x, cy: y, r: 7, fill: "none", stroke: "#FF7A59", "stroke-width": 1.6, opacity: .75 })); $("#gLacunas").append(g); });
+const luz = $("#luz"), leg = $("#legenda");
+const feixe = (de, para, cor) => { const [x0, y0] = de, [x1, y1] = para; const p = sv("path", { d: `M${x0} ${y0} Q${CX} ${CY + 10} ${x1} ${y1}`, fill: "none", stroke: cor, "stroke-width": 2, "stroke-linecap": "round", opacity: .9 }); $("#gFeixes").append(p);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; if (REDUZ) { p.style.opacity = .5; return; }
+  p.animate([{ strokeDashoffset: L, opacity: 1 }, { strokeDashoffset: 0, opacity: 1, offset: .6 }, { strokeDashoffset: 0, opacity: .25 }], { duration: 1600, fill: "forwards", easing: "ease-out" }); };
+const pos = () => D.setor == null ? [CX, 440] : pol(150, setorAng(SETORES.findIndex(s => s[0] === D.setor)));
+function telao() {
+  SETORES.forEach(([k], i) => { const p = $("#st-" + k), on = k === D.setor; p.setAttribute("stroke", on ? "#F5D49A" : "#6F7F95"); p.setAttribute("opacity", on ? 1 : .45); p.setAttribute("stroke-width", on ? 8 : 5); });
+  luz.style.opacity = D.setor ? 1 : 0; const [x, y] = pos(); luz.style.transform = `translate(${x}px,${y}px)`;
+  SEEDS.forEach(([id]) => { $("#tn-" + id).style.transform = id === D.q1 ? "scale(1.9)" : "scale(1)"; });
+  GAPS.forEach(([id]) => { $("#lc-" + id).style.transform = id === D.q3 ? "scale(2.2)" : "scale(1)"; });
+  $("#eixo").classList.toggle("on", D.passo >= 2 || D.passo === 5); $("#euM").style.left = (50 + D.q2 * 50) + "%";
+}
+const nomeSetor = () => (SETORES.find(s => s[0] === D.setor) || ["", ""])[1];
+const LEGENDAS = [
+  () => "Escolha o seu setor no celular e veja sua luz entrar.",
+  () => `Sua luz entrou no anel externo, no arco de <b>${nomeSetor()}</b>.`,
+  () => `A sua escolha viajou até a tensão <b>${D.q1 || ""}</b>. O nó cresce a cada pessoa que a marca.`,
+  () => "Sua posição entra no mesmo eixo em que o telão mostra os oito estratos do conselho sintético.",
+  () => `O anel da lacuna que você marcou cresceu. Ao lado, o telão põe a sala diante do que o conselho esperava.`,
+  () => "Sua contribuição chega à mesa, onde a sala pode apoiar, contestar ou pedir fonte."
+];
+function legenda() { leg.innerHTML = LEGENDAS[Math.min(D.passo, 5)](); }
+const sel = (ops, atual, onpick) => h("div", { class: "ops", role: "group" }, ops.map(([k, l, extra]) => h("button", { class: "op", type: "button", "aria-pressed": String(atual === k), onclick: () => onpick(k) }, h("i"), h("span", {}, l), h("small", {}, extra || ""))));
+const topo = (n, rot, perg, apoio) => [h("div", { class: "prog", "aria-label": `passo ${n} de ${TOTAL}` }, Array.from({ length: TOTAL }, (_, i) => h("i", { class: i < n ? "on" : "" }))), h("p", { class: "eyebrow" }, `Passo ${n} de ${TOTAL} · ${rot}`), h("h3", {}, perg), apoio ? h("p", { class: "apoio" }, apoio) : null];
+function ir(n) { D.passo = n; tela(); telao(); legenda(); }
+function tela() {
+  const T = $("#tela"), s = D.passo; let corpo, ok = true;
+  const aviso = h("p", { class: "aviso-demo" }, "Demonstração · nada é enviado");
+  if (s === 0) { ok = !!D.setor; corpo = [...topo(1, "anônimo", "De onde você olha para a governança de IA?", "O setor serve só para mostrar no telão a diversidade de perspectivas na sala."), sel(SETORES.map(([k, l]) => [k, l]), D.setor, k => { D.setor = k; tela(); telao(); leg.innerHTML = `Sua luz entrou no anel externo, no arco de <b>${nomeSetor()}</b>.`; })]; }
+  else if (s === 1) { ok = !!D.q1; corpo = [...topo(2, "prioridade", "Qual tensão do modelo brasileiro precisa ser enfrentada primeiro?", "São as seis tensões-semente que o conselho usa para questionar o modelo."), sel(SEEDS.map(([k, l]) => [k, l, k]), D.q1, k => { const antes = D.q1; D.q1 = k; tela(); telao(); if (!antes || antes !== k) feixe(pos(), pol(105, tensAng(SEEDS.findIndex(x => x[0] === k))), "#E8A33D"); leg.innerHTML = `Sua escolha viajou até a tensão <b>${k}</b>. O nó cresce a cada pessoa que a marca.`; })]; }
+  else if (s === 2) { const r = h("input", { type: "range", min: "-100", max: "100", step: "5", value: String(D.q2 * 100), "aria-label": "Sua posição entre os dois polos", oninput: e => { D.q2 = Number(e.target.value) / 100; $("#euM").style.left = (50 + D.q2 * 50) + "%"; } });
+    corpo = [...topo(3, "posição", "Onde você se posiciona nesta tensão?", "Tensão T5 do modelo. No telão, sua posição aparece no mesmo eixo que os estratos do conselho."), h("div", { class: "polos" }, h("span", {}, C.polos[0]), h("span", {}, C.polos[1])), r]; }
+  else if (s === 3) { ok = !!D.q3; corpo = [...topo(4, "lacuna", "Qual lacuna do modelo brasileiro é mais urgente?", `Nenhum dos ${M.components.length} componentes do modelo cobre estas áreas. Ao lado, quantos estratos do conselho a esperavam antes de ver o modelo.`), sel(GAPS.map(([k, l]) => { const n = (C.esperadoPor[k] || []).length; return [k, l, n ? `${n} estrato${n > 1 ? "s" : ""}` : "nenhum"]; }), D.q3, k => { D.q3 = k; tela(); telao(); const i = GAPS.findIndex(x => x[0] === k); feixe(pos(), pol(58, lacAng(i)), "#FF7A59"); leg.innerHTML = "O anel da lacuna que você marcou cresceu. Ao lado, o telão põe a sala diante do que o conselho esperava."; })]; }
+  else if (s === 4) { ok = !!D.mv; corpo = [...topo(5, "contribuição", "O que você leva para a mesa?", "Escolha o que faz com o item em discussão. Em seguida, escreva até 280 caracteres."), h("div", { class: "mvs", role: "group", "aria-label": "O que você faz com o item" }, C.movimentos.map(([k, l]) => h("button", { class: "mv", type: "button", "aria-pressed": String(D.mv === k), onclick: () => { D.mv = k; tela(); } }, l))), h("textarea", { maxlength: "280", "aria-label": "Sua contribuição (demonstração, não é enviada)", placeholder: D.mv ? "Escreva aqui. Nada é enviado nesta demonstração." : "Escolha primeiro o que faz com o item." })]; }
+  else { corpo = [h("div", { class: "prog" }, Array.from({ length: TOTAL }, () => h("i", { class: "on" }))), h("div", { class: "fim-tela" }, h("div", { class: "eu" }, (() => { try { return h("img", { src: PixelAvatar.url("demo-" + (D.setor || "x"), 4, "#E9EFF7"), alt: "" }); } catch (e) { return null; } })(), h("span", {}, "Você é ", h("b", {}, "Visitante curioso"))), h("h3", {}, "Sua luz entrou na câmara."), h("p", { class: "apoio", style: "font-size:14.5px" }, `Olhe o telão: você está no anel externo, no arco de ${nomeSetor()}. Cada escolha sua viajou até a tensão e a lacuna que você marcou.`), h("a", { class: "bt pri", href: urlPart, style: "justify-content:center" }, "Entrar de verdade →"), h("button", { class: "bt", type: "button", onclick: () => { Object.assign(D, { passo: 0, setor: null, q1: null, q2: 0, q3: null, mv: null }); document.querySelectorAll("#gFeixes path").forEach(p => p.remove()); ir(0); } }, "Recomeçar a demonstração"))]; }
+  T.replaceChildren(...corpo, ...(s < 5 ? [h("div", { class: "nav-tela" }, s > 0 ? h("button", { class: "bt", type: "button", onclick: () => ir(s - 1) }, "Voltar") : h("span"), h("button", { class: "bt pri", type: "button", disabled: !ok, onclick: () => ir(s + 1) }, s === 4 ? "Enviar" : "Próximo"))] : []), aviso);
+}
+$("#polo0").textContent = C.polos[0].replace(/^(.{22}).*$/, "$1…"); $("#polo1").textContent = C.polos[1].replace(/^(.{22}).*$/, "$1…");
+{ const eixo = $("#eixo"); Object.values(C.posicoesEstratos).forEach(v => eixo.append(h("span", { class: "est", style: `left:${50 + v * 50}%` }))); }
+ir(0);
+
+/* ===================== revelar ao rolar ===================== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".rev").forEach(e => io.observe(e));
+
+/* ===================== hero 3D: a câmara se enchendo de gente ===================== */
+(() => {
+  const canvas = $("#hero3d"); let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { document.body.classList.add("sem3d"); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 300), raizG = new THREE.Group(); scene.add(raizG);
+  const COR = { teal: 0x38C2B4, brass: 0xE8A33D, brass2: 0xF5D49A, violet: 0xA78BFA, coral: 0xFF7A59, cinza: 0x6F7F95 };
+  scene.add(new THREE.AmbientLight(0x3A4E78, 1)); const l1 = new THREE.PointLight(0xF5D49A, 1.5, 120); l1.position.set(0, 26, 0); scene.add(l1);
+  const mat = (cor, op = 1, em = .5) => new THREE.MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: em, transparent: true, opacity: op, roughness: .4, metalness: .2 });
+  const circ = (r, n = 128) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * Math.PI * 2; return new THREE.Vector3(Math.cos(a) * r, .02, Math.sin(a) * r); });
+  const linha = (pts, cor, op, tr) => { const g = new THREE.BufferGeometry().setFromPoints(pts); const m = tr ? new THREE.LineDashedMaterial({ color: cor, transparent: true, opacity: op, dashSize: .5, gapSize: .4 }) : new THREE.LineBasicMaterial({ color: cor, transparent: true, opacity: op }); const l = new THREE.Line(g, m); if (tr) l.computeLineDistances(); return l; };
+  raizG.add(linha(circ(7.5), COR.violet, .4, true), linha(circ(13.5), COR.brass, .35), linha(circ(19), 0x2A3B5A, .6), linha(circ(26), 0x1C2B45, .6));
+  /* torre: as peças do modelo, empilhadas por tipo */
+  const ANDARES = ["instrument", "institution", "mechanism", "resource", "metric"], corSt = s => s === "effective" ? COR.teal : s === "policy" ? COR.brass : COR.violet;
+  ANDARES.forEach((k, andar) => { const cs = M.components.filter(c => c.kind === k); cs.forEach((c, i) => { const a = i / Math.max(cs.length, 1) * Math.PI * 2 + andar * .5, r = 1.1 + (cs.length > 4 ? .5 : 0), prop = c.status === "proposed";
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.95, .62, .95), mat(corSt(c.status), prop ? .25 : c.basis === "inferred" ? .55 : 1, prop ? .25 : .5)); b.position.set(Math.cos(a) * r, 1 + andar * .95, Math.sin(a) * r); raizG.add(b); }); });
+  /* assentos do conselho */
+  const assentos = []; { const total = M.strata.reduce((a, s) => a + s.seats, 0); let idx = 0; M.strata.forEach(s => { for (let k = 0; k < s.seats; k++) { const a = idx++ / total * Math.PI * 2; const m = new THREE.Mesh(new THREE.OctahedronGeometry(.42), mat(COR.brass2, .95, .5)); m.position.set(Math.cos(a) * 7.5, 1.1, Math.sin(a) * 7.5); m.userData.fase = Math.random() * 6; raizG.add(m); assentos.push(m); } }); }
+  /* tensões (arcos) e lacunas (anéis) */
+  const alvos = [];
+  M.seeds.forEach((s, i) => { const a1 = i / M.seeds.length * Math.PI * 2, a2 = a1 + Math.PI * .72, am = a1 + Math.PI * .36;
+    const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(Math.cos(a1) * 10.5, 2.4, Math.sin(a1) * 10.5), new THREE.Vector3(Math.cos(am) * 9.5, 13 + (i % 2) * 1.6, Math.sin(am) * 9.5), new THREE.Vector3(Math.cos(a2) * 10.5, 2.4, Math.sin(a2) * 10.5));
+    raizG.add(new THREE.Mesh(new THREE.TubeGeometry(c, 60, .05, 6, false), new THREE.MeshBasicMaterial({ color: COR.brass, transparent: true, opacity: .35 }))); alvos.push({ p: c.getPoint(.5), cor: COR.brass2 }); });
+  const lacs = M.topics.filter(t => t.strength === "none"); lacs.forEach((t, i) => { const n = lacs.length, y = 1 - (i + .5) / n * .55, rr = Math.sqrt(1 - y * y), th = i * 2.4 + 1; const p = new THREE.Vector3(Math.cos(th) * rr * 17, 7 + y * 12, Math.sin(th) * rr * 17);
+    const o = new THREE.Mesh(new THREE.TorusGeometry(.75, .07, 12, 48), new THREE.MeshBasicMaterial({ color: COR.coral })); o.position.copy(p); o.lookAt(0, 6, 0); raizG.add(o); alvos.push({ p, cor: COR.coral, anel: o }); });
+  /* pessoas: luzes que entram pela plateia e ocupam o anel externo */
+  const cv = document.createElement("canvas"); cv.width = cv.height = 64; { const g = cv.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,244,214,1)"); r.addColorStop(.3, "rgba(245,212,154,.75)"); r.addColorStop(1, "rgba(232,163,61,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); }
+  const tex = new THREE.CanvasTexture(cv), spr = (cor, esc) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: cor, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.setScalar(esc); return s; };
+  const ENTRADA = new THREE.Vector3(0, 3, 32), pessoas = [], feixes = [], ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const vaga = n => { const arco = Math.PI * 2 / 8, si = n % 8, k = Math.floor(n / 8), a = si * arco + arco * (.12 + ((k * 5) % 6) / 6 * .76), fil = Math.floor(k / 6); return new THREE.Vector3(Math.cos(a) * (13.5 + fil * 1.1), .9 + fil * .15, Math.sin(a) * (13.5 + fil * 1.1)); };
+  let contador = 0;
+  function chegar(agora, instantaneo) { const s = spr(COR.brass2, 1.9), para = vaga(contador++), p = { s, de: ENTRADA.clone(), para, t0: agora, dur: instantaneo ? 1 : 1900 }; s.position.copy(instantaneo ? para : ENTRADA); raizG.add(s); pessoas.push(p);
+    if (pessoas.length > 72) { const v = pessoas.shift(); raizG.remove(v.s); v.s.material.dispose(); } return p; }
+  function enviar(agora, p) { const alvo = alvos[Math.floor(Math.random() * alvos.length)], meio = p.para.clone().add(alvo.p).multiplyScalar(.5); meio.y += 5; const s = spr(alvo.cor, 1.1); raizG.add(s);
+    feixes.push({ s, c: new THREE.QuadraticBezierCurve3(p.para.clone(), meio, alvo.p.clone()), t0: agora, dur: 1500, alvo }); }
+  const dimensiona = () => { const w = canvas.clientWidth || 600, hh = canvas.clientHeight || 600; renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.setViewOffset(w, hh, -w * .02, hh * .04, w, hh); camera.updateProjectionMatrix(); };
+  const posCam = () => { const w = canvas.clientWidth || 600, hh = canvas.clientHeight || 600, f = Math.max(1, 1.05 * hh / w); camera.position.set(0, 25 * f, 52 * f); camera.lookAt(0, 4, 0); };
+  new ResizeObserver(() => { dimensiona(); posCam(); if (REDUZ) renderer.render(scene, camera); }).observe(canvas.parentElement); dimensiona(); posCam();
+  if (REDUZ) { for (let i = 0; i < 34; i++) chegar(0, true); raizG.rotation.y = .5; renderer.render(scene, camera); return; }
+  let visivel = true, rodando = false, ultimo = performance.now(), prox = 0, proxEnvio = 1200;
+  const inicia = () => { if (rodando || !visivel || document.hidden) return; rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); };
+  new IntersectionObserver(es => { visivel = es[0].isIntersecting; inicia(); }).observe(canvas);
+  document.addEventListener("visibilitychange", inicia);
+  for (let i = 0; i < 14; i++) chegar(-4000, true);
+  function quadro(agora) {
+    if (!visivel || document.hidden) { rodando = false; return; } /* fora da tela ou aba oculta: para de desenhar */
+    requestAnimationFrame(quadro); const dt = Math.min(.05, (agora - ultimo) / 1000); ultimo = agora; const t = agora / 1000;
+    raizG.rotation.y += dt * .06;
+    assentos.forEach(a => { a.rotation.y = t * .6 + a.userData.fase; a.position.y = 1.1 + Math.sin(t * 1.3 + a.userData.fase) * .12; });
+    if (agora > prox) { chegar(agora); prox = agora + 1300 + Math.random() * 900; }
+    if (agora > proxEnvio && pessoas.length) { enviar(agora, pessoas[Math.floor(Math.random() * pessoas.length)]); proxEnvio = agora + 700 + Math.random() * 900; }
+    pessoas.forEach(p => { const k = Math.min(1, (agora - p.t0) / p.dur), e = ease(k); p.s.position.lerpVectors(p.de, p.para, e); if (k < 1) p.s.position.y += Math.sin(e * Math.PI) * 4; else p.s.position.y = p.para.y + Math.sin(t * 1.6 + p.para.x) * .08; });
+    for (let i = feixes.length - 1; i >= 0; i--) { const f = feixes[i], k = (agora - f.t0) / f.dur; if (k >= 1) { raizG.remove(f.s); f.s.material.dispose(); if (f.alvo.anel) f.alvo.anel.scale.setScalar(Math.min(2.4, f.alvo.anel.scale.x + .12)); feixes.splice(i, 1); continue; } f.c.getPoint(ease(k), f.s.position); f.s.scale.setScalar(1 + Math.sin(k * Math.PI) * .8); }
+    renderer.render(scene, camera);
+  }
+  inicia();
+})();
+})();
+</script>
+</body>
+</html>

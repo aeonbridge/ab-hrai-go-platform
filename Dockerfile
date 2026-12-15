@@ -27,7 +27,11 @@ COPY docker/db /app/docker/db
 COPY docker/entrypoint.sh /app/docker/entrypoint.sh
 RUN chmod 0755 /app/docker/entrypoint.sh
 COPY web /app/web
+# sala real do conselho GOV-BR-001: replay da execução completa, estático (o mesmo que o Pages publica em /conselho/)
+COPY docs/relatorios/perguntas-norteadoras/apresentacao-polis /app/web/conselho
 COPY --from=inventario /repo/web/inventario /app/web/inventario
+COPY docker/prepara_site.py /tmp/prepara_site.py
+RUN /opt/venv/bin/python /tmp/prepara_site.py /app/web && rm /tmp/prepara_site.py
 ENV HRAIGO_WEB=/app/web HRAIGO_PORT=8080 HRAIGO_SALA=cin-1712
 EXPOSE 8080
 VOLUME ["/var/lib/postgresql/data", "/var/lib/hraigo"]

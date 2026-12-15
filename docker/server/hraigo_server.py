@@ -269,6 +269,8 @@ class H(BaseHTTPRequestHandler):
                 return self.arquivo(WEB / "vendor/hraigo-db.js")
             if u.path.startswith("/api/"):
                 return self.json(404, {"erro": "rota inexistente"})
+            if u.path in ("/", "/index.html") and "sala" in q and (WEB / "app.html").is_file():
+                return self.arquivo(WEB / "app.html")  # link do QR (/?sala=...#participar): o app do participante
             alvo = caminho_estatico(WEB, u.path)
             if alvo is None:
                 return self.enviar(404, "Não encontrado".encode(), "text/plain; charset=utf-8")

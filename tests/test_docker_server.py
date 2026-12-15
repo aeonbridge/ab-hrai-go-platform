@@ -84,3 +84,35 @@ def test_schema_has_the_same_rules_as_the_supabase_migrations():
         assert regra in sql
     codigo = "\n".join(l for l in sql.splitlines() if not l.strip().startswith("--"))   # os comentários explicam o que saiu
     assert "auth.uid" not in codigo and "supabase_realtime" not in codigo and "enable row level security" not in codigo
+
+
+def test_landing_becomes_the_container_home(tmp_path):
+    prep = importlib.util.spec_from_file_location("prepara_site", ROOT / "docker/prepara_site.py")
+    m = importlib.util.module_from_spec(prep); prep.loader.exec_module(m)
+    web = tmp_path / "web"; (web / "plataforma").mkdir(parents=True)
+    (web / "index.html").write_text("OBSERVATORIO")
+    (web / "plataforma/index.html").write_text(
+        '<a href="../">obs</a><a href="../#conhecimento">k</a><a href="../ao-vivo/">sala</a><script src="../assets/x.js"></script>')
+    m.main(web)
+    assert (web / "app.html").read_text() == "OBSERVATORIO"
+    home = (web / "index.html").read_text()
+    assert 'href="app.html"' in home and 'href="app.html#conhecimento"' in home
+    assert 'href="ao-vivo/"' in home and 'src="assets/x.js"' in home and "../" not in home
+    with pytest.raises(SystemExit):
+        m.main(web)        # não aplica duas vezes
+
+
+def test_real_landing_has_footer_links_and_powered_by():
+    html = (ROOT / "web/plataforma/index.html").read_text()
+    rodape = html[html.index("<footer>"):html.index("</footer>")]
+    for alvo in ("../ao-vivo/", "../apresentacao/", "../inventario/", "assets/aeonbridge-logo.png", "https://aeonbridge.com/"):
+        assert alvo in rodape
+    assert "Powered by" in rodape
+    assert (ROOT / "web/assets/aeonbridge-logo.png").stat().st_size > 1000
+
+
+def test_last_slide_opens_the_real_council_room():
+    deck = (ROOT / "web/apresentacao/index.html").read_text()
+    assert '../conselho/#conselho' in deck and 'telao=1")' not in deck.split("#prox")[-1].split("\n")[0]
+    assert "docs/relatorios/perguntas-norteadoras/apresentacao-polis /app/web/conselho" in (ROOT / "Dockerfile").read_text()
+    assert "web/conselho" in (ROOT / ".github/workflows/pages.yml").read_text()
