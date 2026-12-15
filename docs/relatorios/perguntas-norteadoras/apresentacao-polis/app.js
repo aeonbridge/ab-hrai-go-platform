@@ -27,18 +27,29 @@ $("tl").innerHTML=D.T.map((t,i)=>{const c="T"+(i+1),n=(byR[c]||[]).length,sp=(by
  return `<button class="tn${n?" on":""}" type="button" aria-expanded="false"><span class="i">${c}</span><span class="t">${esc(t)}</span>${n?`<span class="tag ${n?"och":""}">${n} perguntas${sp<n?`, ${sp} esp.`:""}</span>`:`<span class="tag">sem rodada</span>`}<span class="dsc">${esc(D.TD[i]||"")}</span></button>`}).join("");
 $("tl").addEventListener("click",e=>{const b=e.target.closest(".tn");if(!b)return;b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true")});
 
-/* mapa de saliência */
+/* mapa de saliência: órbita (mais perto do centro, mais saliente) e lista ordenada */
 const CORES=["Formulação estratégica","Infraestrutura pública","Coordenação regulatória","Dados de interesse público","Dependência internacional"];
-const CCOL=["#E8A33D","#38C2B4","#A78BFA","#FF7A59","#9DACBF"];
-$("cores").innerHTML=`<button class="chip" type="button" data-k="-1" aria-pressed="true"><i style="background:#EAF0F7"></i>Todos</button>`+CORES.map((c,i)=>`<button class="chip" type="button" data-k="${i}" aria-pressed="false"><i style="background:${CCOL[i]}"></i>${esc(c)}</button>`).join("");
-$("sal").innerHTML=D.E.map((e,i)=>`<button class="sb" type="button" role="listitem" data-i="${i}" data-k="${e.k}"><span class="nm">${esc(e.n)}</span><span class="tr"><i style="width:${(e.s*100).toFixed(0)}%;background:${CCOL[e.k]}"></i></span><span class="v">${esc(fmt(e.s,2))}</span></button>`).join("");
-const showEnt=i=>{const e=D.E[i];document.querySelectorAll(".sb").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
+const TCOL={"Governo":"#38C2B4","Instituição":"#A78BFA","Empresa":"#E8A33D","Pessoa":"#FF7A59"};
+const tcol=t=>TCOL[t]||"#9DACBF";
+const EO=D.E.map((e,i)=>({...e,i})).sort((a,b)=>b.s-a.s);
+const SMIN=Math.min(.75,Math.floor(Math.min(...EO.map(e=>e.s))*20)/20),R0=104,R1=282,CX=320,CY=320;
+const rad=s=>R0+(1-s)/(1-SMIN)*(R1-R0);
+{
+ const rings=[];for(let v=.95;v>=SMIN-1e-9;v-=.05)rings.push(+v.toFixed(2));
+ const step=(330/Math.max(EO.length,1))*Math.PI/180;
+ const nodes=EO.map((e,j)=>{const a=-Math.PI/2+.25+j*step,r=rad(e.s),x=CX+r*Math.cos(a),y=CY+r*Math.sin(a),c=tcol(e.ty),intl=e.sc&&e.sc!=="Nacional";
+  return `<g class="no" data-i="${e.i}" tabindex="0" role="button" aria-label="${esc((j+1)+". "+e.n+", saliência "+fmt(e.s,2))}"><circle class="h" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="24" stroke="${c}"${intl?' stroke-dasharray="3 3" style="opacity:1"':""}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18.5" fill="${c}"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${j+1}</text></g>`}).join("");
+ $("orbita").innerHTML=rings.map(v=>`<circle class="rg" cx="${CX}" cy="${CY}" r="${rad(v).toFixed(1)}"/><text class="rl" x="${CX+6}" y="${(CY-rad(v)-6).toFixed(1)}">${fmt(v,2)}</text>`).join("")+`<circle cx="${CX}" cy="${CY}" r="5" fill="#FF7A59"/>`+nodes;
+}
+$("sal").innerHTML=EO.map((e,j)=>`<button class="sb" type="button" role="listitem" data-i="${e.i}"><span class="n" style="background:${tcol(e.ty)}">${j+1}</span><span class="nm" title="${esc(e.n)}">${esc(e.n)}</span><span class="tr"><i style="width:${(e.s*100).toFixed(0)}%;background:${tcol(e.ty)}"></i></span><span class="v">${esc(fmt(e.s,2))}</span></button>`).join("");
+$("salleg").innerHTML=Object.keys(TCOL).filter(t=>D.E.some(e=>e.ty===t)).map(t=>`<span><i style="background:${TCOL[t]}"></i>${esc(t)}</span>`).join("")+(D.E.some(e=>e.sc&&e.sc!=="Nacional")?`<span><i class="tr"></i>Alcance internacional</span>`:"");
+const showEnt=i=>{const e=D.E[i];
+ document.querySelectorAll(".sb").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
+ document.querySelectorAll("#orbita .no").forEach(n=>{n.classList.toggle("sel",+n.dataset.i===i);n.classList.toggle("dim",+n.dataset.i!==i)});
  $("salp").innerHTML=`<div class="k">${esc(e.ty)} · ${esc(e.sc)} · ${esc(CORES[e.k])}</div><h3>${esc(e.n)}</h3>${e.f?`<p class="muted" style="margin-bottom:6px">${esc(e.f)}</p>`:""}<p>${esc(e.ro)}</p>`};
 $("sal").addEventListener("click",e=>{const b=e.target.closest(".sb");if(b)showEnt(+b.dataset.i)});
-$("cores").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=+b.dataset.k;
- document.querySelectorAll("#cores .chip").forEach(c=>c.setAttribute("aria-pressed",c===b?"true":"false"));
- document.querySelectorAll(".sb").forEach(s=>s.classList.toggle("dim",k>=0&&+s.dataset.k!==k));
- if(k>=0)$("salp").innerHTML=`<div class="k">Núcleo</div><h3>${esc(CORES[k])}</h3><p>${esc(D.E.filter(x=>x.k===k).map(x=>x.n).join(", "))}.</p>`});
+$("orbita").addEventListener("click",e=>{const n=e.target.closest(".no");if(n)showEnt(+n.dataset.i)});
+$("orbita").addEventListener("keydown",e=>{const n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showEnt(+n.dataset.i)}});
 
 const lg=[["Investigativa","O que se sabe?","1 pergunta"],["Especulativa","E se?","27 perguntas"],["Produtiva","E agora?","1 pergunta"],["Interpretiva","O que isso significa?","1 pergunta"],["Subjetiva","O que não está sendo dito?","1 pergunta"]];
 $("lg").innerHTML=lg.map(([t,q,n])=>`<div class="c ${t==="Especulativa"?"iri":""}"><div class="k">${esc(t)}</div><p style="color:var(--t1);font-size:18px">${esc(q)}</p><p class="muted" style="margin-top:8px">${esc(n)}</p></div>`).join("");
@@ -106,7 +117,7 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 /* ---------- rodapé e contador ---------- */
 const S=[...document.querySelectorAll("section")],N=S.length,pad=n=>String(n).padStart(2,"0");
 const ctx=new Set(["blocos","snapshot","tensoes","saliencia","lentes","rodada-t2","destaque","mapa","apendice","apx-t1","apx-t2","apx-t3","apx-t5"]);
-const csl=new Set(["conselho","protocolo","resultado","especificidades"]);
+const csl=new Set(["conselho-modelo","conselho","protocolo","resultado","especificidades"]);
 S.forEach((s,i)=>{const f=document.createElement("div");f.className="foot";
  const src=ctx.has(s.id)?"Contexto Polis “Governança de IA no Brasil como estratégia de nação”, v1, capturado em 14/12/2026":csl.has(s.id)?"Cenário GOV-BR-001 e mundo “Brasil fictício”, repositório ab-hrai-go-platform":"";
  f.innerHTML=`<span class="m"><i></i>HRAI-GO</span><span class="src">${esc(src)}</span><span>${pad(i+1)} / ${pad(N)}</span>`;s.appendChild(f)});
@@ -134,6 +145,7 @@ if(canAnim){
    M.animate(parts(s),{opacity:[0,1],y:[18,0]},{duration:.7,ease:EASE,delay:M.stagger(.08)});
    s.querySelectorAll("[data-n]").forEach(countUp);
    if(s.id==="saliencia")M.animate([...s.querySelectorAll(".sb .tr i")],{scaleX:[0,1]},{duration:.9,ease:EASE,delay:M.stagger(.04,{startDelay:.3})});
+   if(s.id==="saliencia")M.animate([...s.querySelectorAll("#orbita .no")],{opacity:[0,1]},{duration:.5,delay:M.stagger(.05,{startDelay:.2})});
    if(s.id==="tensoes")M.animate([...s.querySelectorAll(".tn")],{opacity:[0,1],x:[-12,0]},{duration:.5,ease:EASE,delay:M.stagger(.05,{startDelay:.2})});
    if(s.id==="ciclo")M.animate([...s.querySelectorAll(".nd")],{opacity:[0,1]},{duration:.5,delay:M.stagger(.12,{startDelay:.2})});
    if(s.id==="mapa"||s.id==="rodada-t2")M.animate([...s.querySelectorAll(".row")],{opacity:[0,1],x:[24,0]},{duration:.55,ease:EASE,delay:M.stagger(.1,{startDelay:.25})});
@@ -152,6 +164,33 @@ if(canAnim){
 const STC={regulators:"#E8A33D",publicOperators:"#F5D49A",business:"#FF7A59",research:"#A78BFA",civilSociety:"#38C2B4",workers:"#5FA8FF",affectedGroups:"#FF6FAE",infrastructure:"#9DACBF"};
 const PVC={anthropic:"#D97757",openai:"#EAF0F7",xai:"#7C8BA1",gemini:"#4C8DF6"};
 const PVN={anthropic:"Anthropic",openai:"OpenAI",xai:"xAI",gemini:"Google"};
+const PVK=["anthropic","gemini","openai","xai"];
+/* conselho a partir da ontologia instanciada (ontologies/scse/conselho/GOV-BR-001.ttl) e da execução de 14/12 */
+if(CO&&CO.onto&&$("cm")){
+ const O=CO.onto.n,G=CO.gov||{},calls=CO.calls||[],ok=calls.filter(c=>c[8]).length,crit=Object.values(CO.counts.crit||{}).reduce((x,y)=>x+y,0);
+ const mins=Math.round((Date.parse(CO.run.end)-Date.parse(CO.run.start))/60000),tok=calls.reduce((x,c)=>x+c[5]+c[6],0);
+ const sq=(n,c)=>Array.from({length:n},()=>`<i style="background:${c}"></i>`).join("");
+ const card=(k,n,h,body,ft,cls)=>`<div class="c ${cls||""}"><div class="k">${k}</div><div class="num">${n}</div><h3>${h}</h3>${body}<div class="ft">${ft}</div></div>`;
+ $("cmtag").textContent="Execução real · "+new Date(CO.run.start).toLocaleDateString("pt-BR",{timeZone:"UTC"});
+ $("cm").innerHTML=[
+  card("01 · Cenário",fmt(O.ScenarioDefinition),"cenário instanciado: GOV-BR-001",
+   `<div class="sq" aria-label="${O.PolicyTension} tensões, ${O.CoverageGap} lacunas, ${O.ScenarioBranch} ramos">${sq(O.PolicyTension,"#E8A33D")}${sq(O.CoverageGap,"#FF7A59")}${sq(O.ScenarioBranch,"#A78BFA")}</div><ul><li>${O.PolicyTension} tensões-semente (scse:PolicyTension)</li><li>${O.CoverageGap} lacunas de cobertura</li><li>${O.ScenarioBranch} ramos de cenário para a R6</li></ul>`,
+   "scse:ScenarioDefinition · GOV-BR-001"),
+  card("02 · Congelar","1","snapshot imutável do mundo e do modelo",
+   `<ul><li>modelo ${esc(G.modelId||"")} v${esc(G.modelVersion||"")}</li><li>contexto ${esc(G.contextId||"")}</li><li>taxonomia ${esc(G.taxonomyId||"")} v${esc(G.taxonomyVersion||"")}</li><li>${G.blindFirstRound?"R1 às cegas: o modelo fica oculto":"R1 com o modelo à vista"}</li><li>contexto curado em ${CO.ctx.length} versões, por código</li></ul>`,
+   "sha256 "+esc((CO.snap||"").slice(0,12))+"…"),
+  card("03 · Conselho",fmt(O.CouncilSeat),"assentos em "+O.StakeholderStratum+" estratos",
+   `<div class="ml">${D.S.map(s=>`<div><i style="background:${STC[s.id]||"#888"}"></i>${esc(s.l)}<span>${s.n}</span></div>`).join("")}</div>`,
+   "scse:ShadowCouncil · scse:CouncilSeat"),
+  card("04 · Modelos",fmt(CO.mdl.length),"modelos de "+new Set(CO.mdl.map(m=>m.pv)).size+" provedores, com o custo de cada um",
+   `<div class="ml">${CO.mdl.map(m=>`<div><i style="background:${PVC[m.pv]||"#888"}"></i>${esc(m.m)}<span>US$ ${fmt(m.cost,2)}</span></div>`).join("")}</div>`,
+   "via OpenRouter · cinco assentos por provedor"),
+  card("05 · Execução",fmt(calls.length),"chamadas reais · "+(calls.length-ok)+" falhas",
+   `<ul><li>${CO.rt.length} rodadas e a auditoria do crítico</li><li>${fmt(CO.ev.length)} eventos na sala</li><li>${fmt(crit)} revisões do crítico</li><li>${CO.counts.prop} propostas de mudança</li><li>${fmt(tok/1e6,2)} milhões de tokens</li></ul>`,
+   "US$ "+fmt(CO.run.cost,2)+" de teto US$ "+fmt(CO.run.cap,0)+" · "+mins+" min","civ")
+ ].join("");
+ $("saltag").textContent=calls.length+" chamadas reais · US$ "+fmt(CO.run.cost,2);
+}
 const stratum=id=>D.S.find(s=>s.id===id)||{};
 $("strata").innerHTML=D.S.map(s=>`<button class="chip" type="button" data-s="${esc(s.id)}" aria-pressed="false"><i style="background:${STC[s.id]||"#888"}"></i>${esc(s.l)} · ${s.n}</button>`).join("");
 let selectSeat=()=>{};
@@ -224,7 +263,16 @@ function buildRoom(){
  const glow=new Array(N).fill(0),fg=new Array(N).fill(0),lg=[0,0,0];let cg=0;
  const RED=new T.Color(0xFF3B2F),pedCol=seats.map(s=>s.ped.material.emissive.clone());
  const dur=k=>k==="k"?.12:(k==="f"?.22:(k==="a"?.2:.32));
- let ei=-1,rk=-1,st=0,gap=.6,cur=0,paused=false;
+ /* relógio da execução: as chamadas HTTP reais (início, fim, tokens, custo) ditam o ritmo; cada ação aparece quando
+    a chamada do seu assento volta (campo 8 de CO.ev, gerado por scripts/build_apresentacao_conselho.py) */
+ const CALLS=(window.CO&&window.CO.calls)||[],RT=(window.CO&&window.CO.rt)||[],T0=window.CO?Date.parse(window.CO.run.start):0;
+ const TEND=CALLS.reduce((m,c)=>Math.max(m,c[1]),0),ORD=CALLS.map((_,i)=>i).sort((x,y)=>CALLS[x][1]-CALLS[y][1]);
+ const EVT=EV.map((e,i)=>[e,i]).sort((x,y)=>(x[0][7]||0)-(y[0][7]||0)||x[1]-y[1]).map(x=>x[0]);
+ const MX={tin:Math.max(1,...CALLS.map(c=>c[5])),tout:Math.max(1,...CALLS.map(c=>c[6])),lat:Math.max(1,...CALLS.map(c=>c[1]-c[0])),cost:Math.max(1e-6,...CALLS.map(c=>c[7]))};
+ const SPEEDS=[15,30,60,120];let spi=1;
+ let clk=0,ei=0,oi=0,rk=-1,cur=0,paused=false,shotT=0,queue=[],done=0,cost=0,tok=0,ended=false,endT=0,pvF=-1;
+ const phaseAt=t=>{if(RT.length&&t>=RT[RT.length-1][1])return RT.length;for(let k=RT.length-1;k>=0;k--)if(t>=RT[k][0])return k;return 0};
+ const PHN=k=>k<RR.length?RR[k][0]+" · "+RR[k][1].split(":")[0]:"Auditoria · o crítico confere a fundamentação dos achados";
  const hud=(e,i)=>{$("rnd").textContent=RR[e[0]][0]+" · "+RR[e[0]][1].split(":")[0]+" · "+KN[e[1]]+" · evento "+(i+1)+" de "+EV.length;$("evt").textContent=e[5]||""};
  const fire=e=>{const [r,k,a,b0,l]=e;
   if(k==="f"){beams.forEach(B=>B.think=false);if(a>=0)fg[a]=1;return}
@@ -232,10 +280,55 @@ function buildRoom(){
   const color=KC[k]||(l>=0?LC[l]:(a>=0?sc(a):"#F0B556"));
   cur=1-cur;const B=beams[cur];aim(B,ptOf(a),ptOf(b),color);B.think=true;beams[1-cur].think=false;
   [a,b].forEach(x=>{if(x>=0)glow[x]=1;else if(x===-1)cg=1;else if(x<=-10)lg[-10-x]=1});if(l>=0)lg[l]=1};
- const nextShot=()=>{if(!EV.length)return;ei++;
-  if(ei>=EV.length){ei=-1;rk=-1;st=0;gap=2.4;beams.forEach(B=>B.think=false);$("rnd").textContent="Fim da execução · "+EV.length+" eventos · recomeçando";$("evt").textContent="";return}
-  const e=EV[ei];if(e[0]!==rk){rk=e[0];ei--;st=0;gap=sendRound(rk);return}
-  rk=e[0];st=0;gap=dur(e[1]);fire(e);hud(e,ei)};
+ const stats=()=>{$("hT").textContent=new Date(T0+clk*1000).toISOString().slice(11,19);$("hN").innerHTML=done+"<small>/"+CALLS.length+"</small>";
+  $("hC").textContent="US$ "+cost.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});$("hK").textContent=Math.round(tok/1000).toLocaleString("pt-BR")+" mil"};
+ const bar=(l,v,m,txt,c)=>`<div class="cb"><span>${l}</span><span class="tr"><i style="width:${Math.max(3,Math.min(100,v/m*100)).toFixed(0)}%;background:${c}"></i></span><b>${txt}</b></div>`;
+ const callCard=i=>{const c=CALLS[i];if(!c)return;const pv=PVK[c[2]]||"",t=c[3]>=0?D.seats[c[3]]:null,s=t?stratum(t.st):null;
+  const acts=EV.filter(e=>e[7]===c[1]&&(c[3]>=0?(e[2]===c[3]||(e[1]==="b"&&e[3]===c[3])):e[1]==="k")).slice(0,3);
+  $("callp").innerHTML=`<div class="k" style="color:${t?STC[t.st]:"var(--t2)"}">${esc(PHN(c[4]))}</div><h3>${t?esc(s.l)+" · assento "+esc(t.id.split("-").pop()):"Crítico independente"}</h3>
+   <p class="muted" style="margin-bottom:8px"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${PVC[pv]||"#888"};margin-right:6px"></i>${esc(c[9])} · ${esc(PVN[pv]||pv)}</p>
+   ${bar("Leu",c[5],MX.tin,fmt(c[5])+" tok","#A78BFA")}${bar("Escreveu",c[6],MX.tout,fmt(c[6])+" tok","#38C2B4")}${bar("Levou",c[1]-c[0],MX.lat,fmt(c[1]-c[0],0)+" s","#E8A33D")}${bar("Custou",c[7],MX.cost,"US$ "+c[7].toFixed(3).replace(".",","),"#FF7A59")}
+   ${acts.length?`<ul>${acts.map(e=>`<li>${esc(e[5])}</li>`).join("")}</ul>`:""}`};
+ const reset=()=>{clk=0;ei=0;oi=0;rk=-1;queue=[];done=0;cost=0;tok=0;ended=false;endT=0;shotT=0;beams.forEach(B=>B.think=false);stats()};
+ const settle=()=>{while(oi<ORD.length&&CALLS[ORD[oi]][1]<=clk){const c=CALLS[ORD[oi]];done++;cost+=c[7];tok+=c[5]+c[6];if(c[3]>=0)glow[c[3]]=Math.max(glow[c[3]],.9);callCard(ORD[oi]);oi++}};
+ const advance=dt=>{
+  if(ended){endT+=dt;if(endT>8)reset();return}
+  clk=Math.min(TEND,clk+dt*SPEEDS[spi]);
+  const ph=phaseAt(clk);
+  if(ph!==rk){if(ph>0&&ph<RR.length)sendRound(ph);rk=ph;$("rnd").textContent=PHN(ph);if(ph>=RR.length)$("evt").textContent="As sete rodadas terminaram. O crítico, um modelo de outro provedor, confere se cada achado se apoia nas fontes."}
+  settle();
+  while(ei<EVT.length&&(EVT[ei][7]||0)<=clk){queue.push(EVT[ei]);ei++}
+  shotT-=dt;if(queue.length&&shotT<=0){if(queue.length>12)queue.splice(0,queue.length-12);const e=queue.shift();fire(e);$("evt").textContent=e[5]||"";shotT=.18}
+  if(clk>=TEND&&!queue.length&&ei>=EVT.length){ended=true;endT=0;beams.forEach(B=>B.think=false);$("rnd").textContent="Fim da execução · "+CALLS.length+" chamadas · "+EV.length+" eventos · recomeça em instantes"}
+  stats()};
+ const toEnd=()=>{clk=TEND;settle();ei=EVT.length;queue=[];rk=RR.length;ended=true;endT=-30;beams.forEach(B=>B.think=false);stats();
+  $("rnd").textContent="Fim da execução · "+CALLS.length+" chamadas · "+EV.length+" eventos";$("evt").textContent="Custo e tokens finais da execução de 14/12/2026."};
+ /* feixes finos: uma chamada em curso por assento (e o crítico) */
+ const live=seats.map(s=>{const m=new T.Mesh(new T.CylinderGeometry(.016,.016,1,6,1,true),new T.MeshBasicMaterial(add("#F0B556")));m.visible=false;scene.add(m);
+  const p=new T.Mesh(pg,new T.MeshBasicMaterial(add("#FFFFFF")));p.scale.setScalar(.7);p.visible=false;scene.add(p);return {m,p}});
+ const liveC={m:new T.Mesh(new T.CylinderGeometry(.016,.016,1,6,1,true),new T.MeshBasicMaterial(add("#EAF0F7"))),p:new T.Mesh(pg,new T.MeshBasicMaterial(add("#FFFFFF")))};
+ liveC.m.visible=liveC.p.visible=false;scene.add(liveC.m);scene.add(liveC.p);
+ const lbls=$("lbls"),lbEl=new Map(),tmpV=new T.Vector3();
+ const liveStep=now=>{const on=new Map();let critOn=null;
+  for(const c of CALLS){if(c[0]>clk)break;if(c[1]>clk&&!ended){if(c[3]>=0)on.set(c[3],c);else critOn=c}}
+  const put=(L,from,to,c,f)=>{const d=new T.Vector3().subVectors(to,from),len=d.length();L.m.position.copy(from).addScaledVector(d,.5);L.m.scale.set(1,len,1);L.m.quaternion.setFromUnitVectors(UP,d.normalize());
+   L.m.material.color.set(col(PVC[PVK[c[2]]]||"#F0B556"));L.m.material.opacity=.55;L.m.visible=true;L.p.visible=true;L.p.material.opacity=.95;L.p.position.lerpVectors(from,to,f)};
+  live.forEach((L,k)=>{const c=on.get(k);const dim=pvF>=0&&c&&c[2]!==pvF;if(!c||dim){L.m.visible=L.p.visible=false;return}put(L,seats[k].top,C,c,((now/900)+k*.13)%1)});
+  if(critOn)put(liveC,critPos,C,critOn,(now/700)%1);else liveC.m.visible=liveC.p.visible=false;
+  /* rótulos: quem está com chamada em curso, e o assento escolhido */
+  const want=new Set([...on.keys()].filter(k=>pvF<0||on.get(k)[2]===pvF));if(selected>=0)want.add(selected);
+  const w=host.clientWidth,h=host.clientHeight;
+  lbEl.forEach((el,k)=>{if(!want.has(k)){el.remove();lbEl.delete(k)}});
+  want.forEach(k=>{let el=lbEl.get(k);const t=D.seats[k];
+   if(!el){el=document.createElement("div");el.className="lb";lbls.appendChild(el);lbEl.set(k,el)}
+   const c=on.get(k),n=CALLS.filter(x=>x[3]===k&&x[1]<=clk).length;
+   el.innerHTML=`${esc(stratum(t.st).l)}<small>${c?esc(c[9])+" · ":""}${n} chamada${n===1?"":"s"}</small>`;el.classList.toggle("sel",k===selected);
+   tmpV.copy(seats[k].top).setY(seats[k].top.y+.55).project(cam);el.style.left=((tmpV.x+1)/2*w).toFixed(0)+"px";el.style.top=((1-tmpV.y)/2*h).toFixed(0)+"px";el.style.display=tmpV.z<1?"":"none"})};
+ /* provedores: destacar os assentos de um provedor */
+ const pvBox=$("pvf");
+ if(pvBox){pvBox.innerHTML=`<button type="button" data-p="-1" aria-pressed="true">Todos</button>`+PVK.map((p,k)=>{const n=CALLS.filter(c=>c[2]===k),cst=n.reduce((x,c)=>x+c[7],0);return `<button type="button" data-p="${k}" aria-pressed="false"><i style="background:${PVC[p]}"></i>${PVN[p]}<small>US$ ${fmt(cst,2)}</small></button>`}).join("");
+  pvBox.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pvF=+b.dataset.p;pvBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+   seats.forEach((s,k)=>{const off=pvF>=0&&D.seats[k].pv!==PVK[pvF];[s.ped,s.head].forEach(o=>{o.material.transparent=true;o.material.opacity=off?.18:1})});if(!run)draw()})}
  /* envio entre rodadas: os assentos devolvem a rodada ao motor (ida) e o motor manda o contexto a quem fala na próxima (volta) */
  const FAN_IN=1.1,FAN_OUT=1.5,TO=(window.CO&&window.CO.to)||[],CX=(window.CO&&window.CO.ctx)||[];
  const fan=seats.map(()=>{const m=new T.Mesh(new T.CylinderGeometry(.022,.022,1,8,1,true),new T.MeshBasicMaterial(add("#F0B556")));
@@ -279,13 +372,18 @@ function buildRoom(){
    else{B.m.visible=false;$("rnd").textContent=label(playing);$("evt").textContent="Nenhum assento respondeu nesta rodada."}
    fan.forEach((F,k)=>{F.p.visible=false;F.m.visible=(TO[rk]||everyone).includes(k);if(F.m.visible){fanAim(k,"#F0B556");F.m.material.opacity=.22}});
    $("evt").textContent=sendText(rk)+" "+$("evt").textContent;
+   clk=RT[rk]?RT[rk][1]:TEND;oi=0;done=0;cost=0;tok=0;settle();stats();
    hl(playing);$("play").textContent="Próxima rodada";draw()});
- else{$("play").textContent="Pausar";$("play").addEventListener("click",()=>{paused=!paused;$("play").textContent=paused?"Retomar":"Pausar";if(!paused)start()})}
+ if(RM){$("spd").style.display="none";$("fim").style.display="none"}
+ else{$("play").textContent="Pausar";$("play").addEventListener("click",()=>{if(ended){reset();paused=false}else paused=!paused;$("play").textContent=paused?"Retomar":"Pausar";if(!paused)start()});
+  $("spd").addEventListener("click",()=>{spi=(spi+1)%SPEEDS.length;$("spd").textContent=SPEEDS[spi]+"×"});
+  $("fim").addEventListener("click",()=>{toEnd();liveStep(performance.now());draw()})}
  const tick=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
   if(auto&&!drag){az+=dt*.06;place()}
   core.rotation.y+=dt*.4;coreW.rotation.y-=dt*.25;core.rotation.x+=dt*.15;
   seats.forEach((s,k)=>{if(k===selected){s.head.position.y=(D.seats[k].t==="deep"?1.15:.85)+.3+Math.sin(now/300)*.05}});
-  if(!paused){st+=dt;if(st>=gap)nextShot();fanStep(dt)}
+  if(!paused){advance(dt);fanStep(dt)}
+  liveStep(now);
   hl(rk);crit.rotation.y+=dt*.8;
   beams.forEach(B=>{B.on=B.think?Math.min(1,B.on+dt*6):B.on*Math.pow(.02,dt);B.m.material.opacity=.7*B.on;B.k.material.opacity=.9*B.on;if(B.on<.01&&!B.think)B.m.visible=false;
    B.ps.forEach((q,k)=>{const f=((now/350)+k/3)%1;q.position.lerpVectors(B.a,B.b,f);q.material.opacity=B.think?.95*B.on:0;q.visible=B.on>.01})});

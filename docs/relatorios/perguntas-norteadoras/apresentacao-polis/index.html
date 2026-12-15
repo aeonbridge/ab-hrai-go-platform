@@ -125,7 +125,23 @@ ul.b li::marker{color:var(--br)}
 .tn .dsc{grid-column:2/-1;font-size:14px;color:var(--t2);display:none}
 .tn[aria-expanded=true] .dsc{display:block}
 .bars{display:flex;flex-direction:column;gap:5px}
-.sb{display:grid;grid-template-columns:minmax(110px,210px) minmax(0,1fr) 40px;gap:10px;align-items:center;font:inherit;color:var(--t2);background:none;border:0;padding:3px 4px;border-radius:8px;cursor:pointer;text-align:left;min-height:30px}
+.orb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+#orbita{width:100%;max-height:min(70vh,660px);display:block;overflow:visible}
+#orbita .rg{fill:none;stroke:#2A3B5A;stroke-width:1;stroke-dasharray:2 5}
+#orbita .rl{font:500 12px var(--mono);fill:var(--t3)}
+#orbita .no{cursor:pointer}
+#orbita .no circle.h{fill:none;stroke-width:1;opacity:.35}
+#orbita .no text{font:600 14px var(--mono);fill:#08101C;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#orbita .no.sel circle.h{opacity:1;stroke-width:2}
+#orbita .no.dim{opacity:.5}
+#orbita .no:focus{outline:none}#orbita .no:focus-visible circle.h{opacity:1;stroke-width:2.5}
+.orbl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sb .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 11.5px/1 var(--mono);color:#08101C}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t3)}
+.leg span{display:inline-flex;align-items:center;gap:7px}.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.leg i.tr{background:none;border:1.5px dashed var(--t3)}
+#salp{padding:12px 16px}#salp h3{font-size:17px;margin:2px 0 4px}#salp p{font-size:14px}
+.sb{display:grid;grid-template-columns:24px minmax(110px,1fr) minmax(60px,180px) 40px;gap:10px;align-items:center;font:inherit;color:var(--t2);background:none;border:0;padding:3px 4px;border-radius:8px;cursor:pointer;text-align:left;min-height:30px}
 .sb:hover,.sb.sel{background:var(--sf)}
 .sb .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sb .tr{height:14px;border-radius:7px;background:var(--sb);overflow:hidden}
@@ -136,6 +152,42 @@ ul.b li::marker{color:var(--br)}
 .chip{display:inline-flex;align-items:center;gap:8px;font:500 13.5px/1.2 var(--sans);color:var(--t2);background:var(--sf);border:1px solid var(--mu);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:38px}
 .chip i{width:10px;height:10px;border-radius:50%;flex:none}
 .chip[aria-pressed=true]{color:var(--t1);border-color:var(--br);background:var(--obg)}
+.ld{max-width:1240px!important;margin-inline:auto!important}
+#conselho .room{height:clamp(380px,57vh,600px)}#conselho .stage{min-height:0;height:100%}#conselho .side{overflow:auto;scrollbar-width:thin;padding-right:4px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hd h2{width:auto;flex:1 1 560px}
+.hd .tag{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:8px}
+code{font:500 .86em var(--mono);color:var(--ofg)}
+.pc .c{display:flex;flex-direction:column;gap:10px;min-height:clamp(300px,44vh,420px)}
+.pc .c .num{font-size:clamp(44px,4.6vw,68px)}
+.pc .c h3{font-size:17px;margin:0;color:var(--t1);font-weight:600;line-height:1.3}
+.pc .ft{margin-top:auto;font:400 13px/1.4 var(--mono);color:var(--t3)}
+.pc ul{margin:0;padding-left:18px;font-size:14px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
+.pc ul li::marker{color:var(--cb)}
+.sq{display:flex;flex-wrap:wrap;gap:6px}.sq i{width:18px;height:18px;border-radius:5px;display:block}
+.pc .chip{font-size:12px;padding:5px 9px;min-height:0;cursor:default}
+.ml{display:flex;flex-direction:column;gap:5px;font:500 12.5px/1.25 var(--mono);color:var(--t1)}
+.ml div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}.ml i{width:9px;height:9px;border-radius:50%}.ml span{color:var(--t3)}
+.stage-top{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;z-index:3;pointer-events:none}
+.stage-top>*{pointer-events:auto}
+.pv,.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.pv button{font:500 12px/1 var(--mono);color:var(--t2);background:rgba(12,21,37,.88);border:1px solid var(--mu);border-radius:8px;padding:8px 9px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;min-height:36px}
+.pv button i{width:9px;height:9px;border-radius:50%}.pv button small{color:var(--t3);font-size:11.5px}
+.pv button[aria-pressed=true]{color:var(--t1);border-color:var(--cb);background:var(--cbg)}
+.btn.sm{font:500 12.5px/1 var(--mono);padding:9px 12px;min-height:36px;border-radius:8px;border-color:var(--mu)}
+.hud{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.hud div{border:1px solid var(--mu);background:rgba(7,12,22,.85);border-radius:10px;padding:7px 12px;min-width:116px}
+.hud span{display:block;font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.hud b{font:500 20px/1.25 var(--mono);color:var(--t1);font-variant-numeric:tabular-nums}.hud b small{font-size:13px;color:var(--t3)}
+.lbls{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lb{position:absolute;transform:translate(-50%,-100%);background:rgba(7,12,22,.86);border:1px solid var(--mu);border-radius:7px;padding:4px 8px;font:500 11.5px/1.25 var(--sans);color:var(--t1);white-space:nowrap;text-align:center}
+.lb small{display:block;font:400 10.5px/1.2 var(--mono);color:var(--t3)}
+.lb.sel{border-color:var(--cb)}
+.callp h3{font-size:18px;margin:2px 0 6px}
+.cb{display:grid;grid-template-columns:96px minmax(0,1fr) 72px;gap:8px;align-items:center;font:500 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:4px 0}
+.cb .tr{height:9px;border-radius:5px;background:var(--sb);overflow:hidden}.cb .tr i{display:block;height:100%;border-radius:5px}
+.cb b{text-align:right;font-weight:500;color:var(--t1);text-transform:none;letter-spacing:0}
+.callp ul{margin:8px 0 0;padding-left:16px;font-size:13.5px;color:var(--t2);display:flex;flex-direction:column;gap:4px}
 .room{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .stage{position:relative;min-height:clamp(320px,56vh,600px);border:1px solid var(--mu);border-radius:20px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,#0f1b30,#070C16 75%);touch-action:pan-y;cursor:grab}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -169,7 +221,7 @@ dialog p{font-size:16px;margin-bottom:14px}
 dialog .dq{color:var(--t1);font-size:17px}
 dialog .k{font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ifg);margin-bottom:6px}
 dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--mu);background:var(--sb);color:var(--t1);font:400 24px/1 var(--sans);cursor:pointer}
-@media (max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}.room{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.sb{grid-template-columns:minmax(90px,140px) minmax(0,1fr) 36px}}
+@media (max-width:900px){#conselho .room{height:auto}#conselho .stage{min-height:340px}#conselho .side{overflow:visible}.pc .c{min-height:0}.hud div{min-width:0;flex:1}.cb{grid-template-columns:80px minmax(0,1fr) 64px}.orb{grid-template-columns:minmax(0,1fr)}#orbita{max-height:46vh}.tl{grid-template-columns:minmax(0,1fr)}.room{grid-template-columns:minmax(0,1fr)}.stage{min-height:340px}.sb{grid-template-columns:24px minmax(90px,1fr) minmax(40px,90px) 36px}}
 @media print{.stage-bar{display:none}[style*="opacity"]{opacity:1!important;transform:none!important}section *{opacity:1!important}dialog{display:none}}
 </style>
 </head>
@@ -315,13 +367,14 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
 
 <section id="saliencia">
  <div class="eb">Bloco B3 · mapa de saliência</div>
- <h2>Dezessete entidades, e o peso está nos reguladores e no planejamento</h2>
- <div class="split sal">
-  <div class="bars" id="sal" role="list"></div>
-  <div class="rows">
-   <div class="chips" id="cores" role="group" aria-label="Filtrar por núcleo"></div>
-   <div class="c" id="salp" aria-live="polite"><div class="k">Entidade</div><p>Toque numa barra para ver o papel da entidade no contexto.</p></div>
-   <p class="muted">Pontuação de saliência de 0 a 1 dada pelo Polis. As quatro pessoas do contexto aparecem só pelo cargo, como o contexto as descreve; não conferi os cargos.</p>
+ <h2>Quem tem poder de agenda no contexto</h2>
+ <p class="lead">Saliência de 0 a 1, dada pelo Polis; mais perto do centro, mais saliente. Anel tracejado: alcance internacional.</p>
+ <div class="orb">
+  <svg id="orbita" viewBox="0 0 640 640" role="img" aria-label="Órbita de saliência: cada entidade numerada fica mais perto do centro quanto maior a saliência"></svg>
+  <div class="orbl">
+   <div class="bars" id="sal" role="list"></div>
+   <div class="leg" id="salleg"></div>
+   <div class="c" id="salp" aria-live="polite"><p class="muted">Toque num número ou numa linha para ver o papel da entidade. As quatro pessoas aparecem só pelo cargo, como o contexto as descreve; não conferi os cargos.</p></div>
   </div>
  </div>
 </section>
@@ -357,20 +410,33 @@ dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-ra
  <p class="lead">Na QN2, o Polis troca “não deveria” por “não assim”: avaliação escalonada por porte, setor e risco, com auditoria amostral.</p>
 </section>
 
+<section id="conselho-modelo">
+ <div class="eb">Conselho sintético do HRAI-GO · da ontologia à execução</div>
+ <div class="hd"><h2>Um conselho instanciado na ontologia revisa o modelo de governança</h2><span class="tag civ" id="cmtag"></span></div>
+ <p class="lead ld">Cenário, estratos, assentos, tensões, lacunas e ramos são indivíduos OWL em <code>ontologies/scse/conselho/GOV-BR-001.ttl</code>. A execução de 14/12 carrega esse conselho, congela o contexto e grava cada chamada.</p>
+ <div class="g g5 pc" id="cm"></div>
+</section>
+
 <section id="conselho">
- <div class="eb">Conselho sintético do HRAI-GO · cenário GOV-BR-001</div>
- <h2>Vinte assentos em oito estratos revisam o modelo de governança</h2>
+ <div class="eb">Conselho · a sala</div>
+ <div class="hd"><h2>A sala: sete rodadas no ritmo em que aconteceram</h2><span class="tag civ" id="saltag"></span></div>
+ <p class="lead ld">Feixe fino: chamada em curso. Anel no chão: provedor. Relógio real, acelerado. Arraste para girar; toque num assento.</p>
  <div class="room">
   <div class="stage" id="sala" tabindex="0" aria-label="Sala 3D do conselho. Arraste para girar; toque num assento para ver a carta dele.">
    <div class="stage-msg" id="salamsg">Carregando a sala 3D…</div>
-   <div class="stage-bar"><button class="btn" id="play" type="button">Percorrer as rodadas</button><span class="rnd" id="rnd"></span><span class="evt" id="evt"></span></div>
+   <div class="stage-top"><div class="pv" id="pvf" role="group" aria-label="Destacar um provedor"></div><div class="ctl"><button class="btn sm" id="play" type="button">Pausar</button><button class="btn sm" id="spd" type="button" aria-label="Velocidade">30×</button><button class="btn sm" id="fim" type="button">Fim</button></div></div>
+   <div class="lbls" id="lbls" aria-hidden="true"></div>
+   <div class="stage-bar"><span class="rnd" id="rnd"></span><span class="evt" id="evt"></span>
+    <div class="hud" aria-live="off"><div><span>Hora real (UTC)</span><b id="hT">–</b></div><div><span>Chamadas</span><b id="hN">–</b></div><div><span>Custo real</span><b id="hC">–</b></div><div><span>Tokens</span><b id="hK">–</b></div></div>
+   </div>
   </div>
   <div class="side">
+   <div class="c callp" id="callp" aria-live="polite"><div class="k">Chamada</div><p class="muted">A última chamada que voltou aparece aqui: quem falou, com que modelo, quanto leu, escreveu e custou.</p></div>
    <div class="chips" id="strata" role="group" aria-label="Estratos do conselho"></div>
    <div class="c" id="seatp" aria-live="polite"><div class="k">Assento</div><p>Toque num assento ou num estrato para ver a carta: posições documentadas, interesses, pontos cegos e conflito de interesse.</p></div>
   </div>
  </div>
- <p class="muted" style="max-width:none">Cada assento é uma perspectiva sintética, não uma pessoa, órgão ou grupo real. Povos indígenas e comunidades tradicionais ficaram fora por falta de fonte documental. Anel no chão: provedor. Cada feixe é um evento registrado na execução; entre as rodadas, os feixes em leque mostram o motor recolhendo a rodada e enviando o contexto da próxima. Vermelho: turno perdido.</p>
+ <p class="muted ld">Assentos são perspectivas sintéticas, não pessoas, órgãos ou grupos reais; povos indígenas e comunidades tradicionais ficaram fora por falta de fonte documental. Horários, tokens e custo vêm do registro HTTP da execução. Vermelho: turno perdido.</p>
 </section>
 
 <section id="protocolo">
