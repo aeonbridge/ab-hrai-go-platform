@@ -43,6 +43,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           python3 scripts/build_inventario.py
+      - name: Publicar a sala do conselho (replay da execução real) em web/conselho
+        run: cp -R docs/relatorios/perguntas-norteadoras/apresentacao-polis web/conselho
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

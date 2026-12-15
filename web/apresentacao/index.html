@@ -423,7 +423,7 @@ function ir(i) {
   }, REDUZ ? 0 : 280);
   pontos.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === i ? "step" : "false"));
   $("#contador").textContent = String(i + 1).padStart(2, "0") + " / " + String(CENAS.length).padStart(2, "0");
-  $("#ant").disabled = i === 0; $("#prox").textContent = i === CENAS.length - 1 ? "Abrir a câmara ao vivo →" : "Próxima →";
+  $("#ant").disabled = i === 0; $("#prox").textContent = i === CENAS.length - 1 ? "Ver o conselho em execução →" : "Próxima →";
   $("#qrBox").classList.toggle("on", !!c.qr); $("#comparar").classList.toggle("on", !!c.comparar);
   if (c.qr && !pessoas.size && !L.participantes().length) setTimeout(() => { if (atual === i && !pessoas.size) simular(10); }, 9000);
   if (tem3D) { for (const [n, g] of Object.entries(camadas)) g.userData.alvo = c.camadas.includes(n) ? 1 : 0; alvoCam = CAMS[c.cam]; }
@@ -432,7 +432,7 @@ function ir(i) {
   if (c.acao === "evento") acaoEvento(); else { $("#evento").classList.remove("on"); }
   try { history.replaceState(null, "", "#cena-" + (i + 1)); } catch (e) {}
 }
-$("#prox").onclick = () => atual === CENAS.length - 1 ? (location.href = "../ao-vivo/?sala=" + encodeURIComponent(L.sala) + "&camada=tudo&telao=1") : ir(atual + 1);
+$("#prox").onclick = () => atual === CENAS.length - 1 ? (location.href = "../conselho/#conselho") /* sala real do GOV-BR-001: replay da execução completa de 14/12/2026, com o relógio real */ : ir(atual + 1);
 $("#ant").onclick = () => ir(atual - 1);
 addEventListener("keydown", e => {
   if ([" ", "Enter"].includes(e.key) && e.target.closest && e.target.closest("#passos")) return; /* o botão do passo trata a tecla */

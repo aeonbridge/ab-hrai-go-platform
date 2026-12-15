@@ -109,3 +109,10 @@ def test_real_landing_has_footer_links_and_powered_by():
         assert alvo in rodape
     assert "Powered by" in rodape
     assert (ROOT / "web/assets/aeonbridge-logo.png").stat().st_size > 1000
+
+
+def test_last_slide_opens_the_real_council_room():
+    deck = (ROOT / "web/apresentacao/index.html").read_text()
+    assert '../conselho/#conselho' in deck and 'telao=1")' not in deck.split("#prox")[-1].split("\n")[0]
+    assert "docs/relatorios/perguntas-norteadoras/apresentacao-polis /app/web/conselho" in (ROOT / "Dockerfile").read_text()
+    assert "web/conselho" in (ROOT / ".github/workflows/pages.yml").read_text()

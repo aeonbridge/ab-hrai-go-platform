@@ -14,7 +14,7 @@ SALA = "teste-" + str(int(time.time()))[-6:]
 
 def chamar(metodo, caminho, corpo=None, token=None):
     req = urllib.request.Request(BASE + caminho, method=metodo, data=json.dumps(corpo).encode() if corpo is not None else None,
-                                 headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + token} if token else {})})
+                                 headers={"User-Agent": "hraigo-smoke/1.0", "Content-Type": "application/json", **({"Authorization": "Bearer " + token} if token else {})})
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
             return r.status, json.loads(r.read() or b"null")
@@ -36,7 +36,7 @@ conferir("identidades diferentes", a["pid"] != b["pid"])
 
 eventos = []
 def ouvir():
-    with urllib.request.urlopen(BASE + "/api/stream?sala=" + SALA, timeout=20) as r:
+    with urllib.request.urlopen(urllib.request.Request(BASE + "/api/stream?sala=" + SALA, headers={"User-Agent": "hraigo-smoke/1.0"}), timeout=20) as r:
         for bruto in r:
             if bruto.startswith(b"data: "):
                 eventos.append(json.loads(bruto[6:]))
@@ -67,13 +67,13 @@ time.sleep(1.5)
 conferir("tempo real entregou as gravações da sala", len(eventos) >= 2, str(eventos))
 conferir("evento traz sala, pid, k, v, ts", bool(eventos) and {"sala", "pid", "k", "v", "ts"} <= set(eventos[0]))
 for p in ("/", "/ao-vivo/", "/apresentacao/", "/inventario/", "/vendor/supabase.js", "/config.js", "/evento.js"):
-    req = urllib.request.Request(BASE + p)
+    req = urllib.request.Request(BASE + p, headers={"User-Agent": "hraigo-smoke/1.0"})
     try:
         ok = urllib.request.urlopen(req, timeout=10).status == 200
     except urllib.error.HTTPError:
         ok = False
     conferir("serve " + p, ok)
-corpo = urllib.request.urlopen(BASE + "/vendor/supabase.js").read().decode()
+corpo = urllib.request.urlopen(urllib.request.Request(BASE + "/vendor/supabase.js", headers={"User-Agent": "hraigo-smoke/1.0"})).read().decode()
 conferir("/vendor/supabase.js é o cliente do contêiner", "hraigo-db" in corpo or "/api/auth/anon" in corpo)
 try:
     urllib.request.urlopen(BASE + "/..%2f..%2fetc/passwd", timeout=5); conferir("path traversal bloqueado", False)
