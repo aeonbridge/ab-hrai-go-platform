@@ -36,6 +36,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ciclo div b{display:block;font:700 14px/1.1 var(--font-display);color:var(--color-text-primary);margin-bottom:3px}
 .ciclo div.on{opacity:1;border-color:var(--color-action-primary-bg);background:rgba(232,163,61,.08)}
 .ciclo div.humano.on{border-color:var(--color-tone-civic-fg);background:rgba(56,194,180,.08)}
+@media (max-height:800px) and (min-width:901px){#texto{padding:24px 28px 22px}#texto h1{font-size:clamp(28px,2.8vw,38px);margin:8px 0 10px}#texto p{font-size:16px;margin-bottom:9px}.valor{margin-top:12px;padding:10px 14px}}
+.oito{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:6px 0 14px}
+.oito span{font-size:14px;line-height:1.3;color:#CBD5E2;border-left:2px solid var(--color-text-link);padding:2px 0 2px 8px}
 .principios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .principios div{border-left:3px solid var(--color-action-primary-bg);padding:4px 0 4px 10px;font-size:14.5px;color:#CBD5E2}
 .principios b{display:block;color:var(--color-text-primary);font-size:15px}
@@ -158,11 +161,14 @@ const CENAS = [
  { ato: "Ato 4 · Iteração contínua", t: "Então o mundo muda.",
    h: `<p>A Sentinela detecta um evento normativo. As regras propagam o impacto pela torre e marcam o que precisa ser relido, sem decidir nada.</p><div class="ciclo" id="ciclo"><div><b>Detectar</b>fonte oficial</div><div><b>Reabrir</b>regras marcam</div><div><b>Reler</b>conselho reavalia</div><div class="humano"><b>Ratificar</b>pessoa decide</div><div><b>Publicar</b>nova versão</div></div>`,
    v: "Conclusões com prazo de validade. Nada muda de status sem revisão humana registrada.", cam: "evento", camadas: ["base", "torre", "grafo", "assentos", "vazias"], acao: "evento" },
+ { ato: "De volta à QN1", t: "O que o Brasil tem de próprio.",
+   h: `<p>O grafo aponta <b>8 especificidades</b>, aprovadas e sujeitas a mudança:</p><div class="oito"><span>Nuvem soberana</span><span>LLMs em português</span><span>Matriz renovável</span><span>Governança: 0,45% do PBIA</span><span>Déficit de 530 mil em TIC</span><span>Dados do SUS</span><span>SIA sobre reguladores</span><span>Responsabilidade pelo CDC</span></div><p>O conselho pesou mais <b>três candidatas</b>, ainda por verificar:</p><div class="fatos"><div><b>17 de 77</b>Controle externo e cultura de contestação</div><div><b>15 de 77</b>gov.br e Pix como infraestrutura pública</div><div><b>14 de 77</b>Desigualdade regional e digital</div></div>`,
+   v: "O conselho escolheu entre 14 traços do cenário; não os descobriu. Falta fonte com ano e comparação com as outras jurisdições.", cam: "torre", camadas: ["base", "torre", "grafo", "assentos"] },
  { ato: "Por que confiar", t: "Feito para resistir a um parecer, não só a uma demo.",
    h: `<div class="principios"><div><b>Proposta ≠ obrigação</b>A força jurídica tem cor e traço próprios.</div><div><b>Sem placar</b>Contagem de agentes não é vontade social.</div><div><b>Humano decide</b>Agente propõe; pessoa ratifica, com nome.</div><div><b>Origem sempre</b>Toda afirmação aponta para a sua fonte.</div></div>`,
    v: "Legitimidade diante de quem regula, de quem é regulado e de quem é afetado.", cam: "longe", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos", "humanos"] },
  { ato: "Próximo passo", t: "Um piloto real, com uma consulta pública real.",
-   h: `<p>Pegar uma consulta já encerrada ligada ao PBIA, como o guia de uso ético de IA do Ministério da Justiça, passar as contribuições pelo pipeline e comparar com a síntese oficial.</p><p>A pergunta do piloto é uma só: <b>a câmara encontra algo relevante que a síntese oficial não encontrou, em menos tempo?</b></p>`,
+   h: `<p>Primeiro, verificar as três candidatas do conselho: fonte real com ano, comparação com as outras jurisdições e decisão registrada.</p><p>Depois, pegar uma consulta já encerrada ligada ao PBIA, como o guia de uso ético de IA do Ministério da Justiça, passar as contribuições pelo pipeline e comparar com a síntese oficial.</p><p>A pergunta do piloto é uma só: <b>a câmara encontra algo relevante que a síntese oficial não encontrou, em menos tempo?</b></p>`,
    v: "Valor medido em uma decisão pública concreta, não em demonstração.", cam: "longe", camadas: ["base", "torre", "grafo", "assentos", "vazias", "cupula", "lacunas", "arcos", "humanos"] }
 ];
 
