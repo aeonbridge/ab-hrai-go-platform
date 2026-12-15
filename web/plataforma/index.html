@@ -214,6 +214,8 @@ footer p+p{margin-top:6px}
   .faq{grid-template-columns:1fr}.prin{grid-template-columns:1fr}
   .cab nav a:not(.bt){display:none}
 }
+/* iPad / toque: alvos de 44 px no mínimo (WCAG 2.5.5) */
+@media (pointer:coarse){.marca,.cta-cab,.cab nav a,.op{min-height:44px;display:inline-flex;align-items:center}.op{display:flex}footer li a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>

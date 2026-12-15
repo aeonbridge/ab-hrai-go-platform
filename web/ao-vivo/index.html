@@ -220,6 +220,13 @@ body.participante .marca{white-space:nowrap}
 body.participante #ficha{left:12px!important;right:12px;top:calc(64px + env(safe-area-inset-top))!important;width:auto;max-height:60vh;overflow:auto}
 @media (min-width:901px){body.participante #ficha{right:auto;width:360px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* iPad / toque */
+@media (pointer:coarse){#camadasNav button,#comandos button,#comandos a,#topo a.chip,#topo button{min-height:44px!important}#camadasNav button{padding:7px 14px!important}}
+/* a etapa da camada 1 esticava de ponta a ponta (top e bottom ao mesmo tempo) entre 901 e 1200 px: iPad em paisagem */
+@media (min-width:901px) and (max-width:1200px){body.c0 #etapa{top:96px;bottom:auto;left:22px;transform:none;width:300px;text-align:left}body.c0 #entrar{top:46%;width:320px}}
+@media (max-width:900px){body.c0 #etapa{top:auto}}
+/* iPad em retrato: o cabeçalho quebra em duas linhas em vez de cortar o botão de entrar */
+@media (max-width:900px){#topo{flex-wrap:wrap;row-gap:8px}#topo .chip{white-space:nowrap}}
 </style>
 </head>
 <body>

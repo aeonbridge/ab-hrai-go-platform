@@ -89,6 +89,8 @@ dialog[open]{display:flex;flex-direction:column}
 .dl-corpo pre{flex:1;margin:0;padding:1rem 1.2rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem/1.55 var(--font-mono);color:var(--txt2)}
 .dl-nota{padding:.5rem 1rem;font-size:.82rem;color:var(--txt3);border-top:1px solid var(--linha)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* iPad / toque: alvos de 44 px no mínimo */
+@media (pointer:coarse){.pular,.rail a,nav a,.chip,.bt,button,input,.marca,select{min-height:44px}.marca{display:inline-flex;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px}}
 </style>
 </head>
 <body>

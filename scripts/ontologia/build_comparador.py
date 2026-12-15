@@ -49,7 +49,9 @@ main{max-width:1100px;margin:0 auto;padding:28px 20px 60px}a{color:#7CC4FF}h1{fo
 .nota{color:#93A3BC;font-size:14px}.limites{border:1px dashed rgba(214,226,240,.35);border-radius:10px;padding:12px 16px;margin:16px 0}
 .limites li{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid rgba(214,226,240,.14)}
 th{color:#93A3BC;font-weight:600}.ok{color:#9FE3D9}.div{color:#F5C571}.v{font-weight:700}
-.card{border-top:1px solid rgba(214,226,240,.14);padding:10px 0}nav a{display:inline-block;margin-right:14px;min-height:44px;line-height:44px}"""
+.card{border-top:1px solid rgba(214,226,240,.14);padding:10px 0}nav a{display:inline-block;margin-right:14px;min-height:44px;line-height:44px}
+/* iPad / toque: links de artigo (números curtos) ganham área de toque maior sem mudar o layout; botões de 44 px */
+@media (pointer:coarse){main a,nav a{position:relative}main a::after{content:"";position:absolute;inset:-14px -8px}.filtros button{min-height:44px}nav a{min-height:44px}}"""
 
 
 def label(g, x) -> str:
@@ -200,7 +202,9 @@ ul.sem{margin:6px 0;padding-left:20px}
 .raios .r .flag{margin-top:2px;width:26px;height:auto}
 .dot{position:absolute;left:-5px;top:0;width:8px;height:8px;border-radius:50%;background:var(--am);box-shadow:0 0 10px var(--am);animation:desce 3s ease-in-out infinite}@keyframes desce{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 4px);opacity:0}}
 @media(max-width:700px){.dets{grid-template-columns:1fr}.par{grid-template-columns:1fr}.lig{height:36px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.crit,.par{opacity:1;transform:none}.cabo{transform:scaleX(1)}}"""
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.crit,.par{opacity:1;transform:none}.cabo{transform:scaleX(1)}}
+/* iPad / toque: links de artigo (números curtos) ganham área de toque maior sem mudar o layout; botões de 44 px */
+@media (pointer:coarse){main a,nav a{position:relative}main a::after{content:"";position:absolute;inset:-14px -8px}.filtros button{min-height:44px}nav a{min-height:44px}}"""
 
 VJS = """(function(){
 var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
