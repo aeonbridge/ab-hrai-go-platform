@@ -46,18 +46,18 @@ $("salleg").innerHTML=Object.keys(TCOL).filter(t=>D.E.some(e=>e.ty===t)).map(t=>
 const showEnt=i=>{const e=D.E[i];
  document.querySelectorAll(".sb").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
  document.querySelectorAll("#orbita .no").forEach(n=>{n.classList.toggle("sel",+n.dataset.i===i);n.classList.toggle("dim",+n.dataset.i!==i)});
- $("salp").innerHTML=`<div class="k">${esc(e.ty)} · ${esc(e.sc)} · ${esc(CORES[e.k])}</div><h3>${esc(e.n)}</h3>${e.f?`<p class="muted" style="margin-bottom:6px">${esc(e.f)}</p>`:""}<p>${esc(e.ro)}</p>`};
+ $("salp").innerHTML=`<div class="k">${esc(e.ty)} · ${esc(e.sc)} · ${esc(CORES[e.k])}</div><h3>${esc(e.n)}</h3>${e.f?`<p class="muted" style="margin-bottom:calc(6*var(--u))">${esc(e.f)}</p>`:""}<p>${esc(e.ro)}</p>`};
 $("sal").addEventListener("click",e=>{const b=e.target.closest(".sb");if(b)showEnt(+b.dataset.i)});
 $("orbita").addEventListener("click",e=>{const n=e.target.closest(".no");if(n)showEnt(+n.dataset.i)});
 $("orbita").addEventListener("keydown",e=>{const n=e.target.closest(".no");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showEnt(+n.dataset.i)}});
 
 const lg=[["Investigativa","O que se sabe?","1 pergunta"],["Especulativa","E se?","27 perguntas"],["Produtiva","E agora?","1 pergunta"],["Interpretiva","O que isso significa?","1 pergunta"],["Subjetiva","O que não está sendo dito?","1 pergunta"]];
-$("lg").innerHTML=lg.map(([t,q,n])=>`<div class="c ${t==="Especulativa"?"iri":""}"><div class="k">${esc(t)}</div><p style="color:var(--t1);font-size:18px">${esc(q)}</p><p class="muted" style="margin-top:8px">${esc(n)}</p></div>`).join("");
+$("lg").innerHTML=lg.map(([t,q,n])=>`<div class="c ${t==="Especulativa"?"iri":""}"><div class="k">${esc(t)}</div><p style="color:var(--t1);font-size:calc(18*var(--u))">${esc(q)}</p><p class="muted" style="margin-top:calc(8*var(--u))">${esc(n)}</p></div>`).join("");
 
 const t2=[["Investigativa","Qual é a lacuna entre o orçamento declarado da ANPD e o apoio previsto no PBIA?","não verificado","crm"],["Especulativa","E se o ativo estratégico do PBIA for a capacidade de auditoria e supervisão, não a infraestrutura?","",""],["Produtiva","Que realocação entre PBIA e ANPD decidir em 12 meses, e com que indicador?","",""],["Interpretiva","A governança virou uma função residual do plano?","",""],["Subjetiva","O que o silêncio sobre a assimetria orçamentária diz?","",""]];
 $("t2").innerHTML=t2.map(([l,q,tag,c])=>`<div class="row ${l==="Especulativa"?"iri":""}"><span class="l">${esc(l)}</span><p>${esc(q)}</p>${tag?`<span class="tag ${c}">${esc(tag)}</span>`:"<span></span>"}</div>`).join("");
 
-$("dims").innerHTML=["Novidade","Rede","Acionabilidade","Tensão"].map(d=>`<div class="c"><div class="k">${esc(d)}</div><div class="num" style="font-size:36px;color:#4E5F78">–</div><p class="muted">sem nota, 1 a 5</p></div>`).join("");
+$("dims").innerHTML=["Novidade","Rede","Acionabilidade","Tensão"].map(d=>`<div class="c"><div class="k">${esc(d)}</div><div class="num" style="font-size:calc(36*var(--u));color:#4E5F78">–</div><p class="muted">sem nota, 1 a 5</p></div>`).join("");
 
 const eses=[["QN1","E se o ativo real da soberania for controlar contratos e manutenção da pilha, não ter a nuvem no país?"],["QN1","E se a matriz renovável atrair data centers sem deixar benefício no território?"],["QN3","E se o déficit de talentos virar a nova dependência externa, via consultorias estrangeiras?"],["QN3","E se o Cade virar o regulador de IA de facto antes de o SIA funcionar?"]];
 $("eses").innerHTML=eses.map(([q,t])=>`<div class="row iri"><span class="l">${esc(q)}</span><p>${esc(t)}</p><span class="tag iri">hipótese</span></div>`).join("");
@@ -80,17 +80,17 @@ if(CO){const n=CO.counts;
   excess:"O que sobra: contar projeto de lei como cobertura vigente, tratar localização do servidor como soberania e implantar IA pública antes do canal de contestação.",
   advantage:"A vantagem é o gov.br como protocolo único da contestação, não como porta única. Contestados, dois assentos deixaram de tratar a matriz renovável, sozinha, como vantagem."};
  $("lensc").innerHTML=["omission","excess","advantage"].map((l,i)=>{const [nm,q,c]=LN[l];const ps=CO.props.filter(p=>p.l===l).sort((a,b)=>b.sup-a.sup||b.spv-a.spv).slice(0,4);
-  return `<div class="c ${c}"><div class="k">${nm} · ${q} · ${CO.lens[i]} teses</div><p>${esc(LX[l])}</p><ul class="b" style="margin-top:10px">${ps.map(p=>`<li><b style="color:var(--t1)">${esc(p.id)}${p.gm?" · "+esc(p.gm):""}</b> ${esc(p.t)} <span class="muted">(${p.sup} assento${p.sup>1?"s":""}, ${p.spv} provedor${p.spv>1?"es":""})</span></li>`).join("")}</ul></div>`}).join("");
+  return `<div class="c ${c}"><div class="k">${nm} · ${q} · ${CO.lens[i]} teses</div><p>${esc(LX[l])}</p><ul class="b" style="margin-top:calc(10*var(--u))">${ps.map(p=>`<li><b style="color:var(--t1)">${esc(p.id)}${p.gm?" · "+esc(p.gm):""}</b> ${esc(p.t)} <span class="muted">(${p.sup} assento${p.sup>1?"s":""}, ${p.spv} provedor${p.spv>1?"es":""})</span></li>`).join("")}</ul></div>`}).join("");
  $("proptb").innerHTML=`<thead><tr><th>Proposta</th><th>Lente</th><th>Componente</th><th>O que muda</th><th>Apoio</th><th>Crítico</th></tr></thead><tbody>${CO.props.map(p=>{const [nm,,c]=LN[p.l]||["–","",""];
-  return `<tr><td><b style="color:var(--t1)">${esc(p.id)}</b></td><td><span class="tag ${c}">${esc(nm)}</span></td><td>${p.gm?esc(p.gm)+" · ":""}${p.ch==="add"?"incluir":"modificar"}${p.gt?`<br><span class="muted" style="font-size:13px">${esc(p.gt)}</span>`:""}</td><td style="color:var(--t1)">${esc(p.t)}${p.x?` <span class="tag crm">contestada</span>`:""}</td><td>${p.sup} · ${p.spv} prov.</td><td>${esc(CVN[p.cv]||"–")}</td></tr>`}).join("")}</tbody>`;
+  return `<tr><td><b style="color:var(--t1)">${esc(p.id)}</b></td><td><span class="tag ${c}">${esc(nm)}</span></td><td>${p.gm?esc(p.gm)+" · ":""}${p.ch==="add"?"incluir":"modificar"}${p.gt?`<br><span class="muted" style="font-size:calc(13*var(--u))">${esc(p.gt)}</span>`:""}</td><td style="color:var(--t1)">${esc(p.t)}${p.x?` <span class="tag crm">contestada</span>`:""}</td><td>${p.sup} · ${p.spv} prov.</td><td>${esc(CVN[p.cv]||"–")}</td></tr>`}).join("")}</tbody>`;
  const MN=CO.min[0],T1=MN&&CO.tens.find(t=>t.on===MN.id);
- $("dissc").innerHTML=`<div class="c crm"><div class="k">Lacunas na matriz de cobertura</div><p>Os assentos esperaram, às cegas, três temas que nenhum componente do modelo cobre:</p><ul class="b">${CO.gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><p class="muted" style="margin-top:8px">Cobertos só por componentes propostos ou inferidos: ${esc(CO.frag.join(", ").toLowerCase())}.</p></div>
- <div class="c iri"><div class="k">Minoria preservada · pesquisa</div><p>Ciência aberta em três camadas para modelos em português: corpora e pesos abertos, saúde em acesso controlado e repartição de benefícios da biodiversidade.</p>${T1?`<p class="muted" style="margin-top:8px">Contestação da infraestrutura: falta estimativa de capacidade, energia e custo; sem ela, disputa computação escassa com pequenas empresas e pesquisa regional.</p>`:""}</div>
- <div class="c civ"><div class="k">Estresse de contexto · R6</div><p>Os 20 assentos testaram um achado em 4 ramos: PL 2338 aprovado sem vigência, PL parado, corte do PBIA e novo governo. A maioria continua válida, com outra prioridade. Pelo menos três não passam inteiros, entre eles reservar parcela do PBIA para supervisão se o plano for cortado. Quatro vezes um assento disse não saber.</p><p class="muted" style="margin-top:8px">Um assento apontou que o ramo de corte do PBIA fala em corte a partir de 2027, mas altera só o financiamento pós-2028.</p></div>
+ $("dissc").innerHTML=`<div class="c crm"><div class="k">Lacunas na matriz de cobertura</div><p>Os assentos esperaram, às cegas, três temas que nenhum componente do modelo cobre:</p><ul class="b">${CO.gaps.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><p class="muted" style="margin-top:calc(8*var(--u))">Cobertos só por componentes propostos ou inferidos: ${esc(CO.frag.join(", ").toLowerCase())}.</p></div>
+ <div class="c iri"><div class="k">Minoria preservada · pesquisa</div><p>Ciência aberta em três camadas para modelos em português: corpora e pesos abertos, saúde em acesso controlado e repartição de benefícios da biodiversidade.</p>${T1?`<p class="muted" style="margin-top:calc(8*var(--u))">Contestação da infraestrutura: falta estimativa de capacidade, energia e custo; sem ela, disputa computação escassa com pequenas empresas e pesquisa regional.</p>`:""}</div>
+ <div class="c civ"><div class="k">Estresse de contexto · R6</div><p>Os 20 assentos testaram um achado em 4 ramos: PL 2338 aprovado sem vigência, PL parado, corte do PBIA e novo governo. A maioria continua válida, com outra prioridade. Pelo menos três não passam inteiros, entre eles reservar parcela do PBIA para supervisão se o plano for cortado. Quatro vezes um assento disse não saber.</p><p class="muted" style="margin-top:calc(8*var(--u))">Um assento apontou que o ramo de corte do PBIA fala em corte a partir de 2027, mas altera só o financiamento pós-2028.</p></div>
  <div class="rows" style="grid-column:1/-1"><div class="k">${CO.tens.length===1?"Uma tensão continua aberta":CO.tens.length+" tensões continuam abertas"} · ${n.rev} teses foram revistas depois de contestadas</div>${CO.tens.map(t=>`<div class="row"><span class="l">${esc(t.id)}</span><p>${esc(t.a)}</p><span class="tag crm">${t.n} contestação${t.n>1?"ões":""}</span></div>`).join("")}</div>`;
  const PO=["openai","anthropic","xai","gemini"].filter(k=>CO.prov[k]);const PC0={anthropic:"#D97757",openai:"#EAF0F7",xai:"#7C8BA1",gemini:"#4C8DF6"},PN0={anthropic:"Anthropic",openai:"OpenAI",xai:"xAI",gemini:"Google"};
  $("provtb").innerHTML=`<thead><tr><th>Provedor</th><th>Chamadas</th><th>Custo</th><th>Turnos perdidos</th><th>Fundamentada</th><th>Autoapoio</th></tr></thead><tbody>${PO.map(k=>{const v=CO.prov[k];const pc=x=>x==null?"–":Math.round(x*100)+"%";
-  return `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PC0[k]};margin-right:8px"></i><b style="color:var(--t1)">${esc(PN0[k])}</b></td><td>${v.calls}</td><td>${brl(v.cost)}</td><td>${v.fail}</td><td>${pc(v.grd)}</td><td>${pc(v.self)}</td></tr>`}).join("")}</tbody>`;
+  return `<tr><td><i style="display:inline-block;width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:${PC0[k]};margin-right:calc(8*var(--u))"></i><b style="color:var(--t1)">${esc(PN0[k])}</b></td><td>${v.calls}</td><td>${brl(v.cost)}</td><td>${v.fail}</td><td>${pc(v.grd)}</td><td>${pc(v.self)}</td></tr>`}).join("")}</tbody>`;
  const cv=n.crit,TC=Object.values(cv).reduce((a,b)=>a+b,0),EX=TC-cv.groundedInSources;
  $("confc").innerHTML=[["crm",`${EX} de ${TC} vão além das fontes`,"Auditoria do crítico, que também é modelo, sobre as afirmações a partir da R2. No piloto foram 63 de 96. As emendas extrapolam mais que as teses; a taxa de “fundamentada” vai de 45% na xAI a 14% no Google."],
   ["och","Autoapoio","xAI deu 5 de 9 apoios a si mesma e OpenAI, 3 de 7; ao acaso seria 1 em 4. E 27 das 39 contestações miraram assentos do Google. As amostras são pequenas."],
@@ -197,11 +197,11 @@ let selectSeat=()=>{};
 const seatCard=i=>{const t=D.seats[i];if(!t)return;const s=stratum(t.st);
  const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
  $("seatp").innerHTML=`<div class="k" style="color:${STC[t.st]}">${esc(s.l)} · assento ${esc(t.id.split("-").pop())} de ${s.n}</div><h3>${esc(t.v)}</h3>
- <p class="muted">${esc(PVN[t.pv]||t.pv)} · ${esc(t.m)} · perfil ${t.t==="deep"?"profundo":"padrão"} · modelo usado em 14/12</p>${CO&&CO.seat[i]?`<div class="k2">Nesta execução</div><p style="font-size:14.5px">${CO.seat[i].n} afirmações depois da R1${CO.seat[i].f?` · ${CO.seat[i].f} turno${CO.seat[i].f>1?"s":""} perdido${CO.seat[i].f>1?"s":""} por crédito`:""}</p><ul class="b">${CO.seat[i].x.map(([r,l,t])=>`<li>${LN[l]?`<b style="color:var(--t1)">${LN[l][0]}</b> `:""}${esc(t)}</li>`).join("")}</ul>`:""}
+ <p class="muted">${esc(PVN[t.pv]||t.pv)} · ${esc(t.m)} · perfil ${t.t==="deep"?"profundo":"padrão"} · modelo usado em 14/12</p>${CO&&CO.seat[i]?`<div class="k2">Nesta execução</div><p style="font-size:calc(14.5*var(--u))">${CO.seat[i].n} afirmações depois da R1${CO.seat[i].f?` · ${CO.seat[i].f} turno${CO.seat[i].f>1?"s":""} perdido${CO.seat[i].f>1?"s":""} por crédito`:""}</p><ul class="b">${CO.seat[i].x.map(([r,l,t])=>`<li>${LN[l]?`<b style="color:var(--t1)">${LN[l][0]}</b> `:""}${esc(t)}</li>`).join("")}</ul>`:""}
  <div class="k2">Posições documentadas</div><ul class="b">${li(s.pos)}</ul>
- <div class="k2">Interesses</div><p style="font-size:14.5px">${esc((s.int||[]).join(", "))}</p>
- <div class="k2">Ponto cego</div><p style="font-size:14.5px">${esc((s.bs||[]).join("; "))}</p>
- <div class="k2">Conflito de interesse</div><p style="font-size:14.5px">${esc(s.coi)}</p>`;
+ <div class="k2">Interesses</div><p style="font-size:calc(14.5*var(--u))">${esc((s.int||[]).join(", "))}</p>
+ <div class="k2">Ponto cego</div><p style="font-size:calc(14.5*var(--u))">${esc((s.bs||[]).join("; "))}</p>
+ <div class="k2">Conflito de interesse</div><p style="font-size:calc(14.5*var(--u))">${esc(s.coi)}</p>`;
  document.querySelectorAll("#strata .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s===t.st?"true":"false"));
  selectSeat(i)};
 $("strata").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=D.seats.findIndex(x=>x.st===b.dataset.s);if(i>=0)seatCard(i)});
@@ -286,7 +286,7 @@ function buildRoom(){
  const callCard=i=>{const c=CALLS[i];if(!c)return;const pv=PVK[c[2]]||"",t=c[3]>=0?D.seats[c[3]]:null,s=t?stratum(t.st):null;
   const acts=EV.filter(e=>e[7]===c[1]&&(c[3]>=0?(e[2]===c[3]||(e[1]==="b"&&e[3]===c[3])):e[1]==="k")).slice(0,3);
   $("callp").innerHTML=`<div class="k" style="color:${t?STC[t.st]:"var(--t2)"}">${esc(PHN(c[4]))}</div><h3>${t?esc(s.l)+" · assento "+esc(t.id.split("-").pop()):"Crítico independente"}</h3>
-   <p class="muted" style="margin-bottom:8px"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${PVC[pv]||"#888"};margin-right:6px"></i>${esc(c[9])} · ${esc(PVN[pv]||pv)}</p>
+   <p class="muted" style="margin-bottom:calc(8*var(--u))"><i style="display:inline-block;width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:${PVC[pv]||"#888"};margin-right:calc(6*var(--u))"></i>${esc(c[9])} · ${esc(PVN[pv]||pv)}</p>
    ${bar("Leu",c[5],MX.tin,fmt(c[5])+" tok","#A78BFA")}${bar("Escreveu",c[6],MX.tout,fmt(c[6])+" tok","#38C2B4")}${bar("Levou",c[1]-c[0],MX.lat,fmt(c[1]-c[0],0)+" s","#E8A33D")}${bar("Custou",c[7],MX.cost,"US$ "+c[7].toFixed(3).replace(".",","),"#FF7A59")}
    ${acts.length?`<ul>${acts.map(e=>`<li>${esc(e[5])}</li>`).join("")}</ul>`:""}`};
  const reset=()=>{clk=0;ei=0;oi=0;rk=-1;queue=[];done=0;cost=0;tok=0;ended=false;endT=0;shotT=0;beams.forEach(B=>B.think=false);stats()};
@@ -402,3 +402,27 @@ function buildRoom(){
  return {draw};
 }
 }
+
+/* Cada slide escolhe a própria escala (--u, 1px no desenho de 1440×810) para ocupar a tela sem transbordar:
+   em telas grandes o texto cresce até o conteúdo preencher cerca de 80% da altura; abaixo de 900 px de largura fica o
+   layout de celular. Slides mais altos que a tela (como as propostas) ficam na escala 1 e rolam. */
+(()=>{
+ const secs=()=>[...document.querySelectorAll("section")];
+ const alto=s=>{let y0=1e9,y1=-1e9;for(const c of s.children){if(c.classList.contains("foot"))continue;const r=c.getBoundingClientRect();if(!r.height)continue;y0=Math.min(y0,r.top);y1=Math.max(y1,r.bottom)}return y1>y0?y1-y0:0};
+ const ajustar=()=>{const W=innerWidth,H=innerHeight,S=secs();
+  S.forEach(s=>s.style.removeProperty("--u"));
+  if(W<=900)return;
+  /* a coluna para de crescer em 92% da largura; depois disso só o texto cresce, e as linhas quebram mais */
+  const teto=Math.min(2.4,H/810*1.9);
+  S.forEach(s=>{let u=1;
+   for(let k=0;k<5;k++){s.style.setProperty("--u",u+"px");const h=alto(s);if(!h)break;u=Math.max(.75,Math.min(teto,u*Math.pow(H*.72/h,k<2?1:.6)))}
+   for(let k=0;k<4;k++){s.style.setProperty("--u",u+"px");const h=alto(s);if(!h||h<=H*.76||u<=.75)break;u=Math.max(.75,u*H*.72/h)}
+   /* slide que não cabe nem na escala 1 vai rolar de qualquer jeito: escala pela largura, para não ficar miúdo */
+   if(u<=.76){s.style.setProperty("--u",".75px");if(alto(s)>H*1.05)u=Math.max(1,Math.min(1.5,W/1600))}
+   s.style.setProperty("--u",u.toFixed(3)+"px")});
+  dispatchEvent(new Event("hraigo:escala"))};
+ let t=0;const agenda=()=>{clearTimeout(t);t=setTimeout(ajustar,120)};
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(ajustar);
+ addEventListener("resize",agenda);
+ window.HRAIGO_AJUSTAR=ajustar;
+})();
