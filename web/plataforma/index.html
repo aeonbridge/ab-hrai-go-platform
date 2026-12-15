@@ -112,6 +112,16 @@ html.js .rev.in{opacity:1;transform:none}
 
 /* o que a sala vê */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#mote .cabeca{max-width:980px}
+#mote .cabeca h2{font-size:clamp(28px,3.7vw,50px);line-height:1.12;max-width:24em;text-wrap:balance}
+#mote .cabeca h2 em{font-style:normal;color:var(--latao)}
+.espec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.espec .cartao{height:100%}.espec .cartao h3{font-size:20px}.espec .cartao p{font-size:15px}
+.mote-fim{margin-top:30px;display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.mote-fim p:not(.ex){color:var(--txt2);max-width:46em;margin:0}
+.mote-fim a{white-space:nowrap}
+@media(max-width:980px){.espec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.espec{grid-template-columns:1fr}}
 .cartao{padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .cartao .n{font:800 56px/.8 var(--font-display);color:var(--latao);letter-spacing:-.05em;opacity:.9}
 .cartao h3{font-size:24px}
@@ -210,7 +220,7 @@ footer p+p{margin-top:6px}
 <header class="cab"><div class="wrap cab-in">
   <a class="marca" href="../" aria-label="HRAI-GO, página inicial do observatório"><i aria-hidden="true"></i>HRAI-GO</a>
   <nav aria-label="Seções desta página">
-    <a href="#passos">Como funciona</a><a href="#sala-ve">O que a sala vê</a><a href="#entrar">Como entrar</a><a href="#duvidas">Dúvidas</a>
+    <a href="#mote">A pergunta</a><a href="#passos">Como funciona</a><a href="#sala-ve">O que a sala vê</a><a href="#entrar">Como entrar</a><a href="#duvidas">Dúvidas</a>
     <a class="bt pri" href="#entrar" id="cta-cab">Entrar na sala</a>
   </nav>
 </div></header>
@@ -234,6 +244,24 @@ footer p+p{margin-top:6px}
   </div></div>
   <aside class="qr-hero vidro" id="qrHero" aria-label="QR code para entrar na sala"><div class="qr" id="qrHeroSvg" role="img" aria-label="QR code da sala"></div>Aponte a câmera do celular</aside>
 </div>
+
+<!-- ============ 1b. O MOTE: a pergunta que orienta tudo (QN1) ============ -->
+<section id="mote" aria-labelledby="h-mote"><div class="wrap">
+  <div class="cabeca rev"><p class="eyebrow">A pergunta que orienta tudo</p>
+    <h2 id="h-mote">Quais <em>especificidades brasileiras</em> devem ser consideradas na definição de um modelo regulatório de IA estratégico para a nação?</h2>
+    <p>Não é a pergunta de qual modelo estrangeiro adotar. É a de o que é próprio do Brasil e precisa orientar a estratégia nacional, e não só uma lista de princípios e valores que qualquer país subscreve.</p></div>
+  <ul class="espec">
+    <li class="cartao vidro rev"><h3>Soberania computacional</h3><p>Nuvem soberana e supercomputador de IA, com orçamento público previsto no PBIA.</p></li>
+    <li class="cartao vidro rev"><h3>Dados de saúde em escala</h3><p>O SUS guarda um volume de dados sensíveis sob responsabilidade do Estado, que pede salvaguarda própria.</p></li>
+    <li class="cartao vidro rev"><h3>Governança com pouco orçamento</h3><p>O eixo de governança e regulação tem 0,45% do PBIA: R$ 103,25 milhões de R$ 23,03 bilhões.</p></li>
+    <li class="cartao vidro rev"><h3>Supervisão que coordena</h3><p>Um sistema (SIA, coordenado pela ANPD) que articula reguladores que já existem, em vez de criar um só.</p></li>
+  </ul>
+  <div class="mote-fim rev">
+    <p>Reguladores, especialistas, setor público, setor privado e sociedade civil enxergam essas especificidades de lugares diferentes. A sala é onde essas leituras se encontram.</p>
+    <p class="ex" style="flex-basis:100%;margin:0">Quatro das oito especificidades da resposta inicial, sujeita a mudanças</p>
+    <a class="bt" href="../data/regulatory/respostas/">Ver as respostas às três perguntas</a>
+  </div>
+</div></section>
 
 <!-- ============ 2. OS CINCO PASSOS (demo) ============ -->
 <section id="passos" aria-labelledby="h-passos"><div class="wrap">
