@@ -1,0 +1,17 @@
+.git
+.github
+runs
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.venv
+.playwright-mcp
+.superpowers
+.remember
+._*
+.env*
+node_modules
+# gerados dentro do build
+web/inventario/inventario.js
+web/inventario/arquivos
+web/inventario/miniaturas

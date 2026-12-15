@@ -368,8 +368,8 @@ def build(sala_pc: str | None, sala_vps: str | None, thumbs: bool = True, out: P
     counts = {sid: sum(1 for i in b.items if i["secao"] == sid) for sid, _, _ in SECTIONS}
     return {
         "gerado_em": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "commit": run("git", "rev-parse", "--short", "HEAD"),
-        "ramo": run("git", "branch", "--show-current"),
+        "commit": run("git", "rev-parse", "--short", "HEAD") or os.environ.get("BUILD_COMMIT", ""),
+        "ramo": run("git", "branch", "--show-current") or os.environ.get("BUILD_BRANCH", ""),
         "repo": REPO,
         "salas": rooms,
         "secoes": [{"id": s, "titulo": t, "texto": x, "n": counts[s]} for s, t, x in SECTIONS],

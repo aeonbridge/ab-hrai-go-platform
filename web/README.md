@@ -22,6 +22,9 @@ Visual: tema `camara` do design system v2 (`design-system/docs/07-camara.md`). `
 - `camara/`: tour 3D guiado do Shadow Council, com alternativa sem WebGL.
 A sala vem do parâmetro `?sala=`; o QR code já inclui a sala.
 
+## Sem Supabase: contêiner
+`docker compose up -d --build` sobe o site, uma API e o Postgres num só contêiner, com o mesmo código do site (`vendor/hraigo-db.js` faz o papel do `supabase-js`). Ver `docker/README.md`, que também traz a avaliação Supabase × Postgres.
+
 ## Publicar
 1. **Supabase**: criar projeto (região São Paulo, `sa-east-1`), rodar `supabase/migrations/20261117000000_respostas_demo.sql` no SQL Editor e ativar *Authentication > Sign In / Providers > Allow anonymous sign-ins*.
 2. **Variáveis do repositório** (Settings > Secrets and variables > Actions > *Variables*): `SUPABASE_URL` e `SUPABASE_ANON_KEY` (a chave anon é pública por desenho; a segurança vem das políticas RLS).
