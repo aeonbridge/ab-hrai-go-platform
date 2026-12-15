@@ -15,7 +15,7 @@
 \titulo{Observatório HRAI-GO}
 \subtitulo{descrição metodológica e aplicação}
 \codigo{RT-VIS-03}
-\versao{14 dez. 2026}
+\versao{15 dez. 2026}
 \data{2026}
 \tipotrabalho{Relatório técnico}
 \palavraschave{Governança de inteligência artificial. Observatório regulatório. Ontologia. Deliberação humana. Critério de aceite.}
@@ -472,8 +472,43 @@ V-31 & Participação anônima por padrão; identificação opcional não muda a
 \fonte{Elaborado pelos autores (2026).}
 }
 
+\chapter{Artefatos e endereços de acesso}\label{ap:artefatos}
+\noindent A Tabela~\ref{tab:artefatos} lista os artefatos citados neste relatório e onde acessá-los. O contexto do Polis, de onde saem as perguntas, abre em \url{https://go.aeonbridge.io/regulation-ai-br}. Os endereços em \texttt{hrai.aeonbridge.ai} respondiam em 15/12/2026; os do GitHub apontam para a ramificação \texttt{main} e acompanham as mudanças do repositório. O acesso ao contexto no Polis depende de conta naquele serviço, o que não foi verificado.
+
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{40mm} >{\raggedright\arraybackslash}p{50mm} >{\raggedright\arraybackslash}p{58mm}}
+\caption{Artefatos do HRAI-GO e endereços de acesso}\label{tab:artefatos}\\
+\toprule
+Artefato & O que é & Acesso\\
+\midrule\endfirsthead
+\multicolumn{3}{r}{\emph{continuação}}\\
+\toprule
+Artefato & O que é & Acesso\\
+\midrule\endhead
+\bottomrule\endlastfoot
+Este relatório (RT-VIS-03) & PDF desta versão & \url{https://hrai.aeonbridge.ai/inventario/arquivos/docs/relatorios/visao/hrai-go-visao.pdf}\\
+Contexto no Polis & Contexto gerado em 12/12/2026 (10 tensões, 13 atores, 105 fontes); origem das 31 perguntas & \url{https://go.aeonbridge.io/regulation-ai-br}\\
+\emph{Context Brief} do Polis & PDF do contexto, sem a seção 07 (pessoas físicas de quadros societários) & \url{https://hrai.aeonbridge.ai/inventario/arquivos/docs/relatorios/perguntas-norteadoras/polis/context-brief-polis.pdf}\\
+Revisão do \emph{Context Brief} & Conferência com o repositório, 12 problemas, mapa das 10 tensões e limites & \url{https://github.com/aeonbridge/ab-hrai-go-platform/blob/main/docs/relatorios/perguntas-norteadoras/polis/revisao-context-brief.md}\\
+Perguntas do Polis & 31 perguntas, 27 especulativas, texto bruto e verificação a QN1--QN3 & \url{https://github.com/aeonbridge/ab-hrai-go-platform/blob/main/docs/relatorios/perguntas-norteadoras/polis/}\\
+Respostas a QN1, QN2 e QN3 & Resposta inicial gerada do grafo, aprovada pelo autor e sujeita a mudanças & \url{https://hrai.aeonbridge.ai/data/regulatory/respostas/}\\
+Conselho sintético GOV-BR-001 & Replay da execução de 14/12/2026 (20 assentos, R1 a R7) & \url{https://hrai.aeonbridge.ai/conselho/}\\
+Relato da execução do conselho & Custos, rodadas, propostas e limites & \url{https://github.com/aeonbridge/ab-hrai-go-platform/blob/main/docs/relatorios/perguntas-norteadoras/conselho-GOV-BR-001/README.md}\\
+Apresentação & 24 cenas em 3D, do conceito à iteração contínua & \url{https://hrai.aeonbridge.ai/apresentacao/}\\
+Câmara ao vivo & Telão 3D com a sala participando por QR code & \url{https://hrai.aeonbridge.ai/ao-vivo/}\\
+Comparador Brasil $\times$ AI Act & Comparação por critério, com fonte & \url{https://hrai.aeonbridge.ai/comparador/}\\
+Inventário & Todos os relatórios, ontologias, dados e código, com download & \url{https://hrai.aeonbridge.ai/inventario/}\\
+Plataforma (página inicial) & Entrada, salas, apresentação e inventário & \url{https://hrai.aeonbridge.ai/}\\
+Ontologia regulatória geral & Núcleo v1.2.0 (80 classes, 29 regras), em Turtle e OWL & \url{https://github.com/aeonbridge/ab-hrai-go-platform/blob/main/ontologies/regulatory/}\\
+RT-ONT-01 e ESP-ONT-02 & Relatório da ontologia e especificação dos requisitos & \url{https://github.com/aeonbridge/ab-hrai-go-platform/blob/main/docs/}\\
+Repositório & Código, dados, documentos e testes & \url{https://github.com/aeonbridge/ab-hrai-go-platform}\\
+\end{longtable}
+\fonte{Elaborado pelo autor (2026).}
+}
+
 \chapter{Rastreabilidade}
 \begin{itemize}[leftmargin=*]
+  \item \textbf{Artefatos publicados:} apêndice~\ref{ap:artefatos}, com os endereços de acesso, inclusive o do contexto no Polis.
   \item \textbf{Especificação:} \texttt{docs/especificacoes/ESP-ONT-02/especificacao.pdf} (requisitos RF-01 a RF-18, RNF-01 e RNF-02).
   \item \textbf{Roteiro de execução:} \texttt{docs/especificacoes/ESP-ONT-02/EXECUCAO\_LOOP.md}.
   \item \textbf{Linha de base técnica:} \texttt{docs/relatorios/ontologia/relatorio.pdf} (RT-ONT-01).

@@ -54,7 +54,7 @@ SECTIONS = [
 
 # (path, title, description, code, version) for the technical reports; sources and PDFs are paired by hand
 REPORTS = [
-    ("docs/relatorios/visao/hrai-go-visao.pdf", "docs/relatorios/visao/hrai-go-visao.tex", "RT-VIS-03", "14 dez. 2026",
+    ("docs/relatorios/visao/hrai-go-visao.pdf", "docs/relatorios/visao/hrai-go-visao.tex", "RT-VIS-03", "15 dez. 2026",
      "Observatório HRAI-GO: descrição metodológica e aplicação",
      "Método, perguntas de competência e aplicação do observatório. Define as três perguntas norteadoras."),
     ("docs/relatorios/ontologia/relatorio.pdf", "docs/relatorios/ontologia/relatorio.tex", "RT-ONT-01", "1.0, 17 nov. 2026",
