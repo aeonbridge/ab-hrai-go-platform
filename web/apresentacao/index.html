@@ -174,6 +174,8 @@ const M = window.HRAIGO_MODELO, C = window.HRAIGO_CONTEUDO, L = window.HRAIGO_LE
 const REDUZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* corpus: docs/ai-regulations (contado com find; 14 por jurisdição + 2 análises comparativas) */
+const CORPUS = [["Brasil", 3, 0x38C2B4], ["União Europeia", 4, 0xE8A33D], ["China", 4, 0xFF7A59], ["Reino Unido", 2, 0xA78BFA], ["Estados Unidos", 1, 0x7FB2FF], ["Análises comparativas", 2, 0x9DACBF]];
 const COR = { teal: 0x38C2B4, brass: 0xE8A33D, brass2: 0xF5D49A, violet: 0xA78BFA, coral: 0xFF7A59, cinza: 0x6F7F95, tinta: 0x070C16 };
 const ESTRATO = { regulators: 0xF0A93B, publicOperators: 0xE4572E, business: 0xC45BAA, research: 0x8E7CF0, civilSociety: 0x4A90E2, workers: 0x2FB5A8, affectedGroups: 0x7BD36B, infrastructure: 0xBFC6CF };
 const SETORES = C.setores.map(s => s[0]);
@@ -227,8 +229,8 @@ const CENAS_PASSOS = [
    v: "Toda tarefa do projeto serve a uma destas perguntas. Se não serve, não entra.", cam: "longe", camadas: [] }),
  passoCena(1, { t: "Primeiro, as fontes, com a origem registrada.",
    h: `<p>Leis, planos e normas de cinco jurisdições, em documentos que qualquer pessoa pode abrir. Cada fato do grafo aponta para o documento de onde veio.</p>${fatos([
-     ["14 PDFs", "no corpus, entre textos oficiais e análises"], ["Brasil 3 · UE 4", "China 4 · Reino Unido 2"], ["EUA 1", "o corpus é desigual: um documento só"]])}`,
-   v: "Dá para conferir qualquer afirmação no documento de origem.", cam: "longe", camadas: ["base"] }),
+     ["16 PDFs", "14 por jurisdição e 2 análises comparativas"], ["Brasil 3 · UE 4", "China 4 · Reino Unido 2"], ["EUA 1", "o corpus é desigual: um documento só"]])}`,
+   v: "Dá para conferir qualquer afirmação no documento de origem.", cam: "fontes", camadas: ["base", "fontes"] }),
  passoCena(2, { t: "Depois, um vocabulário que o computador respeita.",
    h: `<p>Uma ontologia define o que é lei, plano, instituição ou mecanismo, e separa o que vincula do que é só proposta. Regras formais dizem o que uma mudança afeta.</p>${fatos([
      ["80 classes", "os tipos de coisa que existem neste domínio"], ["29 regras", "a lógica que propaga o impacto de uma mudança"]])}${cadeia([
@@ -339,6 +341,7 @@ const CAMS = {
   arcos: [new THREE.Vector3(0, 9, 30), new THREE.Vector3(0, 8, 0)],
   sala: [new THREE.Vector3(0, 30, 26), new THREE.Vector3(0, 0, 0)],
   evento: [new THREE.Vector3(0, 9, 19), new THREE.Vector3(0, 3.4, 0)],
+  fontes: [new THREE.Vector3(0, 21, 30), new THREE.Vector3(0, 1, 0)],
   fluxo: [new THREE.Vector3(0, 19, 23), new THREE.Vector3(0, 5.6, 0)]
 };
 if (tem3D) {
@@ -365,6 +368,22 @@ if (tem3D) {
   base.add(linha(circulo(7.5), COR.violet, .35, true), linha(circulo(13.5), COR.brass, .28), linha(circulo(19), 0x2A3B5A, .5), linha(circulo(26), 0x1C2B45, .5));
   { const n = 900, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const r = 70 + Math.random() * 90, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * .5; pos[i * 3] = Math.cos(th) * Math.sin(ph) * r; pos[i * 3 + 1] = Math.cos(ph) * r * .8 + 5; pos[i * 3 + 2] = Math.sin(th) * Math.sin(ph) * r; }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9DACBF, size: .35, transparent: true, opacity: .55 }))); }
+
+  /* fontes: cada PDF do corpus é uma folha; folhas da mesma jurisdição formam uma pilha ao redor do anel */
+  const fontes = grupo("fontes");
+  CORPUS.forEach(([nome, n, cor], k) => {
+    const a = k / CORPUS.length * Math.PI * 2 + .3, cx = Math.cos(a) * 12, cz = Math.sin(a) * 12;
+    const pilha = new THREE.Group(); pilha.position.set(cx, 0, cz); pilha.rotation.y = -a + Math.PI / 2; fontes.add(pilha);
+    for (let i = 0; i < n; i++) {
+      const folha = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.1, .1), mat(cor, .9, { emissiveIntensity: .16 }));
+      folha.position.set((i - (n - 1) / 2) * 1.9, 1.3, ((i % 2) - .5) * .5); folha.rotation.z = (i % 2 ? 1 : -1) * .05; pilha.add(folha);
+      const topo = new THREE.Mesh(new THREE.BoxGeometry(1.0, .05, .12), basica(0x070C16, .7)); topo.position.set(folha.position.x, 1.85, folha.position.z + .09); pilha.add(topo);
+    }
+    fontes.add(linha([new THREE.Vector3(cx, .05, cz), new THREE.Vector3(cx * .12, .05, cz * .12)], cor, .35, true));
+    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = `${nome} · ${n}`; document.body.appendChild(el);
+    rotulos.push({ el, pos: new THREE.Vector3(cx, 3.2, cz), camada: "fontes" });
+  });
+  { const nucleo = new THREE.Mesh(new THREE.OctahedronGeometry(1.1), mat(COR.brass, .9)); nucleo.position.y = 1.6; fontes.add(nucleo); fontes.userData.nucleo = nucleo; }
 
   /* torre */
   const torre = grupo("torre");
@@ -629,7 +648,7 @@ if (tem3D) {
     /* assentos surgem um a um */
     const aAss = camadas.assentos.userData.alfa;
     assentosArr.forEach(a => { const k = Math.max(0, Math.min(1, aAss * 1.6 - a.userData.ordem / assentosArr.length * .6)); a.scale.setScalar(.001 + k); a.rotation.y = t * .6 + a.userData.fase; a.position.y = 1.1 + Math.sin(t * 1.3 + a.userData.fase) * .12; });
-    camadas.torre.rotation.y = t * .08;
+    camadas.torre.rotation.y = t * .08; camadas.fontes.userData.nucleo.rotation.y = t * .7;
     /* fluxo: nós e trechos acendem conforme o passo */
     if (camadas.fluxo.visible) {
       nosFluxo.forEach((n, i) => { const on = i <= fluxoVis, foco = i === fluxoFoco; n.scale.setScalar(n.scale.x + ((foco ? 1.4 : on ? 1 : .55) - n.scale.x) * .1); n.material.emissiveIntensity += ((foco ? .8 : on ? .22 : .05) - n.material.emissiveIntensity) * .1; });

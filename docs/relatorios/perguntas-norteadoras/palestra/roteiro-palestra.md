@@ -11,7 +11,7 @@ Apresentação final da disciplina Ética em Inteligência Artificial (CIn-UFPE)
 - **Público:** professor e turma da disciplina; supõe familiaridade com ética de IA, não com ontologias nem com o PL 2338/2023.
 - **Formato:** 10 slides em 14 minutos; tempos indicados por slide. Os tempos são estimados: ninguém cronometrou a fala ainda.
 - **Fonte dos números:** o relatório de resposta inicial do repositório (aprovado pelo autor, D-11, sujeito a mudança). Não reconferi PBIA, EPE ou o texto do Senado nas fontes primárias.
-- **Polis:** contexto criado em 12/12 com o escopo do HRAI-GO e o relatório QN como recurso; as perguntas especulativas vêm da lente "E se?". São geradas por modelo, não por pessoas.
+- **Polis:** (acesso: https://go.aeonbridge.io/regulation-ai-br) contexto criado em 12/12 com o escopo do HRAI-GO e o relatório QN como recurso; as perguntas especulativas vêm da lente "E se?". São geradas por modelo, não por pessoas.
 - **Estrutura:** segue a proposta original da disciplina (o que fiz, ontologia base, perguntas BR x outras jurisdições, Shadow Council com decisão humana).
 
 ## Tese central e arco

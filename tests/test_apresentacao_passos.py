@@ -54,3 +54,8 @@ def test_polis_brief_download_is_linked_and_registered():
     assert pdf in (ROOT / "scripts/build_inventario.py").read_text()                  # entra no inventário (cópia em inventario/arquivos)
     assert (ROOT / "docs/relatorios/perguntas-norteadoras/polis/revisao-context-brief.md").is_file()
     assert "https://go.aeonbridge.io/regulation-ai-br" in HTML                        # contexto no Polis
+
+
+def test_sources_scene_has_a_3d_layer_with_the_corpus_counts():
+    assert 'cam: "fontes", camadas: ["base", "fontes"]' in HTML and 'grupo("fontes")' in HTML
+    assert sum(int(n) for n in re.findall(r'\["[^"]+", (\d), 0x[0-9A-F]+\]', HTML[HTML.index("const CORPUS"):HTML.index("const COR =")])) == 16

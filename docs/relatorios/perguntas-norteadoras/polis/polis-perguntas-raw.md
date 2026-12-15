@@ -1,5 +1,7 @@
 # Perguntas geradas no Polis (contexto ef690b4f, 12/12/2026) — coleta bruta
 
+Contexto no Polis: https://go.aeonbridge.io/regulation-ai-br
+
 > **Correção (14/12/2026):** a versão de 12/12 dizia 24 perguntas, 20 especulativas, e que a rodada de T1 tinha falhado. T1 terminou com 7 perguntas; o total certo é 31 perguntas, 27 especulativas. Ver a seção T1 abaixo.
 
 

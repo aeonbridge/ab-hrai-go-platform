@@ -1,7 +1,7 @@
 # HRAI-GO — verificação das 3 perguntas norteadoras no Polis
 
 > **Correção (14/12/2026):** a versão de 12/12 dizia 24 perguntas, 20 especulativas, e que a rodada de T1 tinha falhado. O total certo é 31 perguntas, 27 especulativas. O mapeamento abaixo foi feito antes de T1 aparecer e não cita as perguntas de T1.
-12/12/2026. Contexto Polis "Governança de inteligência artificial no Brasil como estratégia de nação" (v1, pronto às 15:28 UTC; 10 tensões, 13 atores, 105 fontes em 43 domínios, 0 localidades).
+12/12/2026. Contexto Polis "Governança de inteligência artificial no Brasil como estratégia de nação" (acesso: https://go.aeonbridge.io/regulation-ai-br) (v1, pronto às 15:28 UTC; 10 tensões, 13 atores, 105 fontes em 43 domínios, 0 localidades).
 
 ## Método
 - Contexto criado no Polis a partir do enquadramento do relatório técnico (RT-VIS-03): governança de IA como estratégia de nação, não só princípios.
