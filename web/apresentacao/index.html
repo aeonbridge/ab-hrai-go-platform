@@ -58,6 +58,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 .passos .res{display:block;margin:0 0 6px;font:500 12.5px/1.35 var(--font-mono);color:var(--color-text-link)}
 .rot3d.passo3d{color:var(--color-text-primary);border-color:rgba(232,163,61,.5);padding:3px 8px}
 .rot3d.passo3d span{display:none}
+#noCard{position:fixed;right:max(28px,4vw);top:50%;transform:translateY(-50%) scale(.97);width:min(360px,32vw);max-height:78vh;overflow:auto;padding:20px 22px;z-index:7;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#noCard.on{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+#noCard h2{font:700 19px/1.15 var(--font-display);margin:6px 30px 10px 0}
+#noCard p{margin:0 0 8px;font-size:15px;color:#CBD5E2}
+#noCard .res{display:block;margin:0 0 12px;font:500 12.5px/1.4 var(--font-mono);color:var(--color-text-link)}
+#noCard h3{font:500 11px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-tertiary);margin:14px 0 8px}
+#noCard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+#noCard li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 8px;border-radius:9px;color:var(--color-text-primary);text-decoration:none;font-size:14px;line-height:1.3}
+#noCard li a:hover,#noCard li a:focus-visible{background:rgba(232,163,61,.12)}
+#noCard li small{font:500 10.5px/1.4 var(--font-mono);color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+#noCard .todos{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--color-text-link)}
+#noCard .fecha{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(214,226,240,.25);background:none;padding:0;line-height:1}
+#noCard .vazio{font-size:13.5px;color:var(--color-text-tertiary)}
+#gl.sobre-no{cursor:pointer}
 .rot3d.passo3d.foco{background:rgba(232,163,61,.92);color:var(--color-action-primary-fg);border-color:transparent}
 .rot3d.passo3d.foco span{display:inline}
 #qrBox{position:fixed;right:max(28px,4vw);top:50%;transform:translateY(-50%) scale(.96);width:300px;padding:22px;z-index:5;display:flex;flex-direction:column;gap:12px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
@@ -88,7 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rot3d{position:fixed;transform:translate(-50%,-150%);font:600 12.5px/1.2 var(--font-sans);white-space:nowrap;pointer-events:none;z-index:3;padding:4px 9px;border-radius:999px;background:rgba(7,12,22,.72);border:1px solid rgba(214,226,240,.16);opacity:0;transition:opacity .4s}
 .rot3d.lacuna{color:var(--color-tone-crimson-fg);border-color:var(--color-tone-crimson-border)}
 .rot3d.tensao{color:var(--color-text-link);border-color:rgba(232,163,61,.5)}
-@media (max-width:900px){#texto{left:16px;right:16px;width:auto;top:auto;bottom:76px;transform:none;padding:20px;max-height:55vh;overflow:auto}#texto.saindo{transform:translateY(10px)}#texto h1{font-size:26px}#texto p{font-size:15.5px}#qrBox,#comparar{right:16px;top:70px;transform:none;width:200px;padding:14px}#qrBox.on{transform:none}#comparar{display:none}.n-grande{font-size:56px}.principios{grid-template-columns:1fr}.ciclo{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){#noCard{left:16px;right:16px;top:auto;bottom:76px;width:auto;max-height:46vh;transform:translateY(10px)}#noCard.on{transform:none}#texto{left:16px;right:16px;width:auto;top:auto;bottom:76px;transform:none;padding:20px;max-height:55vh;overflow:auto}#texto.saindo{transform:translateY(10px)}#texto h1{font-size:26px}#texto p{font-size:15.5px}#qrBox,#comparar{right:16px;top:70px;transform:none;width:200px;padding:14px}#qrBox.on{transform:none}#comparar{display:none}.n-grande{font-size:56px}.principios{grid-template-columns:1fr}.ciclo{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -103,6 +117,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div><div class="n-grande" id="total">0</div><div class="n-rot" id="totalRot">pessoas na câmara</div></div>
   <button class="nb" id="simular">Simular chegada</button>
 </aside>
+<aside id="noCard" class="vidro" role="dialog" aria-labelledby="noTitulo" aria-live="polite"></aside>
 <aside id="comparar" class="vidro" aria-live="polite">
   <div class="ato">Lente Q1 · omissão</div>
   <h2>A sala e o conselho, lado a lado</h2>
@@ -213,7 +228,7 @@ const CENAS = [
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true }); } catch (e) {}
 const tem3D = !!renderer;
-let scene, camera, composer, bloom, camadas = {}, alvoCam, posCam, olharCam, olhar, assentosArr = [], cupula = {}, arcos = {}, rotulos = [], pessoas = new Map(), feixes = [], blocos = [], onda = null, topoTorre, nosFluxo = [], segsFluxo = [], rotFluxo = [], fluxoVis = -1, fluxoFoco = -1;
+let scene, camera, composer, bloom, camadas = {}, alvoCam, posCam, olharCam, olhar, assentosArr = [], cupula = {}, arcos = {}, rotulos = [], pessoas = new Map(), feixes = [], blocos = [], onda = null, topoTorre, nosFluxo = [], hitsFluxo = [], segsFluxo = [], rotFluxo = [], fluxoVis = -1, fluxoFoco = -1;
 const porSetor = Object.fromEntries(SETORES.map(s => [s, 0]));
 const CAMS = {
   longe: [new THREE.Vector3(0, 18, 44), new THREE.Vector3(0, 6, 0)],
@@ -320,6 +335,7 @@ if (tem3D) {
   ptsF.forEach((pt, i) => {
     const viva = PASSOS[i].st !== "feito", cor = viva ? COR.teal : COR.brass;
     const n = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 16), mat(cor, 1, { emissiveIntensity: .05 })); n.position.copy(pt); n.scale.setScalar(.55); flu.add(n); nosFluxo.push(n);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(pt); hit.userData.passo = i; flu.add(hit); hitsFluxo.push(hit); /* alvo de clique maior que o nó */
     if (i) { const sg = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(ptsF[i - 1], pt), 12, .07, 8, false), basica(COR.brass2, 0)); sg.material.userData.base = 0; flu.add(sg); segsFluxo[i] = sg; }
     const el = document.createElement("div"); el.className = "rot3d passo3d"; el.innerHTML = (i + 1) + "<span> · " + esc(PASSOS[i].t) + "</span>"; document.body.appendChild(el); rotFluxo.push(el);
     rotulos.push({ el, pos: pt.clone().add(new THREE.Vector3(0, .85, 0)), camada: "fluxo", ok: () => i <= fluxoVis });
@@ -395,10 +411,52 @@ function acaoFluxo() {
   if (REDUZ) { fluxoTimer.push(setTimeout(() => PASSOS.forEach((_, i) => passoFluxo(i, true)), 30)); return; }
   PASSOS.forEach((_, i) => fluxoTimer.push(setTimeout(() => passoFluxo(i), 700 + i * 1900)));
 }
+/* Resumo do passo, com as referências lidas do inventário (web/inventario/inventario.js, gerado a cada publicação). */
+const NOME_TIPO = { pdf: "PDF", web: "página", zip: "ZIP", ontologia: "ontologia", consulta: "SPARQL", texto: "texto", codigo: "código" };
+const REFS = [
+  it => it.codigo === "RT-VIS-03" || it.grupo === "Respostas" || it.grupo === "Polis",
+  it => it.secao === "corpus" || it.grupo === "Referências",
+  it => it.codigo === "RT-ONT-01" || it.codigo === "ESP-ONT-02" || it.grupo === "Núcleo regulatório" || (it.secao === "docs" && it.grupo === "Ontologias"),
+  it => (it.secao === "dados" && /Modelo brasileiro/.test(it.titulo)) || (it.grupo === "Instâncias por jurisdição" && /^Brasil/.test(it.titulo)) || /^Comparador/.test(it.titulo),
+  it => it.codigo === "ESP-SCSE-01" || it.grupo === "SCSE e conselho" || it.grupo === "Simulador (SCSE)" || /^Tour 3D/.test(it.titulo),
+  it => it.grupo === "Conselho GOV-BR-001" || /^PC4/.test(it.titulo),
+  it => /tens(ão|ões)/i.test(it.titulo + " " + it.descricao) && it.secao !== "corpus",
+  it => it.grupo === "Salas no site" || it.grupo === "Câmara ao vivo (site)" || /^Servidor da sala/.test(it.titulo) || /^Roteiro da palestra/.test(it.titulo),
+  it => /^PC7/.test(it.titulo) || /^Observatório \(/.test(it.titulo)
+];
+let invPromessa = null, cartaoPasso = -1;
+function carregaInventario() {
+  if (window.INVENTARIO) return Promise.resolve(window.INVENTARIO);
+  if (!invPromessa) invPromessa = new Promise(ok => { const sc = document.createElement("script"); sc.src = "../inventario/inventario.js"; sc.onload = () => ok(window.INVENTARIO || null); sc.onerror = () => { invPromessa = null; ok(null); }; document.head.appendChild(sc); });
+  return invPromessa;
+}
+function fecharCartao() { cartaoPasso = -1; $("#noCard").classList.remove("on"); }
+function abrirCartao(i) {
+  const p = PASSOS[i], card = $("#noCard"); cartaoPasso = i;
+  card.innerHTML = `<button class="fecha" type="button" aria-label="Fechar resumo">✕</button><div class="ato">Passo ${i + 1} · ${esc(p.st)}</div><h2 id="noTitulo">${esc(p.t)}</h2><p>${p.o}</p><span class="res">${p.r}</span><h3>Referências no inventário</h3><div class="refs"><span class="vazio">Carregando…</span></div>`;
+  card.querySelector(".fecha").onclick = fecharCartao;
+  card.classList.add("on");
+  carregaInventario().then(inv => {
+    if (cartaoPasso !== i) return;
+    const alvo = card.querySelector(".refs");
+    if (!inv) { alvo.innerHTML = `<span class="vazio">O inventário não foi carregado neste ambiente.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
+    const achados = inv.itens.filter(REFS[i]), mostra = achados.slice(0, 6);
+    if (!achados.length) { alvo.innerHTML = `<span class="vazio">Sem item correspondente no inventário.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
+    alvo.innerHTML = `<ul>${mostra.map(it => `<li><a href="../inventario/?ver=${encodeURIComponent(it.id)}" target="_blank" rel="noopener"><span>${esc(it.titulo)}</span><small>${esc(it.codigo || NOME_TIPO[it.tipo] || it.tipo)}</small></a></li>`).join("")}</ul>` +
+      `<a class="todos" href="../inventario/?ver=${achados.map(x => encodeURIComponent(x.id)).join(",")}" target="_blank" rel="noopener">${achados.length > mostra.length ? `Ver os ${achados.length} itens` : "Ver no inventário"} →</a>`;
+  });
+}
+function escolherPasso(i) { paraFluxo(); passoFluxo(i, true); abrirCartao(i); }
 $("#texto").addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("#passos button"); if (!b) return;
-  paraFluxo(); passoFluxo(+b.closest("li").dataset.i, true);
+  escolherPasso(+b.closest("li").dataset.i);
 });
+if (tem3D) {
+  const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), cv = $("#gl");
+  const noSob = e => { if (atual !== 0 || camadas.fluxo.userData.alfa < .5) return -1; pt.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(pt, camera); const h = ray.intersectObjects(hitsFluxo, false)[0]; return h ? h.object.userData.passo : -1; };
+  cv.addEventListener("click", e => { const i = noSob(e); if (i >= 0) escolherPasso(i); else fecharCartao(); });
+  cv.addEventListener("pointermove", e => cv.classList.toggle("sobre-no", noSob(e) >= 0));
+}
 let cicloTimer = [];
 function acaoEvento() {
   cicloTimer.forEach(clearTimeout); cicloTimer = [];
@@ -427,6 +485,7 @@ function ir(i) {
   $("#qrBox").classList.toggle("on", !!c.qr); $("#comparar").classList.toggle("on", !!c.comparar);
   if (c.qr && !pessoas.size && !L.participantes().length) setTimeout(() => { if (atual === i && !pessoas.size) simular(10); }, 9000);
   if (tem3D) { for (const [n, g] of Object.entries(camadas)) g.userData.alvo = c.camadas.includes(n) ? 1 : 0; alvoCam = CAMS[c.cam]; }
+  if (i !== 0) fecharCartao();
   if (c.acao === "fluxo") acaoFluxo(); else { paraFluxo(); fluxoVis = -1; fluxoFoco = -1; }
   if (c.acao === "r1") setTimeout(acaoR1, 900);
   if (c.acao === "evento") acaoEvento(); else { $("#evento").classList.remove("on"); }
@@ -437,6 +496,7 @@ $("#ant").onclick = () => ir(atual - 1);
 addEventListener("keydown", e => {
   if ([" ", "Enter"].includes(e.key) && e.target.closest && e.target.closest("#passos")) return; /* o botão do passo trata a tecla */
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
+  if (e.key === "Escape") fecharCartao();
   if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
   if (e.key === "s" || e.key === "S") simular(12);
   if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.().catch(() => {});

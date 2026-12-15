@@ -56,6 +56,7 @@ nav.indice small{font:500 .75rem var(--font-mono);color:var(--txt3)}
 .grade{display:grid;gap:clamp(.7rem,1.2vw,1.1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr))}
 .card{display:flex;flex-direction:column;gap:.55rem;background:var(--sup);border:1px solid var(--linha);border-radius:1rem;padding:1rem 1.1rem;min-width:0}
 .card:hover{border-color:var(--forte)}
+.card.destaque{border-color:var(--latao);box-shadow:0 0 0 2px var(--latao)}
 .card.com-mini{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:.9rem;align-items:start;align-content:start;row-gap:.55rem}
 .card.com-mini>*:not(.mini){grid-column:2}
 .mini{grid-column:1;grid-row:1/span 5;align-self:start;width:5.2rem;height:auto;aspect-ratio:416/588;object-fit:cover;object-position:top;border-radius:.4rem;border:1px solid var(--linha);background:#fff;cursor:pointer}
@@ -249,6 +250,10 @@ $("resumo").append(...[[D.itens.length,"itens"],[n("pdf"),"PDFs"],[n("ontologia"
 $("gerado").textContent="Gerado em "+new Date(D.gerado_em).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+" a partir do commit "+D.commit+" ("+D.ramo+").";
 $("q").addEventListener("input",e=>{busca=e.target.value;pinta()});
 chips();$("dica").textContent=DICAS[""];pinta();
+/* ?ver=i12,i40 destaca esses itens e rola até o primeiro (link vindo dos nós da apresentação) */
+{const ver=(new URLSearchParams(location.search).get("ver")||"").split(",").filter(Boolean);
+ if(ver.length){const cs=[...document.querySelectorAll(".card[data-id]")].filter(c=>ver.includes(c.dataset.id));
+  cs.forEach(c=>c.classList.add("destaque"));if(cs[0])requestAnimationFrame(()=>cs[0].scrollIntoView({block:"center"}))}}
 if(location.hash){const alvo=document.getElementById(location.hash.slice(1));if(alvo)requestAnimationFrame(()=>alvo.scrollIntoView())}
 })();
 </script>
