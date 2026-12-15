@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "web/inventario"
 REPO = "https://github.com/aeonbridge/ab-hrai-go-platform"
 BRANCH = "main"
-MAX_COPY = 5_000_000  # bytes; larger files only get a GitHub link (all current PDFs fit, so the drawer viewer opens them)
+MAX_COPY = 12_000_000  # bytes; larger files only get a GitHub link (all current PDFs fit, so the drawer viewer opens them)
 ROOM_URL = re.compile(
     r"https://(?:[a-z0-9-]+\.)+(?:trycloudflare\.com|aeonbridge\.io|aeonbridge\.com)"
     r"|http://(?:localhost|127\.0\.0\.1)(?::\d{2,5})?"
@@ -352,7 +352,8 @@ def build(sala_pc: str | None, sala_vps: str | None, thumbs: bool = True, out: P
         if p.is_file() and not p.name.startswith("._"):
             b.add("dados", "Esquemas do SCSE", p.name, "Contrato de dados do simulador.", arquivos=[b.file(p.relative_to(ROOT).as_posix(), p.suffix.lstrip(".").upper())], tipo="texto")
 
-    # --- corpus: links only ---
+    # --- corpus: PDFs are copied next to the page (so the viewers can open them), with the GitHub link kept ---
+    self_file = lambda rel: b.file(rel, "PDF")
     for p in sorted((ROOT / "docs/ai-regulations").rglob("*.pdf")):
         if p.name.startswith("._"):
             continue
@@ -361,7 +362,7 @@ def build(sala_pc: str | None, sala_vps: str | None, thumbs: bool = True, out: P
         group = JURISDICTION.get(folder, "Análises sobre o corpus")
         title = CORPUS_NOTES.get(p.name, p.stem.replace("_", " "))
         b.add("corpus", group, title, f"{p.name} · {p.stat().st_size // 1024} KB" + ("" if p.name in CORPUS_NOTES else " · título pelo nome do arquivo"),
-              links=[{"rotulo": "Abrir no GitHub", "href": gh("blob", rel)}, {"rotulo": "Baixar", "href": gh("raw", rel)}], tipo="pdf")
+              arquivos=[self_file(rel)], tipo="pdf")
 
     # --- código ---
     for title, desc, target, kind in CODE:
