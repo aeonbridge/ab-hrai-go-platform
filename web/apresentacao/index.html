@@ -31,6 +31,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{font:500 12px/1 var(--font-mono);padding:7px 11px;border-radius:999px;border:1px solid rgba(214,226,240,.22);color:var(--color-text-secondary);display:inline-flex;gap:7px;align-items:center}
 .chip i{width:10px;height:10px;display:inline-block}
+.refpasso{margin-top:12px;border:1px solid rgba(214,226,240,.28);background:transparent;color:var(--color-text-link);border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.refpasso:hover,.refpasso:focus-visible{border-color:var(--color-text-link)}
+.passos .irslide{display:inline-block;margin-top:6px;font-size:13px;color:var(--color-text-link)}
 .ciclo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 4px}
 .ciclo div{border:1px solid rgba(214,226,240,.18);border-radius:12px;padding:9px 8px;font-size:12.5px;line-height:1.3;color:#CBD5E2;opacity:.35;transition:opacity .4s,border-color .4s,background .4s}
 .ciclo div b{display:block;font:700 14px/1.1 var(--font-display);color:var(--color-text-primary);margin-bottom:3px}
@@ -175,11 +178,60 @@ const PASSOS = [
  { t: "Reabrir quando o mundo muda", st: "demonstração", o: "Um evento normativo é detectado, as regras marcam o que reler, o conselho reavalia e uma pessoa ratifica, com nome.", r: "Nada muda de status sem revisão humana." }
 ];
 
+/* ================= um slide por passo (cenas 2 a 10): o processo, com mais detalhe e ênfase =================
+   Números do modelo (M, LASTRO, LACUNAS) vêm dos dados gerados. Os da execução do conselho vêm de
+   docs/relatorios/perguntas-norteadoras/conselho-GOV-BR-001/README.md (execução de 14/12/2026) e os do corpus,
+   de docs/ai-regulations (14 PDFs em 5 jurisdições). */
+const fatos = linhas => `<div class="fatos">${linhas.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
+const refBtn = i => `<button type="button" class="refpasso" data-passo="${i}">Referências deste passo</button>`;
+const passoCena = (i, o) => ({ ato: `Passo ${i + 1} de 9 · ${PASSOS[i].st}`, t: o.t, h: o.h + refBtn(i), v: o.v, cam: o.cam, camadas: o.camadas, ...(o.acao ? { acao: o.acao } : {}) });
+const CENAS_PASSOS = [
+ passoCena(0, { t: "Tudo parte de três perguntas, e uma delas ancora as outras.",
+   h: `<p>A primeira pergunta é sobre o país. As outras duas só valem à luz dela, e cada item delas cita a especificidade brasileira em que se apoia.</p>${fatos([
+     ["QN1", "O que é próprio do Brasil e deve orientar um modelo de governança de IA com foco estratégico para a nação, e não só uma proposta baseada em princípios e valores afins?"],
+     ["QN2", "O que está sendo considerado e não deveria?"], ["QN3", "O que não está sendo considerado e deveria?"]])}<p>O AI Act não é a régua: outras jurisdições entram como comparação.</p>`,
+   v: "Toda tarefa do projeto serve a uma destas perguntas. Se não serve, não entra.", cam: "longe", camadas: [] }),
+ passoCena(1, { t: "Primeiro, as fontes, com a origem registrada.",
+   h: `<p>Leis, planos e normas de cinco jurisdições, em documentos que qualquer pessoa pode abrir. Cada fato do grafo aponta para o documento de onde veio.</p>${fatos([
+     ["14 PDFs", "no corpus, entre textos oficiais e análises"], ["Brasil 3 · UE 4", "China 4 · Reino Unido 2"], ["EUA 1", "o corpus é desigual: um documento só"]])}`,
+   v: "Dá para conferir qualquer afirmação no documento de origem.", cam: "longe", camadas: ["base"] }),
+ passoCena(2, { t: "Depois, um vocabulário que o computador respeita.",
+   h: `<p>Uma ontologia define o que é lei, plano, instituição ou mecanismo, e separa o que vincula do que é só proposta. Regras formais dizem o que uma mudança afeta.</p>${fatos([
+     ["66 classes", "os tipos de coisa que existem neste domínio"], ["23 regras", "a lógica que propaga o impacto de uma mudança"], ["Regra-mãe", "proposta nunca parece obrigação"]])}`,
+   v: "Sem vocabulário comum, cada pessoa e cada modelo entende uma coisa diferente.", cam: "torre", camadas: ["base", "torre", "grafo"] }),
+ passoCena(3, { t: "Com o vocabulário, o modelo brasileiro vira algo que se vê.",
+   h: `<p>As peças do arranjo (leis, planos, instituições, mecanismos e recursos) ligadas às áreas de governança. A cor diz a força jurídica de cada uma.</p>${fatos([
+     [`${M.components.length} peças`, "empilhadas por tipo na torre"], [`${M.topics.length} áreas`, "da taxonomia de governança"], [`${nInf} a confirmar`, "ainda inferidas, sem confirmação"],
+     [`${LASTRO.comLastro} de ${LASTRO.total}`, "já ligadas a indivíduos da ontologia; as demais levam o selo “sem lastro”"]])}`,
+   v: "O modelo deixa de ser texto e passa a ser algo que se pode apontar e contestar.", cam: "torre", camadas: ["base", "torre"] }),
+ passoCena(4, { t: "Um conselho sintético questiona o modelo.",
+   h: `<p>Vinte assentos em oito estratos: reguladores, poder público, empresas, pesquisa, sociedade civil, trabalhadores, grupos afetados e infraestrutura. Cada um é uma perspectiva documentada, com fontes e pontos cegos declarados.</p>${fatos([
+     [`${ASSENTOS} assentos`, `em ${M.strata.length} estratos, sobre 8 modelos de 4 provedores`], [`${M.unrep.length} vazias`, "sem fonte suficiente, a cadeira fica vazia"], ["Limite", "perspectivas geradas por modelos; não representam pessoas, órgãos ou grupos reais"]])}`,
+   v: "Pluralidade barata e rápida para testar o modelo antes de levá-lo a pessoas. Não as substitui.", cam: "anel", camadas: ["base", "torre", "assentos", "vazias"] }),
+ passoCena(5, { t: "O conselho responde às cegas, antes de ver o modelo.",
+   h: `<p>Na rodada 1, cada assento diz o que um arranjo nacional deveria cobrir, sem ver o modelo. Só depois o código cruza essas expectativas com o que o modelo cobre.</p>${fatos([
+     ["R1", "20 assentos, 20 turnos, sem ver o modelo"], [`${LACUNAS.length} lacunas`, "áreas sem nenhum componente"], ["Quem cruza", "o código, não um modelo de linguagem"]])}`,
+   v: "As lacunas aparecem sem viés de ancoragem: ninguém viu o modelo antes de dizer o que faltava.", cam: "cupula", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas"], acao: "r1" }),
+ passoCena(6, { t: "O que importa é onde há conflito de verdade.",
+   h: `<p>Tensões em que objetivos legítimos puxam para lados opostos, como continuidade do plano versus supervisão. O debate gasta tempo onde há disputa, não onde há consenso confortável.</p>${fatos([
+     [`${M.seeds.length} tensões`, "semente, ligadas às áreas"], ["R3", "38 contestações e 29 apoios entre os assentos"], ["R4", "12 teses revistas, nenhuma retirada"],
+     ["Ao fim", "uma tensão aberta: ciência aberta para modelos em português contra a falta de estimativa de capacidade, energia e custeio"]])}`,
+   v: "Tempo de decisão gasto no que está em disputa, não no que é consenso confortável.", cam: "arcos", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos"] }),
+ passoCena(7, { t: "Então a sala entra, ao lado do conselho.",
+   h: `<p>Cada pessoa entra pelo QR code e marca a tensão e a lacuna mais urgentes. Humanos ficam ao lado dos agentes, sem somar.</p>${fatos([
+     ["5 perguntas", "uma por tela, no celular, sem cadastro"], [`${SETORES.length} setores`, "cada um com o seu arco na plateia"], ["Pauta", "onde sala e conselho divergem"]])}`,
+   v: "Participação que se vê acontecer. Humanos ao lado dos agentes, nunca somados a eles.", cam: "sala", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos", "humanos"] }),
+ passoCena(8, { t: "O fim não é um relatório: o modelo reabre quando o mundo muda.",
+   h: `<p>Demonstração do ciclo, não de um evento real: o evento normativo é detectado, as regras marcam o que reler, o conselho reavalia e uma pessoa ratifica, com nome.</p><div class="ciclo" id="ciclo"><div><b>Detectar</b>fonte oficial</div><div><b>Reabrir</b>regras marcam</div><div><b>Reler</b>conselho reavalia</div><div class="humano"><b>Ratificar</b>pessoa decide</div><div><b>Publicar</b>nova versão</div></div>`,
+   v: "Conclusões com prazo de validade. Nada muda de status sem revisão humana registrada.", cam: "evento", camadas: ["base", "torre", "grafo", "assentos", "vazias"], acao: "evento" })
+];
+
 /* ================= cenas ================= */
 const CENAS = [
  { ato: "Passo a passo", t: "Nove passos, da pergunta à sala.",
-   h: `<p>O que foi feito, na ordem em que foi feito. Clique num passo para abri-lo. Tudo está no <a href="../inventario/" style="color:var(--color-text-link)">inventário</a>.</p><ol class="passos" id="passos">${PASSOS.map((p, i) => `<li data-i="${i}"><button type="button" aria-expanded="false"><span class="num">${i + 1}</span><span>${esc(p.t)}</span><span class="st">${esc(p.st)}</span></button><div class="det"><div><p>${p.o}</p><span class="res">${p.r}</span></div></div></li>`).join("")}</ol>`,
+   h: `<p>O que foi feito, na ordem em que foi feito. Clique num passo para abri-lo. Tudo está no <a href="../inventario/" style="color:var(--color-text-link)">inventário</a>.</p><ol class="passos" id="passos">${PASSOS.map((p, i) => `<li data-i="${i}"><button type="button" aria-expanded="false"><span class="num">${i + 1}</span><span>${esc(p.t)}</span><span class="st">${esc(p.st)}</span></button><div class="det"><div><p>${p.o}</p><span class="res">${p.r}</span><a class="irslide" href="#cena-${i + 2}" data-ir="${i + 1}">Ver o slide deste passo →</a></div></div></li>`).join("")}</ol>`,
    v: "Cada passo deixa algo que se pode abrir e conferir. Nada aqui é caixa-preta.", cam: "fluxo", camadas: ["base", "fluxo"], acao: "fluxo" },
+ ...CENAS_PASSOS,
  { ato: "Abertura", t: "O Brasil investe em IA mais rápido do que consegue avaliar o próprio modelo de governança.",
    h: `<div class="fatos"><div><b>R$ 23 bi</b>Plano Brasileiro de IA, 2024–2028, em cinco eixos</div><div><b>dez/2024</b>PL 2338 aprovado no Senado; ainda sem parecer na Câmara</div><div><b>jul/2026</b>A UE, referência do PL, adia suas regras de alto risco</div></div><p>Enquanto isso, a avaliação continua sendo relatório: lido uma vez, desatualizado em meses.</p>`,
    v: "Uma pergunta que ninguém responde hoje: o modelo brasileiro ainda faz sentido, agora?", cam: "longe", camadas: [] },
@@ -324,7 +376,7 @@ if (tem3D) {
     const curva = new THREE.QuadraticBezierCurve3(p1, meio, p2);
     const m = basica(COR.brass, .32); const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, 80, .05, 8, false), m); arc.add(tubo);
     arcos[s.id] = { m, topo: curva.getPoint(.5), votos: 0 };
-    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 7 });
+    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 16 });
   });
   grupo("humanos");
 
@@ -478,6 +530,8 @@ function ir(i) {
   setTimeout(() => {
     tx.innerHTML = `<div class="ato">${esc(c.ato)}</div><h1>${esc(c.t)}</h1>${c.h}<div class="valor"><span>Valor</span><div>${esc(c.v)}</div></div>`;
     tx.classList.remove("saindo");
+    const bp = tx.querySelector("[data-passo]"); if (bp) bp.onclick = () => abrirCartao(+bp.dataset.passo);
+    tx.querySelectorAll("[data-ir]").forEach(l => l.onclick = e => { e.preventDefault(); ir(+l.dataset.ir); });
   }, REDUZ ? 0 : 280);
   pontos.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === i ? "step" : "false"));
   $("#contador").textContent = String(i + 1).padStart(2, "0") + " / " + String(CENAS.length).padStart(2, "0");
