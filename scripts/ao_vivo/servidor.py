@@ -243,8 +243,10 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args) -> None:  # no access log: it would hold addresses
         pass
 
-    def _send(self, status: int, body: bytes, kind: str, cache: str = "no-store") -> None:
+    def _send(self, status: int, body: bytes, kind: str, cache: str = "no-store", cors: bool = False) -> None:
         self.send_response(status)
+        if cors:  # lets the public inventory page read whether the room is up; the answer holds no key or personal data
+            self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", cache)
@@ -255,8 +257,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.command != "HEAD":
             self.wfile.write(body)
 
-    def _json(self, obj, status: int = 200) -> None:
-        self._send(status, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+    def _json(self, obj, status: int = 200, cors: bool = False) -> None:
+        self._send(status, json.dumps(obj, ensure_ascii=False).encode(), "application/json; charset=utf-8", cors=cors)
 
     def _is_presenter(self) -> bool:
         return hmac.compare_digest(self.headers.get("X-Chave", "").encode(), self.room.key.encode())
@@ -264,7 +266,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = unquote(urlsplit(self.path).path)
         if path == "/api/estado":
-            return self._json(self.room.state())
+            return self._json(self.room.state(), cors=True)
         if path == "/api/itens":
             return self._json({"itens": self.room.items, "lentes": LENSES, "url": self.public_url, "sala": self.room.name})
         if path in ("/api/moderacao", "/api/resumo"):

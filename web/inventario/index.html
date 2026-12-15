@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Inventário de artefatos · HRAI-GO: Human-centred Regulatory AI, Governance Observatory</title>
+<meta name="description" content="Inventário de tudo o que o HRAI-GO (Human-centred Regulatory AI, Governance Observatory) produziu: relatórios técnicos com pré-visualização e download, apresentação, salas ao vivo, ontologias, dados e código.">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070C16'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E8A33D' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fontes.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<style>
+/* Tudo em rem: a raiz cresce com a largura da tela, então o inventário preenche monitores grandes e continua legível no celular. */
+:root{font-size:clamp(16px,.5vw + 11px,22px);color-scheme:dark;
+  --fundo:var(--color-bg-canvas);--sup:var(--color-bg-surface);--sup2:var(--color-bg-subtle);--sup3:var(--color-bg-muted);
+  --txt:var(--color-text-primary);--txt2:var(--color-text-secondary);--txt3:var(--color-text-tertiary);
+  --linha:var(--color-border-default);--forte:var(--color-border-strong);--latao:var(--color-action-primary-bg);--latao-fg:var(--color-action-primary-fg);
+  --link:var(--color-text-link);--foco:var(--color-border-focus);--ok:var(--color-tone-verdant-fg);--ruim:var(--color-tone-crimson-fg);--iris:var(--color-tone-iris-fg);--lagoa:var(--color-tone-lagoon-fg)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(75rem 40rem at 70% -5%,#14223A 0%,var(--fundo) 62%) fixed,var(--fundo);color:var(--txt);font:400 1rem/1.5 var(--font-sans)}
+a{color:var(--link)}a:hover{color:var(--color-text-linkHover)}
+:focus-visible{outline:.15rem solid var(--foco);outline-offset:.15rem;border-radius:.3rem}
+h1,h2,h3{font-family:var(--font-display);margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.pular{position:absolute;left:-99rem;top:0;background:var(--latao);color:var(--latao-fg);padding:.5rem 1rem;z-index:20}.pular:focus{left:.5rem;top:.5rem}
+.wrap{width:min(96vw,112rem);margin-inline:auto}
+header.topo{padding:clamp(1.2rem,3vw,2.6rem) 0 1rem}
+.marca{display:flex;align-items:center;gap:.6rem;font:700 .95rem var(--font-display);color:var(--txt);text-decoration:none}
+.anel{width:1.1rem;height:1.1rem;border:.2rem solid var(--latao);border-radius:50%}
+.eb{font:500 .78rem/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--latao);margin:1.6rem 0 .6rem}
+h1{font-size:clamp(1.9rem,3.2vw,3.1rem);font-weight:700;max-width:24ch}
+.nome{font:400 clamp(1rem,1.2vw,1.2rem)/1.45 var(--font-sans);color:var(--txt2);max-width:62ch;margin:.9rem 0 0}
+.resumo{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin:1.3rem 0 0;font:500 .85rem var(--font-mono);color:var(--txt3)}
+.resumo b{color:var(--txt);font-weight:600}
+.barra{position:sticky;top:0;z-index:10;background:linear-gradient(var(--fundo) 70%,transparent);padding:.7rem 0 1rem}
+.barra-in{display:flex;flex-wrap:wrap;gap:.6rem .9rem;align-items:center}
+.busca{flex:1 1 18rem;min-width:0;max-width:34rem;display:flex;align-items:center;gap:.5rem;background:var(--sup);border:1px solid var(--linha);border-radius:.8rem;padding:.2rem .8rem}
+.busca:focus-within{border-color:var(--foco)}
+.busca input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;padding:.55rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{background:var(--sup);border:1px solid var(--linha);color:var(--txt2);border-radius:99rem;padding:.35rem .85rem;font:500 .82rem var(--font-sans);cursor:pointer}
+.chip:hover{border-color:var(--forte)}.chip[aria-pressed=true]{background:var(--latao);border-color:var(--latao);color:var(--latao-fg)}
+#cont{margin-left:auto;font:500 .8rem var(--font-mono);color:var(--txt3)}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+@media(min-width:68rem){.corpo{grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem}}
+nav.indice{display:none}
+@media(min-width:68rem){nav.indice{display:block;position:sticky;top:5.2rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto}}
+nav.indice a{display:flex;justify-content:space-between;gap:.6rem;padding:.45rem .7rem;border-radius:.6rem;color:var(--txt2);text-decoration:none;font-size:.92rem}
+nav.indice a:hover{background:var(--sup);color:var(--txt)}nav.indice a[aria-current=true]{background:var(--sup2);color:var(--txt)}
+nav.indice small{font:500 .75rem var(--font-mono);color:var(--txt3)}
+.secao{padding:0 0 2.6rem}.secao>header{margin-bottom:1rem;border-top:1px solid var(--linha);padding-top:1.5rem}
+.secao h2{font-size:clamp(1.5rem,2.2vw,2.2rem)}.secao>header p{margin:.4rem 0 0;color:var(--txt2);max-width:70ch}
+.grupo{margin:1.4rem 0 .6rem;font:500 .78rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--txt3)}
+.grade{display:grid;gap:clamp(.7rem,1.2vw,1.1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr))}
+.card{display:flex;flex-direction:column;gap:.55rem;background:var(--sup);border:1px solid var(--linha);border-radius:1rem;padding:1rem 1.1rem;min-width:0}
+.card:hover{border-color:var(--forte)}
+.card.com-mini{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:.9rem;align-items:start;align-content:start;row-gap:.55rem}
+.card.com-mini>*:not(.mini){grid-column:2}
+.mini{grid-column:1;grid-row:1/span 5;align-self:start;width:5.2rem;height:auto;aspect-ratio:416/588;object-fit:cover;object-position:top;border-radius:.4rem;border:1px solid var(--linha);background:#fff;cursor:pointer}
+.card h3{font-size:1.08rem;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+.card p{margin:0;color:var(--txt2);font-size:.92rem}
+.sel{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.cod{font:600 .72rem var(--font-mono);color:var(--latao);border:1px solid color-mix(in srgb,var(--latao) 45%,transparent);border-radius:.4rem;padding:.1rem .4rem}
+.ver{font:500 .72rem var(--font-mono);color:var(--txt3)}
+.aviso{font:500 .72rem var(--font-mono);color:var(--iris)}
+.acoes{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.3rem}
+.bt{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--linha);background:var(--sup2);color:var(--txt);border-radius:.6rem;padding:.38rem .75rem;font:500 .84rem var(--font-sans);text-decoration:none;cursor:pointer}
+.bt:hover{border-color:var(--forte);color:var(--txt)}
+.bt.pri{background:var(--latao);border-color:var(--latao);color:var(--latao-fg)}.bt.pri:hover{background:var(--color-action-primary-bgHover);color:var(--latao-fg)}
+.bt small{font:500 .72rem var(--font-mono);opacity:.75}
+.salas{display:grid;gap:clamp(.7rem,1.2vw,1.1rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));margin-bottom:1rem}
+.sala{border-color:color-mix(in srgb,var(--latao) 40%,var(--linha));background:linear-gradient(160deg,var(--sup2),var(--sup))}
+.estado{display:inline-flex;align-items:center;gap:.4rem;font:600 .78rem var(--font-mono)}
+.estado i{width:.6rem;height:.6rem;border-radius:50%;background:var(--txt3)}.estado.ok i{background:var(--ok)}.estado.off i{background:var(--ruim)}
+.pc-form{display:flex;gap:.4rem;flex-wrap:wrap}
+.pc-form input{flex:1 1 14rem;min-width:0;background:var(--fundo);border:1px solid var(--linha);border-radius:.6rem;color:var(--txt);padding:.4rem .7rem;font:500 .82rem var(--font-mono)}
+.vazio{padding:2rem 0;color:var(--txt2)}
+footer.rodape{border-top:1px solid var(--linha);margin-top:1rem;padding:1.6rem 0 3rem;color:var(--txt3);font-size:.88rem;display:grid;gap:.4rem}
+dialog{width:min(96vw,80rem);height:min(92vh,60rem);max-width:none;padding:0;border:1px solid var(--forte);border-radius:1rem;background:var(--sup);color:var(--txt)}
+dialog::backdrop{background:#000000B3}
+dialog[open]{display:flex;flex-direction:column}
+.dl-top{display:flex;gap:.8rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--linha)}
+.dl-top h3{font-size:1rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-corpo{flex:1;min-height:0;display:flex;flex-direction:column}
+.dl-corpo iframe{flex:1;width:100%;border:0;background:#fff}
+.dl-corpo pre{flex:1;margin:0;padding:1rem 1.2rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .85rem/1.55 var(--font-mono);color:var(--txt2)}
+.dl-nota{padding:.5rem 1rem;font-size:.82rem;color:var(--txt3);border-top:1px solid var(--linha)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="pular" href="#corpo">Pular para o conteúdo</a>
+<header class="topo wrap">
+  <a class="marca" href="../" aria-label="HRAI-GO, página inicial do observatório"><span class="anel" aria-hidden="true"></span>HRAI-GO</a>
+  <p class="eb">Inventário de artefatos</p>
+  <h1>Tudo o que o projeto já produziu, em um só lugar</h1>
+  <p class="nome"><b>HRAI-GO: Human-centred Regulatory AI, Governance Observatory</b>, plataforma de inteligência regulatória humano–IA. Relatórios para pré-visualizar e baixar, a apresentação, as salas ao vivo, as ontologias, os dados e o código.</p>
+  <p class="resumo" id="resumo" aria-live="polite"></p>
+</header>
+
+<div class="barra"><div class="wrap barra-in" role="search">
+  <label class="busca"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar por título, código (RT-VIS-03), formato…" aria-label="Buscar no inventário" autocomplete="off"></label>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+  <span id="cont" role="status"></span>
+</div></div>
+
+<div class="wrap corpo" id="corpo">
+  <nav class="indice" id="indice" aria-label="Seções"></nav>
+  <main id="seccoes"><noscript><p class="vazio">Este inventário precisa de JavaScript.</p></noscript></main>
+</div>
+
+<footer class="wrap rodape">
+  <span id="gerado"></span>
+  <span>Autor: <b>Jefferson Wellington da Cunha</b>, doutorando (jc@aeonbridge.com · jefferson.cunha@ufpe.br). Patrocínio: <a href="https://aeonbridge.com/">AeonBridge Co.</a></span>
+  <span>Os arquivos desta página são cópias do repositório público; o repositório é a fonte.</span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dl-top"><h3 id="dlg-t"></h3><a class="bt" id="dlg-baixar" download>Baixar</a><button class="bt" id="dlg-x" type="button" autofocus>Fechar</button></div>
+  <div class="dl-corpo" id="dlg-c"></div>
+  <div class="dl-nota" id="dlg-n"></div>
+</dialog>
+
+<script src="inventario.js" onerror="document.getElementById('seccoes').innerHTML='<p class=vazio>Falta gerar o inventário: python3 scripts/build_inventario.py</p>'"></script>
+<script>
+(()=>{
+const D=window.INVENTARIO; if(!D) return;
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}n.append(...kids.filter(Boolean));return n};
+const norm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const kb=b=>b>=1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
+const TIPOS={pdf:"PDF",ontologia:"Ontologia",consulta:"Consulta",texto:"Texto e dados",web:"Páginas",zip:"Pacote",codigo:"Código"};
+const PREVER=new Set(["pdf","md","json","ttl","owl","swrl","rq","tex","toml","sql","txt"]);
+const SALA_OK=/^(https:\/\/([a-z0-9-]+\.)+(trycloudflare\.com|aeonbridge\.io|aeonbridge\.com)|http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?)$/;
+const limpa=u=>(u||"").trim().replace(/\/+$/,"");
+let filtroTipo="", busca="";
+
+/* --- salas ao vivo: a do notebook pode ser trocada aqui, porque o endereço do túnel muda a cada execução --- */
+let salaPC=[new URLSearchParams(location.search).get("pc"),localStorage.getItem("hraigo.salaPc"),D.salas.pc].map(limpa).find(u=>SALA_OK.test(u))||"";
+function cartaoSala(rotulo,url,quem){
+  const est=el("span",{class:"estado"},el("i"),el("span",{text:"verificando"}));
+  const c=el("article",{class:"card sala"},
+    el("div",{class:"sel"},el("span",{class:"cod",text:quem}),est),
+    el("h3",{text:rotulo}),
+    el("p",{text:"Deck de slides com a plateia no celular. O telão e a moderação pedem a chave do apresentador, que nunca é publicada."}),
+    el("div",{class:"acoes"},el("a",{class:"bt pri",href:url+"/p",text:"Participar"}),el("a",{class:"bt",href:url+"/",text:"Deck"}),el("a",{class:"bt",href:url+"/moderar",text:"Moderação"})));
+  fetch(url+"/api/estado",{cache:"no-store",signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():Promise.reject()).then(s=>{
+    est.className="estado ok";est.lastChild.textContent="no ar · "+s.pessoas+(s.pessoas===1?" pessoa":" pessoas")+(s.aberta?"":" · pausada")}).catch(()=>{
+    est.className="estado off";est.lastChild.textContent="sem resposta (túnel fora do ar ou servidor antigo)"});
+  return c}
+function blocoSalas(){
+  const caixa=el("div",{class:"salas"});
+  if(D.salas.vps)caixa.append(cartaoSala("Sala ao vivo na VPS",D.salas.vps,"VPS"));
+  if(salaPC)caixa.append(cartaoSala("Sala ao vivo no notebook do apresentador",salaPC,"NOTEBOOK"));
+  const campo=el("input",{type:"url",placeholder:"https://….trycloudflare.com",value:salaPC,"aria-label":"Endereço do túnel do notebook",inputmode:"url"});
+  const msg=el("span",{class:"ver"});
+  const f=el("form",{class:"pc-form"},campo,el("button",{class:"bt",type:"submit",text:"Usar este endereço"}),msg);
+  f.onsubmit=e=>{e.preventDefault();const u=limpa(campo.value);
+    if(u&&!SALA_OK.test(u)){msg.textContent="Só https em trycloudflare.com, aeonbridge.io ou aeonbridge.com.";return}
+    u?localStorage.setItem("hraigo.salaPc",u):localStorage.removeItem("hraigo.salaPc");location.search=u?"?pc="+encodeURIComponent(u):""};
+  caixa.append(el("article",{class:"card"},el("h3",{text:salaPC?"Trocar o endereço do notebook":"Sala no notebook: informe o endereço"}),
+    el("p",{text:"O túnel do notebook ganha um endereço novo a cada vez que o servidor é iniciado. Cole aqui o endereço mostrado no terminal; ele fica salvo só neste navegador."}),f));
+  return caixa}
+
+/* --- cartões --- */
+function botaoArquivo(a,item){
+  const nome=el("span",{text:a.rotulo});const tam=el("small",{text:kb(a.bytes)});
+  const baixar=el("a",{class:"bt"+(a.tipo==="pdf"?" pri":""),href:a.href,download:a.externo?false:"",target:a.externo?"_blank":false,rel:a.externo?"noopener":false},nome,tam);
+  baixar.title="Baixar "+a.rotulo+" · "+kb(a.bytes);
+  const bs=[];
+  if(!a.externo&&PREVER.has(a.tipo)){
+    const v=el("button",{class:"bt",type:"button",text:"Prever"+(item.arquivos.length>1?" "+a.rotulo:"")});
+    v.onclick=()=>prever(a,item.titulo);bs.push(v)}
+  bs.push(baixar);return bs}
+function cartao(it){
+  const c=el("article",{class:"card"+(it.miniatura?" com-mini":""),"data-id":it.id});
+  if(it.miniatura){const m=el("img",{class:"mini",src:it.miniatura,alt:"Primeira página de "+it.titulo,loading:"lazy",width:"520",height:"735"});
+    const pdf=it.arquivos.find(a=>a.tipo==="pdf");if(pdf)m.onclick=()=>prever(pdf,it.titulo);c.append(m)}
+  const sel=el("div",{class:"sel"});
+  if(it.codigo)sel.append(el("span",{class:"cod",text:it.codigo}));
+  if(it.versao&&it.versao!=="modelo")sel.append(el("span",{class:"ver",text:"v. "+it.versao}));
+  if(it.arquivos.some(a=>a.fora_da_main))sel.append(el("span",{class:"aviso",text:"ainda fora da main"}));
+  if(sel.children.length)c.append(sel);
+  c.append(el("h3",{text:it.titulo}),el("p",{text:it.descricao}));
+  const ac=el("div",{class:"acoes"});
+  for(const a of it.arquivos)ac.append(...botaoArquivo(a,it));
+  for(const l of it.links)ac.append(el("a",{class:"bt"+(it.tipo==="web"?" pri":""),href:l.href,text:l.rotulo,target:/^https?:/.test(l.href)?"_blank":false,rel:/^https?:/.test(l.href)?"noopener":false}));
+  c.append(ac);return c}
+
+/* --- pré-visualização --- */
+const dlg=$("dlg");
+async function prever(a,titulo){
+  $("dlg-t").textContent=titulo+" · "+a.rotulo;$("dlg-baixar").href=a.href;$("dlg-baixar").setAttribute("download","");
+  const corpo=$("dlg-c"),nota=$("dlg-n");corpo.replaceChildren();nota.textContent="";
+  if(a.tipo==="pdf"){corpo.append(el("iframe",{src:a.href,title:"Pré-visualização de "+titulo}));nota.textContent="Se o PDF não aparecer neste navegador, use Baixar."}
+  else{corpo.append(el("pre",{text:"Carregando…"}));
+    try{const r=await fetch(a.href);if(!r.ok)throw 0;let t=await r.text();const LIM=200000;
+      if(t.length>LIM){t=t.slice(0,LIM);nota.textContent="Mostrando os primeiros 200 mil caracteres. Baixe para ver tudo."}
+      corpo.replaceChildren(el("pre",{text:t}))}
+    catch{corpo.replaceChildren(el("pre",{text:"Não foi possível abrir aqui (a pré-visualização de texto precisa de http, não de file://). Use Baixar."}))}}
+  dlg.showModal()}
+$("dlg-x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>$("dlg-c").replaceChildren());
+
+/* --- listagem com filtro --- */
+const indices=D.itens.map(it=>({it,txt:norm([it.titulo,it.descricao,it.codigo,it.grupo,TIPOS[it.tipo],...it.arquivos.map(a=>a.rotulo+" "+a.tipo)].join(" "))}));
+function pinta(){
+  const q=norm(busca).split(/\s+/).filter(Boolean);
+  const vis=new Set(indices.filter(x=>(!filtroTipo||x.it.tipo===filtroTipo)&&q.every(t=>x.txt.includes(t))).map(x=>x.it.id));
+  const raiz=$("seccoes");raiz.replaceChildren();const nav=$("indice");nav.replaceChildren();
+  D.secoes.forEach(s=>{
+    const its=D.itens.filter(i=>i.secao===s.id&&vis.has(i.id));
+    nav.append(el("a",{href:"#"+s.id,"data-s":s.id},el("span",{text:s.titulo}),el("small",{text:its.length})));
+    const sec=el("section",{class:"secao",id:s.id,"aria-labelledby":"h-"+s.id,hidden:!its.length&&(busca||filtroTipo)?true:false},
+      el("header",{},el("h2",{id:"h-"+s.id,text:s.titulo}),el("p",{text:s.texto})));
+    if(s.id==="palestra"&&!busca&&!filtroTipo)sec.append(el("div",{class:"grupo",text:"Salas ao vivo do simulador"}),blocoSalas());
+    const grupos=[...new Set(its.map(i=>i.grupo))];
+    grupos.forEach(g=>{sec.append(el("div",{class:"grupo",text:g}));
+      const gr=el("div",{class:"grade"});its.filter(i=>i.grupo===g).forEach(i=>gr.append(cartao(i)));sec.append(gr)});
+    raiz.append(sec)});
+  $("cont").textContent=vis.size+" de "+D.itens.length;
+  if(!vis.size)raiz.append(el("p",{class:"vazio",text:"Nada encontrado. Tente outro termo ou limpe o filtro."}));
+  observa()}
+function chips(){
+  const caixa=$("chips");const tipos=[["","Tudo"],...Object.entries(TIPOS).filter(([k])=>D.itens.some(i=>i.tipo===k))];
+  tipos.forEach(([k,r])=>{const n=k?D.itens.filter(i=>i.tipo===k).length:D.itens.length;
+    const b=el("button",{class:"chip",type:"button","aria-pressed":k===filtroTipo?"true":"false",text:r+" "+n});
+    b.onclick=()=>{filtroTipo=k;[...caixa.children].forEach((x,i)=>x.setAttribute("aria-pressed",String(tipos[i][0]===k)));pinta()};caixa.append(b)})}
+let obs;function observa(){
+  if(obs)obs.disconnect();const links=[...document.querySelectorAll("#indice a")];
+  obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.setAttribute("aria-current",String(l.dataset.s===e.target.id)))})},{rootMargin:"-20% 0px -70% 0px"});
+  document.querySelectorAll(".secao").forEach(s=>obs.observe(s))}
+
+const n=(t)=>D.itens.filter(i=>i.tipo===t).length;
+$("resumo").append(...[[D.itens.length,"itens"],[n("pdf"),"PDFs"],[n("ontologia"),"ontologias"],[D.secoes.length,"seções"]].map(([v,r])=>el("span",{},el("b",{text:v})," "+r)));
+$("gerado").textContent="Gerado em "+new Date(D.gerado_em).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+" a partir do commit "+D.commit+" ("+D.ramo+").";
+$("q").addEventListener("input",e=>{busca=e.target.value;pinta()});
+chips();pinta();
+if(location.hash){const alvo=document.getElementById(location.hash.slice(1));if(alvo)requestAnimationFrame(()=>alvo.scrollIntoView())}
+})();
+</script>
+</body>
+</html>
