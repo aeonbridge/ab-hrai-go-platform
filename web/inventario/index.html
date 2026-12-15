@@ -41,6 +41,7 @@ h1{font-size:clamp(1.9rem,3.2vw,3.1rem);font-weight:700;max-width:24ch}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chip{background:var(--sup);border:1px solid var(--linha);color:var(--txt2);border-radius:99rem;padding:.35rem .85rem;font:500 .82rem var(--font-sans);cursor:pointer}
 .chip:hover{border-color:var(--forte)}.chip[aria-pressed=true]{background:var(--latao);border-color:var(--latao);color:var(--latao-fg)}
+#dica{flex-basis:100%;margin:0;font-size:.84rem;color:var(--txt2)}
 #cont{margin-left:auto;font:500 .8rem var(--font-mono);color:var(--txt3)}
 .corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
 @media(min-width:68rem){.corpo{grid-template-columns:13.5rem minmax(0,1fr);gap:2.4rem}}
@@ -55,6 +56,7 @@ nav.indice small{font:500 .75rem var(--font-mono);color:var(--txt3)}
 .grade{display:grid;gap:clamp(.7rem,1.2vw,1.1rem);grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr))}
 .card{display:flex;flex-direction:column;gap:.55rem;background:var(--sup);border:1px solid var(--linha);border-radius:1rem;padding:1rem 1.1rem;min-width:0}
 .card:hover{border-color:var(--forte)}
+.card.destaque{border-color:var(--latao);box-shadow:0 0 0 2px var(--latao)}
 .card.com-mini{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:.9rem;align-items:start;align-content:start;row-gap:.55rem}
 .card.com-mini>*:not(.mini){grid-column:2}
 .mini{grid-column:1;grid-row:1/span 5;align-self:start;width:5.2rem;height:auto;aspect-ratio:416/588;object-fit:cover;object-position:top;border-radius:.4rem;border:1px solid var(--linha);background:#fff;cursor:pointer}
@@ -103,6 +105,7 @@ dialog[open]{display:flex;flex-direction:column}
   <label class="busca"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar por título, código (RT-VIS-03), formato…" aria-label="Buscar no inventário" autocomplete="off"></label>
   <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
   <span id="cont" role="status"></span>
+  <p id="dica"></p>
 </div></div>
 
 <div class="wrap corpo" id="corpo">
@@ -130,7 +133,16 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}n.append(...kids.filter(Boolean));return n};
 const norm=s=>(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const kb=b=>b>=1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
-const TIPOS={pdf:"PDF",ontologia:"Ontologia",consulta:"Consulta",texto:"Texto e dados",web:"Páginas",zip:"Pacote",codigo:"Código"};
+const TIPOS={pdf:"Documentos para ler (PDF)",web:"Abrir no navegador",zip:"Baixar o conjunto (ZIP)",ontologia:"Ontologias (.ttl, .owl)",consulta:"Consultas SPARQL",texto:"Textos e dados",codigo:"Código no GitHub"};
+/* O que cada filtro significa, mostrado sob os botões quando ele está ativo. */
+const DICAS={"":"Cada botão filtra por o que você faz com o item: ler, abrir, baixar ou consultar.",
+ pdf:"Relatórios, especificações e artigos. Abrem aqui, em pré-visualização, e podem ser baixados.",
+ web:"Páginas interativas do site: apresentação, salas ao vivo para a plateia, tour 3D, comparador e observatório. Abrem em outra aba.",
+ zip:"Cada pacote é um único .zip com um documento completo: fonte LaTeX, PDF, estilo, referências e esquemas. Serve para baixar tudo de uma vez.",
+ ontologia:"Modelos formais legíveis por máquina, em Turtle (.ttl) e OWL (.owl), com link para a documentação navegável de cada um.",
+ consulta:"Consultas SPARQL (.rq) prontas para rodar sobre as ontologias.",
+ texto:"Documentos em Markdown, JSON, CSV e semelhantes: roteiros, cenários, esquemas e dados de entrada.",
+ codigo:"Scripts, servidores, fluxos de publicação e testes. Não há download aqui: cada item abre no GitHub."};
 const PREVER=new Set(["pdf","md","json","ttl","owl","swrl","rq","tex","toml","sql","txt"]);
 const SALA_OK=/^(https:\/\/([a-z0-9-]+\.)+(trycloudflare\.com|aeonbridge\.io|aeonbridge\.com)|http:\/\/(localhost|127\.0\.0\.1)(:\d{2,5})?)$/;
 const limpa=u=>(u||"").trim().replace(/\/+$/,"");
@@ -227,7 +239,7 @@ function chips(){
   const caixa=$("chips");const tipos=[["","Tudo"],...Object.entries(TIPOS).filter(([k])=>D.itens.some(i=>i.tipo===k))];
   tipos.forEach(([k,r])=>{const n=k?D.itens.filter(i=>i.tipo===k).length:D.itens.length;
     const b=el("button",{class:"chip",type:"button","aria-pressed":k===filtroTipo?"true":"false",text:r+" "+n});
-    b.onclick=()=>{filtroTipo=k;[...caixa.children].forEach((x,i)=>x.setAttribute("aria-pressed",String(tipos[i][0]===k)));pinta()};caixa.append(b)})}
+    b.onclick=()=>{filtroTipo=k;$("dica").textContent=DICAS[k];[...caixa.children].forEach((x,i)=>x.setAttribute("aria-pressed",String(tipos[i][0]===k)));pinta()};caixa.append(b)})}
 let obs;function observa(){
   if(obs)obs.disconnect();const links=[...document.querySelectorAll("#indice a")];
   obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.setAttribute("aria-current",String(l.dataset.s===e.target.id)))})},{rootMargin:"-20% 0px -70% 0px"});
@@ -237,7 +249,11 @@ const n=(t)=>D.itens.filter(i=>i.tipo===t).length;
 $("resumo").append(...[[D.itens.length,"itens"],[n("pdf"),"PDFs"],[n("ontologia"),"ontologias"],[D.secoes.length,"seções"]].map(([v,r])=>el("span",{},el("b",{text:v})," "+r)));
 $("gerado").textContent="Gerado em "+new Date(D.gerado_em).toLocaleString("pt-BR",{dateStyle:"long",timeStyle:"short"})+" a partir do commit "+D.commit+" ("+D.ramo+").";
 $("q").addEventListener("input",e=>{busca=e.target.value;pinta()});
-chips();pinta();
+chips();$("dica").textContent=DICAS[""];pinta();
+/* ?ver=i12,i40 destaca esses itens e rola até o primeiro (link vindo dos nós da apresentação) */
+{const ver=(new URLSearchParams(location.search).get("ver")||"").split(",").filter(Boolean);
+ if(ver.length){const cs=[...document.querySelectorAll(".card[data-id]")].filter(c=>ver.includes(c.dataset.id));
+  cs.forEach(c=>c.classList.add("destaque"));if(cs[0])requestAnimationFrame(()=>cs[0].scrollIntoView({block:"center"}))}}
 if(location.hash){const alvo=document.getElementById(location.hash.slice(1));if(alvo)requestAnimationFrame(()=>alvo.scrollIntoView())}
 })();
 </script>
