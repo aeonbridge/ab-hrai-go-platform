@@ -30,3 +30,17 @@ def test_touch_targets_declare_44px():
     assert re.search(r"\.bt,\.opcao,\.mov\{min-height:44px\}", css)
     assert ".abas button,.reacoes button,#gaveta button,#ficha .fx,#voce,.chip.cta{min-height:44px;min-width:44px}" in camara
     assert "html body.participante #voce{min-height:44px}" in camara and ".pav::before" in camara
+
+
+def test_visual_comparator_has_the_same_content_as_the_table_page():
+    """The visual page is a second rendering of the same graph: same article links and same text values."""
+    import re
+    tabela = (ROOT / "web/comparador/index.html").read_text(encoding="utf-8")
+    visual = (ROOT / "web/comparador/visual/index.html").read_text(encoding="utf-8")
+    hrefs = lambda t: set(re.findall(r"href='(/data/[^']+)'", t))  # noqa: E731
+    assert hrefs(tabela) and hrefs(tabela) == hrefs(visual)
+    for codigo in re.findall(r"<b>([CE]\d\d?)</b>", tabela):
+        assert f"<small>{codigo}</small>" in visual
+    for texto in ("Não é aconselhamento jurídico.", "Validade das codificações.", "Incorporado sem capacidade", "Exposição sem cobertura", "O que é próprio do Brasil"):
+        assert texto in tabela and texto in visual
+    assert "/comparador/visual/" in tabela and "/comparador/" in visual
