@@ -149,7 +149,7 @@ Recomendação: classificar pelos critérios da taxonomia de base, estendida (ca
 \chapter{Ontologia base}\label{cap:base}
 
 \section{O que ela já oferece}
-A ontologia geral v1.1.0 tem 66 classes, 98 propriedades de objeto, 43 de dados e 23 regras \emph{Semantic Web Rule Language} (SWRL) seguras. Ela foi desenhada para ser multinacional: jurisdição, instrumento, versão, dispositivo, requisito, contexto nacional, indicador, tensão, lacuna, afirmação, alternativa, stakeholder, posição e deliberação são classes gerais, não brasileiras.
+A ontologia geral v1.2.0 tem 80 classes, 132 propriedades de objeto, 49 de dados e 29 regras \emph{Semantic Web Rule Language} (SWRL) seguras. Ela foi desenhada para ser multinacional: jurisdição, instrumento, versão, dispositivo, requisito, contexto nacional, indicador, tensão, lacuna, afirmação, alternativa, stakeholder, posição e deliberação são classes gerais, não brasileiras.
 
 Para comparar modelos, ela já tem:
 \begin{itemize}[leftmargin=*]
@@ -477,7 +477,7 @@ A Tabela~\ref{tab:modulos} define a responsabilidade e o estado atual de cada m�
 \toprule
 Módulo & Responsabilidade & Estado atual\\
 \midrule
-Núcleo regulatório (HRAI-GO) & jurisdições, instrumentos, versões, dispositivos, requisitos, status, contexto, proveniência, eventos de mudança, afirmações e evidências & existe (v1.1.0)\\
+Núcleo regulatório (HRAI-GO) & jurisdições, instrumentos, versões, dispositivos, requisitos, status, contexto, proveniência, eventos de mudança, afirmações e evidências & existe (v1.2.0)\\
 Comparativo & taxonomia de base \cite{alanoca2025} com as extensões E1 a E7; codificações e correspondências entre dispositivos & a construir (RF-16)\\
 SCSE & tensões de deliberação, conselho, estratos, assentos, rodadas, posições, cenários, decisões & existe, mas redeclara classes do núcleo num namespace \texttt{example.org} (RF-17)\\
 \bottomrule
@@ -488,7 +488,7 @@ SCSE & tensões de deliberação, conselho, estratos, assentos, rodadas, posiç�
 \noindent Hoje há sobreposição nos dois sentidos:
 \begin{itemize}[leftmargin=*]
   \item a SCSE redeclara \texttt{LegalProvision}, \texttt{NormativeRequirement}, \texttt{LegalStatus}, \texttt{Jurisdiction} e \texttt{ComplianceAssessment} sem importar o núcleo;
-  \item o núcleo v1.1.0 contém classes de deliberação (\texttt{Deliberation}, \texttt{StakeholderPosition}, \texttt{SyntheticStakeholderPerspective}).
+  \item o núcleo (v1.1.0 em diante) contém classes de deliberação (\texttt{Deliberation}, \texttt{StakeholderPosition}, \texttt{SyntheticStakeholderPerspective}).
 \end{itemize}
 A fonte única não exige uma ontologia só. Exige que cada elemento exibido tenha IRI no módulo certo, com ligações explícitas entre os módulos.
 

@@ -29,7 +29,7 @@
 \imprimirfolhaderostorelatorio
 
 \begin{resumorelatorio}
-A plataforma HRAI-GO apresenta o arranjo brasileiro de governança de inteligência artificial (IA) numa câmara 3D ao vivo e numa base de conhecimento. Hoje os 22 componentes exibidos vêm de um cadastro próprio, sem ligação com a ontologia regulatória HRAI-GO (v1.1.0, 66 classes, 98 propriedades de objeto, 43 de dados e 23 regras SWRL), que só é usada em testes. Este relatório propõe um método para que a ontologia passe a ser a fonte de verdade da câmara, em seis etapas: camadas de dados com proveniência, extração candidata com revisão humana, alinhamento SKOS com o modelo exibido, raciocínio por encadeamento para frente com justificativa, propagação de impacto a partir de eventos de mudança e publicação para a interface. Implementamos um motor que executa as regras SWRL diretamente da ontologia e registra, para cada inferência, a cadeia até as triplas declaradas e a fonte. Sobre a instância real do Plano Brasileiro de IA (1.057 triplas), 9 das 23 regras disparam e produzem 56 inferências, idênticas às do verificador já existente no repositório. Num cenário \emph{ilustrativo} de nova versão do PL 2338/2023, 20 regras disparam, uma aplicação é marcada como \emph{potencialmente} afetada com cadeia de seis passos até a captura da fonte, os dispositivos permanecem classificados como proposta e nenhuma inferência afirma status jurídico, conformidade ou publicação. O alinhamento mostra que só 10 dos 22 componentes têm correspondente na instância (5 exatos, 5 próximos): a maior lacuna são os mecanismos do PL, cujos dispositivos ainda não foram extraídos.
+A plataforma HRAI-GO apresenta o arranjo brasileiro de governança de inteligência artificial (IA) numa câmara 3D ao vivo e numa base de conhecimento. Hoje os 22 componentes exibidos vêm de um cadastro próprio, sem ligação com a ontologia regulatória HRAI-GO (v1.2.0, 80 classes, 132 propriedades de objeto, 49 de dados e 29 regras SWRL), que só é usada em testes. Este relatório propõe um método para que a ontologia passe a ser a fonte de verdade da câmara, em seis etapas: camadas de dados com proveniência, extração candidata com revisão humana, alinhamento SKOS com o modelo exibido, raciocínio por encadeamento para frente com justificativa, propagação de impacto a partir de eventos de mudança e publicação para a interface. Implementamos um motor que executa as regras SWRL diretamente da ontologia e registra, para cada inferência, a cadeia até as triplas declaradas e a fonte. Sobre a instância real do Plano Brasileiro de IA (1.057 triplas), na execução original com a v1.1.0, 9 das 23 regras disparam e produzem 56 inferências, idênticas às do verificador já existente no repositório. Num cenário \emph{ilustrativo} de nova versão do PL 2338/2023, 20 regras disparam, uma aplicação é marcada como \emph{potencialmente} afetada com cadeia de seis passos até a captura da fonte, os dispositivos permanecem classificados como proposta e nenhuma inferência afirma status jurídico, conformidade ou publicação. O alinhamento mostra que só 10 dos 22 componentes têm correspondente na instância (5 exatos, 5 próximos): a maior lacuna são os mecanismos do PL, cujos dispositivos ainda não foram extraídos.
 \end{resumorelatorio}
 
 % Listas de ilustrações e de tabelas omitidas: o documento tem 2 figuras e 3 tabelas (menos de 5 de cada tipo).
@@ -60,7 +60,7 @@ O escopo do relatório segue a ordem dos capítulos. O Capítulo~\ref{cap:ontolo
 \chapter{A ontologia HRAI-GO}\label{cap:ontologia}
 
 \section{TBox}
-A ontologia geral (v1.1.0), cuja parte terminológica é chamada de TBox, tem 1.557 triplas, 66 classes, 98 propriedades de objeto e 43 de dados. Ela separa explicitamente categorias que costumam ser confundidas em sistemas de ``compliance'':
+A ontologia geral (v1.2.0), cuja parte terminológica é chamada de TBox, tem 2.153 triplas, 80 classes, 132 propriedades de objeto e 49 de dados. A v1.2.0 acrescenta 14 classes e 6 regras à v1.1.0 (66 classes e 23 regras), em que foram obtidos os experimentos dos capítulos seguintes. A ontologia separa explicitamente categorias que costumam ser confundidas em sistemas de ``compliance'':
 
 \begin{itemize}[leftmargin=*]
   \item \textbf{norma vigente} \emph{versus} \textbf{proposta legislativa} (\texttt{LegislativeProposal} é disjunta de \texttt{EnactedLegalInstrument});
@@ -70,7 +70,7 @@ A ontologia geral (v1.1.0), cuja parte terminológica é chamada de TBox, tem 1.
 \end{itemize}
 
 \section{Regras SWRL}
-As 23 regras, escritas em Semantic Web Rule Language (SWRL) \cite{w3c-swrl}, estão serializadas em Resource Description Framework (RDF) na própria ontologia (\texttt{swrl:Imp}), com uma ressalva em \texttt{rdfs:comment}. Por construção, e verificado pelo teste existente, nenhuma cabeça de regra afirma \texttt{hasLegalStatus}, \texttt{assessmentHasStatus} ou \texttt{releasePublishesCandidate}. As regras marcam relações \emph{potenciais} (``potencialmente afetado'', ``precisa de revisão'') e classificações prudentes (``dispositivo de proposta'', ``requisito prospectivo''), nunca veredictos.
+As 29 regras, escritas em Semantic Web Rule Language (SWRL) \cite{w3c-swrl}, estão serializadas em Resource Description Framework (RDF) na própria ontologia (\texttt{swrl:Imp}), com uma ressalva em \texttt{rdfs:comment}. Por construção, e verificado pelo teste existente, nenhuma cabeça de regra afirma \texttt{hasLegalStatus}, \texttt{assessmentHasStatus} ou \texttt{releasePublishesCandidate}. As regras marcam relações \emph{potenciais} (``potencialmente afetado'', ``precisa de revisão'') e classificações prudentes (``dispositivo de proposta'', ``requisito prospectivo''), nunca veredictos.
 
 \section{Instância do PBIA}
 A ABox (a parte assertiva, com os indivíduos) \texttt{HRAI\_\allowbreak GO\_\allowbreak Regulatory\_\allowbreak BR\_\allowbreak PBIA\_\allowbreak 2025.ttl} tem 1.057 triplas. Entre outros, ela contém:
@@ -151,9 +151,9 @@ O grafo materializado alimenta a interface. Cada bloco, assento, tensão e lacun
 \chapter{Experimentos e resultados}\label{cap:resultados}
 
 \section{E0 · Linha de base: instância real do PBIA}
-Sobre TBox mais ABox (2.614 triplas declaradas), o motor chega ao ponto fixo em 2 rodadas e cerca de 0,1\,s. Ele produz 79 triplas inferidas: 56 por regras SWRL, 16 por \texttt{owl:inverseOf} e 7 por \texttt{rdfs:subClassOf}.
+Sobre TBox mais ABox (2.614 triplas declaradas), o motor chega ao ponto fixo em 2 rodadas e cerca de 0,1\,s. Ele produz 79 triplas inferidas: 56 por regras SWRL, 16 por \texttt{owl:inverseOf} e 7 por \texttt{rdfs:subClassOf}. Esses números são da execução original, com a v1.1.0. Reexecutado em 15/12/2026 com a v1.2.0 e o ABox atual, o mesmo comando dá 3.210 triplas declaradas e 81 inferidas, e 9 das 29 regras disparam; a decomposição por regra e as tabelas abaixo não foram refeitas.
 
-Disparam 9 das 23 regras: R03, R04, R05, R06, R07, R08, R15, R16 e R17. As contagens por regra coincidem exatamente com as do verificador independente que já existia no repositório (\texttt{tests/verify\_regulatory\_instances.py}): R03=20, R04=16, R05=1, R06=1, R07=3, R08=1, R15=1, R16=5, R17=8.
+Na execução original (v1.1.0), disparam 9 das 23 regras: R03, R04, R05, R06, R07, R08, R15, R16 e R17. As contagens por regra coincidem exatamente com as do verificador independente que já existia no repositório (\texttt{tests/verify\_regulatory\_instances.py}): R03=20, R04=16, R05=1, R06=1, R07=3, R08=1, R15=1, R16=5, R17=8.
 
 As 14 regras que não disparam dependem de dispositivos, requisitos, avaliações de conformidade, orçamentos com execução ou limiares de indicador, e nada disso existe na instância. Isso não é defeito da instância: é a consequência correta de o PBIA ser um plano.
 
@@ -172,7 +172,7 @@ As 14 regras que não disparam dependem de dispositivos, requisitos, avaliaçõe
 \end{itemize}
 
 \subsection{Resultado}
-Disparam 20 das 23 regras, e as inferências passam de 79 para 105. Todas as inferências do cenário estão no apêndice~\ref{ap:regras}. As principais:
+Na execução original (v1.1.0), disparam 20 das 23 regras, e as inferências passam de 79 para 105. Reexecutado com a v1.2.0 (29 regras), disparam 20 das 29 e o cenário soma 107 inferências (3.262 triplas declaradas); a lista abaixo não foi refeita. Todas as inferências do cenário estão no apêndice~\ref{ap:regras}. As principais:
 \begin{itemize}[leftmargin=*]
   \item \textbf{R10 e R11}: o evento \emph{potencialmente} afeta os 2 dispositivos e os 2 requisitos.
   \item \textbf{R12 e R13}: a avaliação da aplicação precisa de revisão, e a aplicação fica \emph{potencialmente} impactada pela mudança. Não se afirma não conformidade.
@@ -269,7 +269,7 @@ Também estão fora do grafo a Estratégia Brasileira de Inteligência Artificia
 \end{enumerate}
 
 \section{Ação imediata recomendada}
-Até que os itens 1 e 2 estejam no ar, o slide da apresentação deve dizer o que é verdade. Sugestão de texto: ``o arranjo é descrito por uma ontologia com 66 classes e 23 regras, publicada e testada; a ligação peça a peça com a câmara está em implantação''.
+Até que os itens 1 e 2 estejam no ar, o slide da apresentação deve dizer o que é verdade. Sugestão de texto: ``o arranjo é descrito por uma ontologia com 80 classes e 29 regras, publicada e testada; a ligação peça a peça com a câmara está em implantação''.
 
 \chapter{Limitações e riscos}\label{cap:limitacoes}
 \begin{itemize}[leftmargin=*]
@@ -284,7 +284,7 @@ Até que os itens 1 e 2 estejam no ar, o slide da apresentação deve dizer o qu
 Os comandos abaixo, executados na raiz do repositório, refazem as verificações, os experimentos e este documento.
 
 \begin{lstlisting}
-python3 tests/verify_regulatory_ontology.py      # TBox: 66 classes, 23 regras seguras
+python3 tests/verify_regulatory_ontology.py      # TBox: 80 classes, 29 regras seguras
 python3 tests/verify_regulatory_instances.py     # ABox do PBIA
 python3 scripts/ontologia/experimentos.py        # E0, E1, V1, V2, A1 -> docs/relatorios/ontologia/
 python3 scripts/ontologia/raciocinar.py --extra ontologies/regulatory/cenarios/E1_PL2338_texto_camara.ttl \
@@ -295,7 +295,7 @@ scripts/build-relatorios.sh docs/relatorios/ontologia/relatorio.tex   # XeLaTeX 
 \chapter{Considerações finais}\label{cap:consideracoes}
 O método proposto torna verificável a afirmação de que a câmara é sustentada por uma ontologia que raciocina: cada inferência guarda a regra e as triplas que a produziram, e a cadeia ``por quê?'' chega até a captura da fonte.
 
-Na instância real do PBIA, 9 das 23 regras disparam e produzem 56 inferências, idênticas às do verificador já existente. No cenário \emph{ilustrativo} de nova versão do PL 2338/2023, 20 regras disparam, a aplicação é marcada só como \emph{potencialmente} afetada e nenhuma inferência afirma status jurídico, conformidade ou publicação (V2). A verificação V1 confirma que o motor chegou ao ponto fixo.
+Na instância real do PBIA, na execução original (v1.1.0), 9 das 23 regras disparam e produzem 56 inferências, idênticas às do verificador já existente. No cenário \emph{ilustrativo} de nova versão do PL 2338/2023, 20 regras disparam, a aplicação é marcada só como \emph{potencialmente} afetada e nenhuma inferência afirma status jurídico, conformidade ou publicação (V2). A verificação V1 confirma que o motor chegou ao ponto fixo.
 
 O alinhamento A1 mostra que só 10 dos 22 componentes da câmara têm correspondente na instância. A maior lacuna são os mecanismos do PL, que só existirão no grafo quando os dispositivos forem extraídos de fonte oficial. As recomendações estão no Capítulo~\ref{cap:uso}: gerar \texttt{modelo.js} a partir do grafo e, até lá, ajustar o slide da apresentação para dizer o que é verdade. Continuam em aberto as limitações do Capítulo~\ref{cap:limitacoes}, em especial a instância ainda não revisada, cuja publicação exige as decisões de revisão previstas em M2, e o alinhamento manual, que deve passar por revisão.
 
