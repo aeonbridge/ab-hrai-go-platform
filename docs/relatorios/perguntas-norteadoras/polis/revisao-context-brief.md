@@ -3,6 +3,7 @@
 Revisão do *Context Brief* "Governança de inteligência artificial no Brasil como estratégia de nação — HRAI-GO" (HRAI-GO: Human-centred Regulatory AI, Governance Observatory), gerado pelo Polis (Sphinx, [AeonBridge Co.](https://aeonbridge.com/)). Autor do trabalho: Jefferson Wellington da Cunha. Revisão feita com apoio de IA em 15/12/2026; nenhuma conclusão abaixo foi conferida por especialista humano.
 
 - **Documento revisado:** versão v1 de 12/12/2026, emitida em 15/12/2026, 39 páginas, contexto `ef690b4f-e432-491e-8fa7-21e34c440e5c`.
+- **Contexto online:** https://go.aeonbridge.io/regulation-ai-br (o link curto redireciona para o contexto acima; o acesso depende de conta no Polis, que não verifiquei).
 - **Cópia pública:** `context-brief-polis.pdf` (mesma pasta), com as páginas 1 a 35. Ficam de fora as páginas 36 a 39 (seção 07, Pessoas-Chave), por serem uma lista de pessoas físicas extraída de quadros societários (ver item 8). A cópia completa fica com o autor.
 - **Para que serve no projeto:** é o contexto de onde saem as 31 perguntas do Polis (`polis-perguntas-raw.md`). É hipótese gerada por IA, sem respondentes humanos.
 

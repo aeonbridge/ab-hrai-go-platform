@@ -53,3 +53,4 @@ def test_polis_brief_download_is_linked_and_registered():
     assert f"../inventario/arquivos/{pdf}" in HTML                                    # link do slide do Polis
     assert pdf in (ROOT / "scripts/build_inventario.py").read_text()                  # entra no inventário (cópia em inventario/arquivos)
     assert (ROOT / "docs/relatorios/perguntas-norteadoras/polis/revisao-context-brief.md").is_file()
+    assert "https://go.aeonbridge.io/regulation-ai-br" in HTML                        # contexto no Polis
