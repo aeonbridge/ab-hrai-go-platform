@@ -161,13 +161,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .apr-est.erro i{background:#F59E0B}
 #aprChip{position:fixed;right:max(16px,2vw);bottom:76px;z-index:6;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(7,12,22,.7);border:1px solid rgba(214,226,240,.18);font-size:12px;color:#CBD5E2}
 #aprChip[hidden]{display:none}
-#apresentador{margin-left:6px}
+#apresentador{position:fixed;top:11px;right:calc(max(28px,4vw) + 76px);z-index:6;width:30px;height:30px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:none;color:var(--color-text-tertiary);opacity:.55;cursor:pointer;transition:opacity .2s,color .2s}
+#apresentador:hover,#apresentador:focus-visible,#apresentador[aria-expanded=true]{opacity:1;color:#E8EEF7}
+#apresentador:focus-visible{outline:2px solid #FBBF24;outline-offset:2px}
+@media (pointer:coarse){#apresentador{width:44px;height:44px;top:4px}}
+@media (max-width:900px){#apresentador{right:calc(16px + 76px)}}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="marca" title="HRAI-GO: Human-centred Regulatory AI, Governance Observatory"><i></i>HRAI-GO</div>
 <div id="contador"></div>
+<button id="apresentador" aria-haspopup="dialog" aria-controls="apr" aria-expanded="false" aria-label="Controlar a apresentação pelo celular (tecla P)" title="Controlar pelo celular (P)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></button>
 <article id="texto" class="vidro" aria-live="polite"></article>
 <aside id="qrBox" class="vidro" aria-label="Entre na câmara">
   <div class="ato">Entre agora</div>
@@ -188,7 +193,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="nb" id="ant">← Anterior</button>
   <div id="pontos"></div>
   <button class="nb prim" id="prox">Próxima →</button>
-  <button class="nb" id="apresentador" aria-haspopup="dialog" aria-controls="apr" title="Controlar esta apresentação pelo celular (tecla P)">Celular</button>
 </nav>
 <aside id="apr" class="vidro" role="dialog" aria-modal="false" aria-labelledby="aprT" hidden>
   <h2 id="aprT">Modo apresentador</h2>
