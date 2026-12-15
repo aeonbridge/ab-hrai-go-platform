@@ -49,6 +49,7 @@ MAX_CORPO = 4096
 CANAL_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 SEGREDO_CONTROLE_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 MAX_CANAIS = int(os.environ.get("HRAIGO_MAX_CANAIS", "40"))
+TIPOS_GUARDADOS = ("estado", "lista", "alvos")   # o que um celular novo recebe ao entrar
 MAX_MSG_CONTROLE = 3000          # caracteres do JSON de uma mensagem de controle (a lista de cenas cabe)
 VALIDADE_CANAL = 12 * 3600       # um canal sem uso por 12 h some
 SALA_RE = re.compile(r"^[a-z0-9-]{4,40}$")
@@ -231,7 +232,7 @@ class Controle:
             if d is None:
                 if len(self.canais) >= MAX_CANAIS:
                     return False
-                d = self.canais[canal] = {"h": self.hash(segredo), "subs": set(), "ultimo": None, "uso": agora}
+                d = self.canais[canal] = {"h": self.hash(segredo), "subs": set(), "ultimo": {}, "uso": agora}
             elif not hmac.compare_digest(d["h"], self.hash(segredo)):
                 return False
             d["uso"] = agora
@@ -247,8 +248,8 @@ class Controle:
             if d is None or len(d["subs"]) >= 8:
                 return None
             q: queue.Queue = queue.Queue(maxsize=100)
-            if d["ultimo"]:
-                q.put_nowait(d["ultimo"])        # quem chega agora já vê em que cena o telão está
+            for texto in d["ultimo"].values():
+                q.put_nowait(texto)              # quem chega agora já vê a cena, a lista e os elementos do telão
             d["subs"].add(q)
             d["uso"] = time.monotonic()
             return q
@@ -266,8 +267,8 @@ class Controle:
             if d is None:
                 return False
             d["uso"] = time.monotonic()
-            if de == "deck" and msg.get("tipo") == "estado":
-                d["ultimo"] = texto
+            if de == "deck" and msg.get("tipo") in TIPOS_GUARDADOS:
+                d["ultimo"][msg["tipo"]] = texto
             filas = list(d["subs"])
         for q in filas:
             try:

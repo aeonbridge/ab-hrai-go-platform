@@ -139,8 +139,11 @@ def test_remote_channel_replays_the_last_deck_state_to_a_new_phone():
     c.abrir(CANAL, SEG)
     c.publicar(CANAL, SEG, "deck", {"tipo": "estado", "i": 3})
     c.publicar(CANAL, SEG, "fone", {"a": "prox"})                # comando do celular não vira estado
+    c.publicar(CANAL, SEG, "deck", {"tipo": "alvos", "v": 1, "alvos": []})
+    c.publicar(CANAL, SEG, "deck", {"tipo": "efemero"})            # só estado, lista e alvos são guardados
     q = c.assinar(CANAL, SEG)
-    assert '"i": 3' in q.get_nowait() and q.empty()
+    recebido = [q.get_nowait() for _ in range(2)]
+    assert '"i": 3' in recebido[0] and '"alvos"' in recebido[1] and q.empty()
     c.publicar(CANAL, SEG, "fone", {"a": "ant"})
     assert '"ant"' in q.get_nowait()
 

@@ -36,6 +36,12 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:p
 #lista{display:flex;flex-direction:column;max-height:34vh;overflow:auto;padding-bottom:8px}
 #lista button{border-radius:10px;border:0;background:none;text-align:left;font-size:15px;font-weight:500;padding:12px 8px;min-height:44px;display:flex;gap:10px}
 #lista button[aria-current=step]{background:rgba(31,111,235,.25)}#lista button span{color:#7C8CA3;font-variant-numeric:tabular-nums;min-width:2ch}
+#tela{border:1px solid rgba(214,226,240,.14);border-radius:14px;padding:0 14px 12px}
+#tela summary{min-height:48px}#alvos{display:flex;flex-direction:column;gap:8px;max-height:38vh;overflow:auto}
+#alvos h2{margin:8px 0 0;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#7C8CA3;font-weight:600}
+#alvos button{border-radius:12px;text-align:left;font-size:15px;font-weight:600;padding:12px 14px;min-height:48px;line-height:1.3}
+#alvos .vazio{font-size:14px;color:#9FB0C6;padding:6px 2px}
+.util{display:flex;gap:8px;flex-wrap:wrap}.util button{flex:1;min-height:44px;border-radius:12px;font-size:14px;padding:8px 12px}
 .msg{font-size:15px;line-height:1.5;color:#CBD5E2;padding:20px;text-align:center}
 @media (orientation:landscape) and (max-height:520px){body{flex-direction:row;flex-wrap:wrap}main{flex-direction:row}.botoes{min-height:0}.cena h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -58,6 +64,11 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:p
     <button id="ant" aria-label="Cena anterior">← Voltar</button>
     <button id="prox" aria-label="Próxima cena">Avançar →</button>
   </div>
+  <details id="tela" open>
+    <summary>Na tela <span id="nAlvos" style="color:#7C8CA3;font-weight:500;margin-left:8px"></span></summary>
+    <div class="util"><button id="esc" type="button">Fechar o que abriu</button><button id="sim" type="button">Simular a sala</button></div>
+    <div id="alvos" aria-live="polite"></div>
+  </details>
   <details>
     <summary>Ir para uma cena</summary>
     <div id="lista"></div>
@@ -88,18 +99,33 @@ function pinta(m) {
   $("#proxT").innerHTML = m.prox ? "A seguir: <b></b>" : "Última cena."; if (m.prox) $("#proxT b").textContent = m.prox;
   $("#prog").style.width = ((m.i + 1) / m.n * 100) + "%";
   $("#ant").disabled = m.i === 0; $("#prox").disabled = m.i >= m.n - 1;
-  const L = $("#lista");
-  if (Array.isArray(m.lista) && L.children.length !== m.lista.length) {
-    L.replaceChildren(...m.lista.map((t, j) => { const b = document.createElement("button"); const s = document.createElement("span"); s.textContent = j + 1; b.append(s, t); b.onclick = () => { toque(); enviar({ a: "ir", n: j }); $("details").open = false; }; return b; }));
-  }
-  [...L.children].forEach((b, j) => j === m.i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+  [...$("#lista").children].forEach((b, j) => j === m.i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
 }
+
+function lista(ts) {
+  if (!Array.isArray(ts)) return;
+  $("#lista").replaceChildren(...ts.map((t, j) => { const b = document.createElement("button"); const s = document.createElement("span"); s.textContent = j + 1; b.append(s, t); b.onclick = () => { toque(); enviar({ a: "ir", n: j }); $("#lista").closest("details").open = false; }; return b; }));
+  const at = $("#lista").children[atual]; if (at) at.setAttribute("aria-current", "step");
+}
+let vAlvos = 0;
+function pintaAlvos(m) {
+  vAlvos = m.v; const A = $("#alvos"), itens = m.alvos || [], nodes = []; let g = null;
+  itens.forEach((a, j) => {
+    if (a.g !== g) { g = a.g; const h = document.createElement("h2"); h.textContent = g === "cena" ? "Nesta cena" : g === "cartão" ? "Resumo do passo" : "Documento aberto"; nodes.push(h); }
+    const b = document.createElement("button"); b.type = "button"; b.textContent = a.t;
+    b.onclick = () => { toque(); enviar({ a: "clique", n: j, v: m.v }); }; nodes.push(b);
+  });
+  if (!itens.length) { const p = document.createElement("div"); p.className = "vazio"; p.textContent = "Nada para tocar nesta cena."; nodes.push(p); }
+  A.replaceChildren(...nodes); $("#nAlvos").textContent = itens.length ? itens.length + " itens" : "";
+}
+$("#esc").onclick = () => { toque(); enviar({ a: "esc" }); };
+$("#sim").onclick = () => { toque(); enviar({ a: "simular" }); };
 
 function ligar() {
   if (es) es.close();
   es = new EventSource(`../../api/controle/stream?canal=${encodeURIComponent(canal)}&k=${encodeURIComponent(k)}`);
   es.onopen = () => { selo("", "Procurando o telão…"); enviar({ a: "oi" }); };
-  es.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m.de === "deck" && m.msg && m.msg.tipo === "estado") pinta(m.msg); };
+  es.onmessage = ev => { let m; try { m = JSON.parse(ev.data); } catch (e) { return; } if (m.de !== "deck" || !m.msg) return; if (m.msg.tipo === "estado") pinta(m.msg); else if (m.msg.tipo === "lista") lista(m.msg.lista); else if (m.msg.tipo === "alvos") pintaAlvos(m.msg); };
   es.onerror = () => { selo("erro", "Reconectando…"); if (es.readyState === 2) setTimeout(ligar, 2500); };
 }
 

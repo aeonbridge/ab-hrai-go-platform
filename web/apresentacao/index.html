@@ -731,7 +731,34 @@ var apr = null;
 function aprEstado() {
   if (!apr || !apr.ligado) return;
   const c = CENAS[atual], t = x => String(x || "").slice(0, 72);
-  aprEnviar({ tipo: "estado", i: atual, n: CENAS.length, ato: t(c.ato), t: t(c.t), prox: atual < CENAS.length - 1 ? t(CENAS[atual + 1].t) : "", lista: CENAS.map(x => t(x.t)) });
+  aprEnviar({ tipo: "estado", i: atual, n: CENAS.length, ato: t(c.ato), t: t(c.t), prox: atual < CENAS.length - 1 ? t(CENAS[atual + 1].t) : "" });
+}
+/* elementos da tela que o celular pode tocar: o que está por cima manda (gaveta, depois o cartão, depois o texto da cena) */
+function aprVisivel(el) { return el.offsetParent !== null || getComputedStyle(el).position === "fixed"; }
+function aprColeta() {
+  const camadas = gavetaAberta() ? [["gaveta", "#gaveta"]] : $("#noCard").classList.contains("on") ? [["cartão", "#noCard"], ["cena", "#texto"]] : [["cena", "#texto"]];
+  const els = [], alvos = [];
+  for (const [g, sel] of camadas) $(sel).querySelectorAll("button, a[data-ir]").forEach(el => {
+    if (els.length >= 18 || !aprVisivel(el) || el.disabled) return;
+    const li = el.closest(".passos li"), tit = li ? li.querySelector("button span:nth-child(2)").textContent : "";
+    if (li && el.matches(".irslide") && li.querySelector("button").getAttribute("aria-expanded") !== "true") return; /* o slide do passo só aparece com o passo aberto */
+    const t = (li ? (el.matches(".irslide") ? "Ver o slide: " + tit : li.dataset.i * 1 + 1 + ". " + tit) : el.getAttribute("aria-label") || el.textContent).replace(/\s+/g, " ").trim().slice(0, 56);
+    if (t) { els.push(el); alvos.push({ g, t }); }
+  });
+  return { els, alvos };
+}
+function aprAlvos() {
+  if (!apr || !apr.ligado) return;
+  const { els, alvos } = aprColeta(), chave = JSON.stringify(alvos);
+  if (chave === apr.chave) return;
+  apr.chave = chave; apr.els = els; apr.v = (apr.v || 0) + 1;
+  aprEnviar({ tipo: "alvos", v: apr.v, alvos });
+}
+function aprLista() { aprEnviar({ tipo: "lista", lista: CENAS.map(x => String(x.t || "").slice(0, 56)) }); }
+let aprTimer = 0;
+function aprObserva() {
+  const mo = new MutationObserver(() => { clearTimeout(aprTimer); aprTimer = setTimeout(aprAlvos, 350); });
+  ["#texto", "#noCard", "#gaveta"].forEach(sel => mo.observe($(sel), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }));
 }
 function aprEnviar(msg) { return fetch("../api/controle/enviar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ canal: apr.canal, k: apr.k, de: "deck", msg }) }).catch(() => {}); }
 function aprSelo(estado, texto) {
@@ -760,22 +787,25 @@ async function aprLigar() {
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (m.de !== "fone" || !m.msg) return;
     apr.visto = Date.now(); aprSelo("ok", "Celular conectado");
-    const a = m.msg.a;
-    if (a === "prox" && atual < CENAS.length - 1) ir(atual + 1);
-    else if (a === "ant") ir(atual - 1);
-    else if (a === "ir" && Number.isInteger(m.msg.n)) ir(m.msg.n);
-    else if (a === "oi") aprEstado();
+    const a = m.msg.a, nav = () => { if (gavetaAberta()) fecharGaveta(); };
+    if (a === "prox" && atual < CENAS.length - 1) { nav(); ir(atual + 1); }
+    else if (a === "ant") { nav(); ir(atual - 1); }
+    else if (a === "ir" && Number.isInteger(m.msg.n)) { nav(); ir(m.msg.n); }
+    else if (a === "clique") { const el = m.msg.v === apr.v && apr.els && apr.els[m.msg.n]; if (el && document.contains(el)) el.click(); else { apr.chave = ""; aprAlvos(); } }
+    else if (a === "esc") { if (gavetaAberta()) fecharGaveta(); else fecharCartao(); }
+    else if (a === "simular") simular(12);
+    else if (a === "oi") { aprEstado(); apr.chave = ""; aprAlvos(); }
   };
   es.onerror = () => { if (es.readyState === 2) setTimeout(aprLigar, 3000); };
   clearInterval(apr.vigia); apr.vigia = setInterval(() => { if (apr.visto && Date.now() - apr.visto > 25000) { apr.visto = 0; aprSelo("", "Celular desconectado. Aguardando…"); } }, 5000);
-  aprEstado();
+  aprEstado(); aprLista(); apr.chave = ""; aprAlvos();
 }
 function aprAlterna(ligar) {
   const p = $("#apr"), abrir = ligar === undefined ? p.hidden : ligar;
   p.hidden = !abrir; $("#apresentador").setAttribute("aria-expanded", String(abrir));
   if (abrir) { aprIniciar(); $("#aprFecha").focus(); } else $("#apresentador").focus();
 }
-$("#apresentador").onclick = () => aprAlterna(); $("#aprFecha").onclick = () => aprAlterna(false);
+aprObserva(); $("#apresentador").onclick = () => aprAlterna(); $("#aprFecha").onclick = () => aprAlterna(false);
 function ir(i) {
   i = Math.max(0, Math.min(CENAS.length - 1, i)); if (i === atual) return;
   const c = CENAS[i], tx = $("#texto"); atual = i;
