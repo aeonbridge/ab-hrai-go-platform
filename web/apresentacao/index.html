@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topicos b{font-weight:600;color:#E6ECF5}.topicos em{font-style:normal;font:600 11px/1.6 var(--font-mono);color:var(--c)}.topicos small{grid-column:1/-1;font:500 10.5px/1.3 var(--font-mono);color:#8FA2BA}
 .papeis{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:2px 0 4px}
 .papeis span{font-size:12.5px;line-height:1.25;color:#CBD5E2;border-left:3px solid var(--c);padding:1px 0 1px 7px}.papeis span b{color:#E6ECF5;font-weight:600}
+.baixar{display:inline-block;margin-top:10px;font:600 13.5px/1 var(--font-sans);color:var(--color-text-link);border-bottom:1px solid currentColor;padding-bottom:2px;text-decoration:none}.baixar:before{content:"↓ "}
 .refpasso{margin-top:12px;border:1px solid rgba(214,226,240,.28);background:transparent;color:var(--color-text-link);border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .refpasso:hover,.refpasso:focus-visible{border-color:var(--color-text-link)}
 .passos .irslide{display:inline-block;margin-top:6px;font-size:13px;color:var(--color-text-link)}
@@ -244,12 +245,13 @@ const CENAS_PASSOS = [
    v: "O modelo deixa de ser texto e passa a ser algo que se pode apontar e contestar.", cam: "torre", camadas: ["base", "torre"] }),
  passoCena(4, { t: "O contexto sai do Polis: tensões e perguntas.",
    h: `<p>O Polis recebe o enquadramento da governança de IA e devolve o <b>contexto</b>: atores, fontes e tensões. Para cada tensão, propõe perguntas “e se?” que testam a resposta às três perguntas norteadoras.</p>${fatos([
-     ["10 tensões", "13 atores e 105 fontes, no contexto de 12/12/2026"], ["31 perguntas", "27 “e se?”, em quatro rodadas; 0 respondentes humanos"]])}
+     ["10 tensões", "13 atores, 17 entidades, 11 sinais e 105 fontes (contexto de 12/12/2026)"], ["31 perguntas", "27 “e se?”, em quatro rodadas; 0 respondentes humanos"]])}
      <div class="ex-blk cadeia"><small>Exemplo real · tensão T2, investimento × governança</small>
        <div class="no"><small>Pergunta 1</small><b>Ativo real: infraestrutura ou capacidade de supervisão?</b></div>
        <div class="rel">E se o ativo do PBIA for auditoria e supervisão, não nuvem (R$ 103,25 mi de R$ 23,03 bi)?</div>
        <div class="no"><small>Pergunta 2</small><b>SIA sem ANPD no centro de comando?</b></div>
-       <div class="rel">E se reguladores setoriais liderassem e a ANPD arbitrasse?</div></div>`,
+       <div class="rel">E se reguladores setoriais liderassem e a ANPD arbitrasse?</div></div>
+     <a class="baixar" href="../inventario/arquivos/docs/relatorios/perguntas-norteadoras/polis/context-brief-polis.pdf" download>Baixar o Context Brief do Polis (PDF, 35 páginas)</a>`,
    v: "Hipóteses de IA para testar o modelo, não opinião de pessoas. O modo “Completo” do Polis não rodou, e várias perguntas fogem da tensão.", cam: "arcos", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos"] }),
  passoCena(5, { t: "Um conselho sintético questiona o modelo.",
    h: `<p>Vinte assentos em oito estratos: reguladores, poder público, empresas, pesquisa, sociedade civil, trabalhadores, grupos afetados e infraestrutura. Cada um é uma perspectiva documentada, com fontes e pontos cegos declarados.</p>${fatos([

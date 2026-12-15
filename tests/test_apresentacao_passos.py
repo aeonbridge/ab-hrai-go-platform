@@ -45,3 +45,11 @@ def test_ontology_example_matches_the_instance_files():
 
 def test_ontology_counts_follow_the_current_release():
     assert "80 classes" in HTML and "29 regras" in HTML and "66 classes" not in HTML       # v1.2.0, conferido com rdflib
+
+
+def test_polis_brief_download_is_linked_and_registered():
+    pdf = "docs/relatorios/perguntas-norteadoras/polis/context-brief-polis.pdf"
+    assert (ROOT / pdf).is_file() and (ROOT / pdf).stat().st_size <= 2_000_000        # abaixo do limite de cópia do inventário
+    assert f"../inventario/arquivos/{pdf}" in HTML                                    # link do slide do Polis
+    assert pdf in (ROOT / "scripts/build_inventario.py").read_text()                  # entra no inventário (cópia em inventario/arquivos)
+    assert (ROOT / "docs/relatorios/perguntas-norteadoras/polis/revisao-context-brief.md").is_file()
