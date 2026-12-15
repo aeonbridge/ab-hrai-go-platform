@@ -69,3 +69,11 @@ def test_inventory_references_open_in_a_side_drawer():
     assert 'class="abre"' in html
     assert 'target="_blank" rel="noopener">${esc(it.titulo)}' not in html  # the card items no longer leave the page
     assert "if (gavetaAberta())" in html  # arrow keys do not change scene while the drawer is open
+
+
+def test_three_guiding_questions_have_a_3d_layer():
+    """Step 1 (the three guiding questions) has its own 3D layer: QN1 core, QN2 and QN3 orbiting it."""
+    html = (ROOT / "web/apresentacao/index.html").read_text(encoding="utf-8")
+    assert 'grupo("perguntas")' in html and 'cam: "perguntas", camadas: ["base", "perguntas"]' in html
+    for rotulo in ("QN1 · o que é próprio do Brasil", "QN2 · considerado e não deveria", "QN3 · não considerado e deveria"):
+        assert rotulo in html
