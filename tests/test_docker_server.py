@@ -116,3 +116,10 @@ def test_last_slide_opens_the_real_council_room():
     assert '../conselho/#conselho' in deck and 'telao=1")' not in deck.split("#prox")[-1].split("\n")[0]
     assert "docs/relatorios/perguntas-norteadoras/apresentacao-polis /app/web/conselho" in (ROOT / "Dockerfile").read_text()
     assert "web/conselho" in (ROOT / ".github/workflows/pages.yml").read_text()
+
+
+def test_live_chamber_can_be_moved_by_touch():
+    html = (ROOT / "web/ao-vivo/index.html").read_text()
+    for trecho in ('"pointermove"', "setPointerCapture", "pointercancel", "resetaVista", "stopImmediatePropagation"):
+        assert trecho in html
+    assert "#gl{touch-action:none}" in html
