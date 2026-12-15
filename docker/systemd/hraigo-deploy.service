@@ -1,0 +1,9 @@
+[Unit]
+Description=HRAI-GO: deploy automático (build e troca do contêiner quando a main muda)
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/hraigo/repo/docker/deploy-auto.sh
+TimeoutStartSec=900

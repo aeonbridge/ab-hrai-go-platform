@@ -84,3 +84,17 @@ de carga, que é de Python e compete pelo processador):
 **Não verificado:** VPS real, HTTPS e proxy, Safari/Firefox e celulares reais contra este backend, mais de 150 pessoas, ataques
 (o limite por IP e a assinatura do token foram testados, não uma revisão de segurança), arquitetura amd64.
 A sala do notebook (`servidor.py`) não está nesta imagem.
+
+## Deploy automático
+
+A VPS acompanha a `main`: um timer do systemd roda `docker/deploy-auto.sh` a cada 2 minutos. Se a `main` mudou, ele constrói a
+imagem e só então troca o contêiner; se o build falhar, o contêiner antigo continua no ar. Nada de segredo sai da VPS (o GitHub
+não acessa a máquina). Durante a troca o site fica fora do ar por alguns segundos e o telão reconecta sozinho.
+
+```sh
+# instalação (uma vez, como root na VPS, com o repositório em /opt/hraigo/repo e o .env já criado)
+cp docker/systemd/hraigo-deploy.* /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now hraigo-deploy.timer
+journalctl -u hraigo-deploy -n 20          # histórico
+touch /opt/hraigo/NO_DEPLOY                # congelar (palestra); rm para liberar
+```
+Um push na `main` entra em produção sem revisão: congele antes de uma apresentação.
