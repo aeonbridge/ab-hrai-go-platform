@@ -72,7 +72,7 @@ def test_inventory_references_open_in_a_side_drawer():
 
 
 def test_three_guiding_questions_have_a_3d_layer():
-    """Step 1 (the three guiding questions) has its own 3D layer: QN1 core, QN2 and QN3 orbiting it."""
+    """Step 1 (the three guiding questions) has its own 3D layer: a balance: QN1 pillar anchored on Brazil, QN2 solid blocks, QN3 ghost blocks."""
     html = (ROOT / "web/apresentacao/index.html").read_text(encoding="utf-8")
     assert 'grupo("perguntas")' in html and 'cam: "perguntas", camadas: ["base", "perguntas"]' in html
     for rotulo in ("QN1 · o que é próprio do Brasil", "QN2 · considerado e não deveria", "QN3 · não considerado e deveria"):
