@@ -98,6 +98,11 @@ def test_http_access(room):
         assert call("/api/controle", {"aberta": True}, room.key)[0] == 200
         assert call("/%2e%2e/relatorio-QN.md")[0] == call("/../../../../.env")[0] == 404
         assert call("/api/voto", b"{")[0] == call("/api/voto", b"[1]")[0] == 400
+        # only the public totals may be read from another origin (the inventory page asks whether the room is up)
+        with urllib.request.urlopen(base + "/api/estado") as r:
+            assert r.headers["Access-Control-Allow-Origin"] == "*"
+        with urllib.request.urlopen(base + "/api/itens") as r:
+            assert r.headers["Access-Control-Allow-Origin"] is None
         assert call("/api/voto", b"x" * 5000)[0] == 413
         assert room.key.encode() not in call("/api/itens")[1] + call("/api/estado")[1]
     finally:

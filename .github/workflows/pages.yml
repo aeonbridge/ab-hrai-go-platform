@@ -3,7 +3,12 @@ name: Publicar observatório (GitHub Pages)
 on:
   push:
     branches: [main]  # o ambiente github-pages só aceita deploy da main
-    paths: ['web/**', '.github/workflows/pages.yml']
+    paths: ['web/**', '.github/workflows/pages.yml', 'scripts/build_inventario.py', 'docs/**', 'ontologies/**', 'scenarios/**', 'schemas/**', 'config/**']
+  workflow_run:
+    # the artifact build pushes with [skip ci], so it has to call this workflow itself
+    workflows: ['Build and publish HRAI-GO artifacts']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +22,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -30,6 +36,13 @@ jobs:
         run: |
           printf 'window.HRAIGO_CONFIG = { supabaseUrl: %s, supabaseAnonKey: %s };\n' \
             "$(jq -Rn --arg v "$SUPABASE_URL" '$v')" "$(jq -Rn --arg v "$SUPABASE_ANON_KEY" '$v')" > web/config.js
+      - name: Gerar o inventário de artefatos (web/inventario)
+        env:
+          SALA_PC_URL: ${{ vars.SALA_PC_URL }}
+          SALA_VPS_URL: ${{ vars.SALA_VPS_URL }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          python3 scripts/build_inventario.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
