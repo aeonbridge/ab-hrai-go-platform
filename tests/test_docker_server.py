@@ -116,3 +116,56 @@ def test_last_slide_opens_the_real_council_room():
     assert '../conselho/#conselho' in deck and 'telao=1")' not in deck.split("#prox")[-1].split("\n")[0]
     assert "docs/relatorios/perguntas-norteadoras/apresentacao-polis /app/web/conselho" in (ROOT / "Dockerfile").read_text()
     assert "web/conselho" in (ROOT / ".github/workflows/pages.yml").read_text()
+
+
+# ---- controle remoto da apresentação (modo apresentador)
+CANAL = "canal-de-teste-0123456789"
+SEG = "segredo-de-teste-0123456789"
+
+
+def test_remote_channel_needs_the_secret_to_read_or_write():
+    c = srv.Controle()
+    assert c.abrir(CANAL, SEG)
+    assert c.abrir(CANAL, SEG)                                   # o telão pode reabrir o seu canal
+    assert not c.abrir(CANAL, "outro-segredo-0123456789")        # ninguém toma o canal
+    assert c.assinar(CANAL, "outro-segredo-0123456789") is None
+    assert not c.publicar(CANAL, "outro-segredo-0123456789", "fone", {"a": "prox"})
+    assert c.assinar("canal-que-nao-existe-123", SEG) is None
+    assert SEG not in repr(c.canais)                             # só o hash fica guardado
+
+
+def test_remote_channel_replays_the_last_deck_state_to_a_new_phone():
+    c = srv.Controle()
+    c.abrir(CANAL, SEG)
+    c.publicar(CANAL, SEG, "deck", {"tipo": "estado", "i": 3})
+    c.publicar(CANAL, SEG, "fone", {"a": "prox"})                # comando do celular não vira estado
+    q = c.assinar(CANAL, SEG)
+    assert '"i": 3' in q.get_nowait() and q.empty()
+    c.publicar(CANAL, SEG, "fone", {"a": "ant"})
+    assert '"ant"' in q.get_nowait()
+
+
+def test_remote_channel_limits_channels_and_listeners(monkeypatch):
+    monkeypatch.setattr(srv, "MAX_CANAIS", 2)
+    c = srv.Controle()
+    assert c.abrir("a" * 16, SEG) and c.abrir("b" * 16, SEG) and not c.abrir("c" * 16, SEG)
+    assert all(c.assinar("a" * 16, SEG) for _ in range(8)) and c.assinar("a" * 16, SEG) is None
+
+
+@pytest.mark.parametrize("mudanca", [
+    {"canal": "curto"}, {"canal": "x" * 65}, {"canal": "com espaço 0123456789"}, {"k": "curto"}, {"k": "a/b" + "x" * 20},
+    {"de": "plateia"}, {"msg": "texto"}, {"msg": {"x": "y" * 3100}},
+])
+def test_remote_message_validation(mudanca):
+    with pytest.raises(srv.Invalido):
+        srv.validar_controle({"canal": CANAL, "k": SEG, "de": "fone", "msg": {"a": "prox"}, **mudanca})
+
+
+def test_deck_and_phone_pages_speak_the_channel_protocol():
+    deck = (ROOT / "web/apresentacao/index.html").read_text(encoding="utf-8")
+    fone = (ROOT / "web/apresentacao/controle/index.html").read_text(encoding="utf-8")
+    for trecho in ("api/controle/abrir", "api/controle/stream", "api/controle/enviar", 'id="apresentador"', "aprEstado()"):
+        assert trecho in deck, trecho
+    for trecho in ("api/controle/stream", "api/controle/enviar", "location.hash", 'a: "prox"', 'a: "ant"', 'a: "ir"'):
+        assert trecho in fone, trecho
+    assert 'url.hash = "c="' in deck and 'searchParams.set("k"' not in deck     # o segredo vai no fragmento do QR, nunca na query

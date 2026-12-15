@@ -148,6 +148,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* iPad / toque */
 @media (pointer:coarse){#simular,#ant,#prox{min-height:44px}.passos button{padding:11px 8px}.passos .irslide{padding:13px 0}#noCard .fecha,#gaveta .gv-x{width:44px;height:44px}#noCard li button.abre{min-height:44px;align-items:center}#noCard .mais,#noCard .todos{padding:12px 0}.refpasso{min-height:44px}
  #pontos button{position:relative}#pontos button::after{content:"";position:absolute;inset:-18px -2px}#texto p a,#noCard a{position:relative}#texto p a::after,#noCard a::after{content:"";position:absolute;inset:-12px -6px}}
+
+/* modo apresentador: o QR do controle remoto e o selo de conexão */
+#apr{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);padding:24px;z-index:40;display:flex;flex-direction:column;gap:12px}
+#apr[hidden]{display:none}
+#apr h2{margin:0;font-size:20px}#apr p{margin:0;font-size:14.5px;line-height:1.5;color:#CBD5E2}
+#apr .qr{width:min(240px,64vw);align-self:center}
+.apr-av{font-size:12.5px!important;color:#9FB0C6!important}
+.apr-est{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.apr-est i,#aprChip i{width:10px;height:10px;border-radius:50%;background:#7C8CA3;flex:none}
+.apr-est.ok i,#aprChip.ok i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.apr-est.erro i{background:#F59E0B}
+#aprChip{position:fixed;right:max(16px,2vw);bottom:76px;z-index:6;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(7,12,22,.7);border:1px solid rgba(214,226,240,.18);font-size:12px;color:#CBD5E2}
+#aprChip[hidden]{display:none}
+#apresentador{margin-left:6px}
 </style>
 </head>
 <body>
@@ -174,7 +188,17 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="nb" id="ant">← Anterior</button>
   <div id="pontos"></div>
   <button class="nb prim" id="prox">Próxima →</button>
+  <button class="nb" id="apresentador" aria-haspopup="dialog" aria-controls="apr" title="Controlar esta apresentação pelo celular (tecla P)">Celular</button>
 </nav>
+<aside id="apr" class="vidro" role="dialog" aria-modal="false" aria-labelledby="aprT" hidden>
+  <h2 id="aprT">Modo apresentador</h2>
+  <p>Aponte a câmera do <b>seu</b> celular para o QR code. Ele vira o controle remoto: avança, volta, pula de cena e mostra o tempo.</p>
+  <div class="qr" id="aprQr" role="img" aria-label="QR code do controle remoto"></div>
+  <div id="aprEst" class="apr-est" role="status" aria-live="polite"><i></i><span>Abrindo o canal…</span></div>
+  <p class="apr-av">Quem tiver este QR controla a apresentação. Mostre-o só a você: feche este quadro antes de projetar (tecla P).</p>
+  <button class="nb" id="aprFecha">Fechar</button>
+</aside>
+<div id="aprChip" role="status" hidden><i></i><span>celular</span></div>
 
 <script src="../config.js"></script>
 <script src="../evento.js"></script>
@@ -695,6 +719,59 @@ function acaoEvento() {
 let atual = -1;
 const pontos = $("#pontos");
 CENAS.forEach((c, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Cena " + (i + 1) + ": " + c.t); b.onclick = () => ir(i); pontos.appendChild(b); });
+
+/* ================= modo apresentador: o celular controla a apresentação =================
+   Canal em memória no servidor do contêiner (/api/controle/*). O segredo vai no fragmento (#) do QR code e nunca
+   no endereço que o servidor enxerga. Em hospedagem estática (GitHub Pages) o canal não existe: o painel avisa. */
+var apr = null;
+function aprEstado() {
+  if (!apr || !apr.ligado) return;
+  const c = CENAS[atual], t = x => String(x || "").slice(0, 72);
+  aprEnviar({ tipo: "estado", i: atual, n: CENAS.length, ato: t(c.ato), t: t(c.t), prox: atual < CENAS.length - 1 ? t(CENAS[atual + 1].t) : "", lista: CENAS.map(x => t(x.t)) });
+}
+function aprEnviar(msg) { return fetch("../api/controle/enviar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ canal: apr.canal, k: apr.k, de: "deck", msg }) }).catch(() => {}); }
+function aprSelo(estado, texto) {
+  const e = $("#aprEst"); e.className = "apr-est " + estado; e.querySelector("span").textContent = texto;
+  const ch = $("#aprChip"); ch.hidden = estado !== "ok"; ch.classList.toggle("ok", estado === "ok");
+}
+function aprAleatorio() { const b = crypto.getRandomValues(new Uint8Array(18)); return btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_"); }
+async function aprIniciar() {
+  if (apr) return;
+  let guardado = null; try { guardado = JSON.parse(sessionStorage.getItem("hraigo-apr")); } catch (e) {}
+  apr = guardado && guardado.canal ? guardado : { canal: aprAleatorio(), k: aprAleatorio() };
+  try { sessionStorage.setItem("hraigo-apr", JSON.stringify(apr)); } catch (e) {}
+  const url = new URL("controle/", location.href); url.hash = "c=" + apr.canal + "&k=" + apr.k;
+  const qq = qrcode(0, "M"); qq.addData(url.toString()); qq.make(); $("#aprQr").innerHTML = qq.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  aprLigar();
+}
+async function aprLigar() {
+  try {
+    const r = await fetch("../api/controle/abrir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ canal: apr.canal, k: apr.k }) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) { apr.ligado = false; return aprSelo("erro", "Controle remoto indisponível neste endereço. Use hrai.aeonbridge.ai."); }
+  apr.ligado = true; aprSelo("", "Aguardando o celular…");
+  if (apr.es) apr.es.close();
+  const es = apr.es = new EventSource("../api/controle/stream?canal=" + apr.canal + "&k=" + apr.k);
+  es.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.de !== "fone" || !m.msg) return;
+    apr.visto = Date.now(); aprSelo("ok", "Celular conectado");
+    const a = m.msg.a;
+    if (a === "prox" && atual < CENAS.length - 1) ir(atual + 1);
+    else if (a === "ant") ir(atual - 1);
+    else if (a === "ir" && Number.isInteger(m.msg.n)) ir(m.msg.n);
+    else if (a === "oi") aprEstado();
+  };
+  es.onerror = () => { if (es.readyState === 2) setTimeout(aprLigar, 3000); };
+  clearInterval(apr.vigia); apr.vigia = setInterval(() => { if (apr.visto && Date.now() - apr.visto > 25000) { apr.visto = 0; aprSelo("", "Celular desconectado. Aguardando…"); } }, 5000);
+  aprEstado();
+}
+function aprAlterna(ligar) {
+  const p = $("#apr"), abrir = ligar === undefined ? p.hidden : ligar;
+  p.hidden = !abrir; $("#apresentador").setAttribute("aria-expanded", String(abrir));
+  if (abrir) { aprIniciar(); $("#aprFecha").focus(); } else $("#apresentador").focus();
+}
+$("#apresentador").onclick = () => aprAlterna(); $("#aprFecha").onclick = () => aprAlterna(false);
 function ir(i) {
   i = Math.max(0, Math.min(CENAS.length - 1, i)); if (i === atual) return;
   const c = CENAS[i], tx = $("#texto"); atual = i;
@@ -716,6 +793,7 @@ function ir(i) {
   if (c.acao === "r1") setTimeout(acaoR1, 900);
   if (c.acao === "evento") acaoEvento(); else { $("#evento").classList.remove("on"); }
   try { history.replaceState(null, "", "#cena-" + (i + 1)); } catch (e) {}
+  aprEstado();
 }
 $("#prox").onclick = () => atual === CENAS.length - 1 ? (location.href = "../conselho/#conselho") /* sala real do GOV-BR-001: replay da execução completa de 14/12/2026, com o relógio real */ : ir(atual + 1);
 $("#ant").onclick = () => ir(atual - 1);
@@ -723,7 +801,8 @@ addEventListener("keydown", e => {
   if (gavetaAberta()) { if (e.key === "Escape") fecharGaveta(); return; } /* a gaveta tem o foco: setas e espaço não trocam de cena */
   if ([" ", "Enter"].includes(e.key) && e.target.closest && e.target.closest("#passos")) return; /* o botão do passo trata a tecla */
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
-  if (e.key === "Escape") fecharCartao();
+  if (e.key === "Escape") { fecharCartao(); if (!$("#apr").hidden) aprAlterna(false); }
+  if ((e.key === "p" || e.key === "P") && !e.target.closest("input,textarea")) aprAlterna();
   if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
   if (e.key === "s" || e.key === "S") simular(12);
   if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.().catch(() => {});

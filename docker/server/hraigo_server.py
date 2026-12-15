@@ -7,6 +7,9 @@ O site usa três coisas do Supabase: sessão anônima, ler/gravar a tabela `resp
     GET  /api/respostas        linhas de uma sala (?sala=...&limit=...)
     POST /api/respostas        grava (upsert) a linha da própria pessoa; o pid vem do token, nunca do corpo
     GET  /api/stream           tempo real por Server-Sent Events (?sala=...), alimentado por LISTEN/NOTIFY do Postgres
+    POST /api/controle/abrir   abre um canal de controle remoto da apresentação (o celular do apresentador)
+    POST /api/controle/enviar  publica uma mensagem no canal (do telão ou do celular)
+    GET  /api/controle/stream  mensagens do canal por Server-Sent Events
     GET  /api/saude            verificação de saúde
 
 O navegador continua usando o mesmo código do site: web/vendor/hraigo-db.js imita o trecho do supabase-js que o site chama.
@@ -43,6 +46,11 @@ LIM_ESCRITAS_PID_MIN = int(os.environ.get("HRAIGO_LIM_ESCRITAS_PID_MIN", "90"))
 MAX_PESSOAS_SALA = int(os.environ.get("HRAIGO_MAX_PESSOAS_SALA", "1500"))
 MAX_STREAMS = int(os.environ.get("HRAIGO_MAX_STREAMS", "1500"))
 MAX_CORPO = 4096
+CANAL_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
+SEGREDO_CONTROLE_RE = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
+MAX_CANAIS = int(os.environ.get("HRAIGO_MAX_CANAIS", "40"))
+MAX_MSG_CONTROLE = 3000          # caracteres do JSON de uma mensagem de controle (a lista de cenas cabe)
+VALIDADE_CANAL = 12 * 3600       # um canal sem uso por 12 h some
 SALA_RE = re.compile(r"^[a-z0-9-]{4,40}$")
 SETORES = {"gov", "reg", "leg", "est", "aca", "soc", "pri", "out"}
 CHAVE_RE = re.compile(r"^(setor|q1|q2|q2r1|q3|q4|nome|r:[A-Za-z0-9-]{1,64})$")
@@ -194,6 +202,96 @@ class Difusor:
                 time.sleep(2)
 
 
+# ---------------------------------------------------------------- controle remoto da apresentação
+class Controle:
+    """Canais em memória para o modo apresentador: o telão e o celular trocam mensagens curtas.
+
+    Quem abre o canal escolhe um segredo; o servidor guarda só o hash. Sem o segredo não se lê nem se escreve, e o
+    segredo viaja no fragmento (#) do QR code, que o navegador não envia ao servidor. Nada vai ao banco: se o servidor
+    reinicia, o telão reabre o canal sozinho.
+    """
+
+    def __init__(self):
+        self.canais: dict[str, dict] = {}
+        self.trava = threading.Lock()
+
+    @staticmethod
+    def hash(segredo: str) -> str:
+        return hashlib.sha256(segredo.encode()).hexdigest()
+
+    def _limpa(self, agora: float) -> None:
+        for c in [c for c, d in self.canais.items() if agora - d["uso"] > VALIDADE_CANAL]:
+            del self.canais[c]
+
+    def abrir(self, canal: str, segredo: str) -> bool:
+        agora = time.monotonic()
+        with self.trava:
+            self._limpa(agora)
+            d = self.canais.get(canal)
+            if d is None:
+                if len(self.canais) >= MAX_CANAIS:
+                    return False
+                d = self.canais[canal] = {"h": self.hash(segredo), "subs": set(), "ultimo": None, "uso": agora}
+            elif not hmac.compare_digest(d["h"], self.hash(segredo)):
+                return False
+            d["uso"] = agora
+            return True
+
+    def _canal(self, canal: str, segredo: str) -> dict | None:
+        d = self.canais.get(canal)
+        return d if d and hmac.compare_digest(d["h"], self.hash(segredo)) else None
+
+    def assinar(self, canal: str, segredo: str) -> queue.Queue | None:
+        with self.trava:
+            d = self._canal(canal, segredo)
+            if d is None or len(d["subs"]) >= 8:
+                return None
+            q: queue.Queue = queue.Queue(maxsize=100)
+            if d["ultimo"]:
+                q.put_nowait(d["ultimo"])        # quem chega agora já vê em que cena o telão está
+            d["subs"].add(q)
+            d["uso"] = time.monotonic()
+            return q
+
+    def cancelar(self, canal: str, q: queue.Queue) -> None:
+        with self.trava:
+            d = self.canais.get(canal)
+            if d:
+                d["subs"].discard(q)
+
+    def publicar(self, canal: str, segredo: str, de: str, msg: dict) -> bool:
+        texto = json.dumps({"de": de, "msg": msg}, ensure_ascii=False)
+        with self.trava:
+            d = self._canal(canal, segredo)
+            if d is None:
+                return False
+            d["uso"] = time.monotonic()
+            if de == "deck" and msg.get("tipo") == "estado":
+                d["ultimo"] = texto
+            filas = list(d["subs"])
+        for q in filas:
+            try:
+                q.put_nowait(texto)
+            except queue.Full:
+                pass
+        return True
+
+
+def validar_controle(corpo: object) -> tuple[str, str, str, dict]:
+    if not isinstance(corpo, dict):
+        raise Invalido("corpo deve ser um objeto JSON")
+    canal, k, de, msg = (corpo.get(x) for x in ("canal", "k", "de", "msg"))
+    if not isinstance(canal, str) or not CANAL_RE.match(canal):
+        raise Invalido("canal inválido")
+    if not isinstance(k, str) or not SEGREDO_CONTROLE_RE.match(k):
+        raise Invalido("segredo inválido")
+    if de not in ("deck", "fone"):
+        raise Invalido("remetente inválido")
+    if not isinstance(msg, dict) or len(json.dumps(msg, ensure_ascii=False)) > MAX_MSG_CONTROLE:
+        raise Invalido("mensagem inválida ou grande demais")
+    return canal, k, de, msg
+
+
 # ---------------------------------------------------------------- HTTP
 class Servidor(ThreadingHTTPServer):
     daemon_threads = True
@@ -208,6 +306,8 @@ class H(BaseHTTPRequestHandler):
     difusor: Difusor
     lim_tokens: Limite
     lim_escritas: Limite
+    controle: Controle
+    lim_controle: Limite
 
     def log_message(self, fmt, *a):  # sem IP nos registros
         if os.environ.get("HRAIGO_LOG") == "1":
@@ -260,6 +360,8 @@ class H(BaseHTTPRequestHandler):
                 return self.ler(q)
             if u.path == "/api/stream":
                 return self.fluxo(q)
+            if u.path == "/api/controle/stream":
+                return self.fluxo_controle(q)
             if u.path == "/config.js":
                 return self.enviar(200, ("/* gerado pelo servidor do contêiner */\nwindow.HRAIGO_CONFIG = { supabaseUrl: \"self\", supabaseAnonKey: \"self\" };\n").encode(), "text/javascript; charset=utf-8")
             if u.path == "/evento.js":
@@ -305,6 +407,13 @@ class H(BaseHTTPRequestHandler):
                 return self.json(200, {"pid": pid, "token": assinar(self.segredo, pid)})
             if u.path == "/api/respostas":
                 return self.gravar()
+            if u.path in ("/api/controle/abrir", "/api/controle/enviar"):
+                if not self.lim_controle.ok(self.ip()):
+                    return self.json(429, {"erro": "muitos comandos; espere um instante"})
+                canal, k, de, msg = validar_controle({"de": "deck", "msg": {}, **self.corpo_json()}) if u.path.endswith("abrir") else validar_controle(self.corpo_json())
+                if u.path.endswith("abrir"):
+                    return self.json(200, {"ok": True}) if self.controle.abrir(canal, k) else self.json(403, {"erro": "canal ocupado ou cheio"})
+                return self.json(200, {"ok": True}) if self.controle.publicar(canal, k, de, msg) else self.json(403, {"erro": "canal ou segredo inválido"})
             self.json(404, {"erro": "rota inexistente"})
         except Invalido as e:
             self.json(400, {"erro": str(e)})
@@ -354,6 +463,32 @@ class H(BaseHTTPRequestHandler):
             return self.json(400, {"erro": "o banco recusou o formato", "detalhe": str(e).splitlines()[0]})
         self.json(200, {"ok": True})
 
+    def fluxo_controle(self, q):
+        canal, k = ((q.get(x) or [""])[0] for x in ("canal", "k"))
+        if not CANAL_RE.match(canal) or not SEGREDO_CONTROLE_RE.match(k):
+            return self.json(400, {"erro": "canal ou segredo inválido"})
+        fila = self.controle.assinar(canal, k)
+        if fila is None:
+            return self.json(403, {"erro": "canal ou segredo inválido"})
+        try:
+            self.send_response(200)
+            for h, v in (("Content-Type", "text/event-stream; charset=utf-8"), ("Cache-Control", "no-store"), ("Connection", "keep-alive"), ("X-Accel-Buffering", "no")):
+                self.send_header(h, v)
+            self.end_headers()
+            self.wfile.write(b"retry: 1500\n: aberto\n\n")
+            self.wfile.flush()
+            while True:
+                try:
+                    self.wfile.write(b"data: " + fila.get(timeout=15).encode() + b"\n\n")
+                except queue.Empty:
+                    self.wfile.write(b": ping\n\n")
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+        finally:
+            self.controle.cancelar(canal, fila)
+            self.close_connection = True
+
     def fluxo(self, q):
         sala = (q.get("sala") or [""])[0]
         if not SALA_RE.match(sala):
@@ -388,6 +523,7 @@ def main() -> None:
     H.pool.wait(timeout=30)
     H.difusor = Difusor()
     H.lim_tokens, H.lim_escritas = Limite(LIM_TOKENS_IP_MIN), Limite(LIM_ESCRITAS_PID_MIN)
+    H.controle, H.lim_controle = Controle(), Limite(240)
     threading.Thread(target=H.difusor.ouvir, daemon=True).start()
     srv = Servidor(("0.0.0.0", PORT), H)
     print(f"HRAI-GO no ar em :{PORT} · site {WEB} · sala padrão {SALA_PADRAO}", flush=True)
