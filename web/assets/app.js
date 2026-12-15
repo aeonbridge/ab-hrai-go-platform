@@ -117,6 +117,30 @@ function linkParticipar() { if (EV.linkPublico && EV.sala === SALA) return EV.li
 
 /* ---------- participar ---------- */
 const TOTAL = 5;
+const GUIA = {
+  support: ["Sustentar: diga por que concorda e acrescente uma razão ou um fato do Brasil sobre", "Concordo, porque… (um fato, um caso, uma experiência)"],
+  challenge: ["Contestar: diga em que ponto discorda e por quê, sobre", "Discordo de… porque… (o que o texto deixa de ver)"],
+  evidence: ["Pedir evidência: diga que dado mostraria se é verdade, sobre", "Que dado ou fonte mostraria se isso é verdade?"],
+  amend: ["Propor alternativa: diga o que faria no lugar, sobre", "Em vez disso, eu faria…"] };
+/* Itens que a pessoa vê na mesa: as próprias escolhas dos passos 2 e 4 e até três falas recentes de outras pessoas. */
+function itensMesa() {
+  const out = [], sem = M.seeds.find(x => x.id === S.resp.q1), lac = LACUNAS.find(x => x[0] === S.resp.q3);
+  if (sem) out.push({ id: "q1:" + sem.id, tipo: "Tensão que você priorizou · " + sem.id, titulo: sem.title, texto: sem.desc, curto: "a tensão " + sem.id });
+  if (lac) { const n = (C.esperadoPor[lac[0]] || []).length;
+    out.push({ id: "q3:" + lac[0], tipo: "Lacuna que você marcou", titulo: lac[1], texto: "Nenhum componente do modelo brasileiro cobre esta área" + (n ? `; ${n} estrato${n > 1 ? "s" : ""} do conselho esperava${n > 1 ? "m" : ""} por ela.` : "."), curto: "a lacuna " + lac[1] }); }
+  participantes().filter(p => p.pid !== S.pid && p.q4 && p.q4.v && p.q4.v.tx && !S.ocultar.has(p.pid)).sort((a, b) => (b.q4.ts || 0) - (a.q4.ts || 0)).slice(0, 3)
+    .forEach(p => out.push({ id: "fala:" + p.pid, tipo: "Fala da sala · " + apelido(p.pid, p.setor), titulo: p.q4.v.tx, texto: null, curto: "a fala de " + apelido(p.pid, p.setor) }));
+  return out;
+}
+/* Rótulo do alvo de uma fala, para o telão e a câmara. */
+function rotuloAlvo(a) {
+  if (!a) return "";
+  const [t, id] = [a.slice(0, a.indexOf(":")), a.slice(a.indexOf(":") + 1)];
+  if (t === "q1") { const x = M.seeds.find(z => z.id === id); return x ? "sobre " + x.id + " · " + x.title : ""; }
+  if (t === "q3") { const x = LACUNAS.find(z => z[0] === id); return x ? "sobre a lacuna " + x[1] : ""; }
+  if (t === "fala") return "responde a " + apelido(id, (participantes().find(p => p.pid === id) || {}).setor);
+  return "";
+}
 function renderParticipar() {
   const p = $("#part"), st = S.passo;
   const navegar = (pode, rot) => el("div", { class: "acoes" },
@@ -144,12 +168,27 @@ function renderParticipar() {
         return el("button", { class: "opcao", "aria-pressed": String(S.resp.q3 === k), onclick: () => { registrar("q3", k); render(); } }, el("span", { class: "marca-op" }), l, el("span", { class: "k" }, n ? `esperada por ${n} estrato${n > 1 ? "s" : ""}` : "nenhum estrato esperava")); })),
       reg, navegar(!!S.resp.q3));
   } else if (st === 4) {
+    /* A mesa: a contribuição sempre aponta para algo que a pessoa vê aqui (a tensão e a lacuna que ela marcou,
+       ou uma fala recente de outra pessoa da sala). Sem alvo, contestar ou pedir evidência não tem objeto. */
+    const mesa = itensMesa();
+    let alvo = mesa.some(x => x.id === S.resp.q4?.alvo) ? S.resp.q4.alvo : (mesa[0] || {}).id;
     let mv = S.resp.q4?.mv || "challenge";
-    const ta = el("textarea", { id: "q4t", maxlength: "280", placeholder: "Até 280 caracteres. O que falta nesse debate?", "aria-label": "Sua contribuição" }); ta.value = S.resp.q4?.tx || "";
-    const movs = el("div", { class: "movs", role: "group", "aria-label": "Tipo de contribuição" }, C.movimentos.map(([k, l]) => el("button", { class: "mov", "aria-pressed": String(mv === k), onclick: e => { mv = k; movs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); } }, l)));
-    put(p, ...topo(5, "contribuição", "O que você leva para a mesa?", null), movs, ta, reg,
-      el("div", { class: "acoes" }, el("button", { class: "bt leve", onclick: () => { S.passo--; render(); } }, "Voltar"),
-        el("button", { class: "bt ipe", onclick: async () => { const t = ta.value.trim(); if (t.length > 2) await registrar("q4", { mv, tx: t.slice(0, 280) }); S.passo = 5; render(); } }, "Enviar")));
+    const ta = el("textarea", { id: "q4t", maxlength: "280", "aria-label": "Sua contribuição" }); ta.value = S.resp.q4?.tx || "";
+    const dica = el("p", { class: "apoio mesa-dica", "aria-live": "polite" });
+    const atualiza = () => { const it = mesa.find(x => x.id === alvo); const g = GUIA[mv] || GUIA.challenge;
+      dica.textContent = it ? g[0] + " " + it.curto + "." : "Escolha primeiro o que está na mesa.";
+      ta.placeholder = it ? g[1] : "Escolha um item acima."; envio.disabled = !it; };
+    const cartoes = el("div", { class: "mesa", role: "radiogroup", "aria-label": "O que está na mesa" }, mesa.map(it =>
+      el("button", { class: "opcao mesa-it", role: "radio", "aria-checked": String(it.id === alvo), "aria-pressed": String(it.id === alvo),
+        onclick: e => { alvo = it.id; cartoes.querySelectorAll("button").forEach(b => { const on = b === e.currentTarget; b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-checked", String(on)); }); atualiza(); } },
+        el("span", { class: "marca-op" }), el("span", {}, el("span", { class: "mesa-k" }, it.tipo), el("b", {}, it.titulo), it.texto ? el("span", { class: "mesa-t" }, it.texto) : null))));
+    const movs = el("div", { class: "movs", role: "group", "aria-label": "O que você faz com o item escolhido" }, C.movimentos.map(([k, l]) => el("button", { class: "mov", "aria-pressed": String(mv === k), onclick: e => { mv = k; movs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); atualiza(); } }, l)));
+    const envio = el("button", { class: "bt ipe", onclick: async () => { const t = ta.value.trim(); if (t.length > 2 && alvo) await registrar("q4", { mv, tx: t.slice(0, 280), alvo }); S.passo = 5; render(); } }, "Enviar");
+    put(p, ...topo(5, "contribuição", "O que você leva para a mesa?", "Na mesa estão a tensão e a lacuna que você marcou e as falas mais recentes da sala. Escolha um item e diga o que faz com ele."),
+      el("div", { class: "eyebrow mesa-rot" }, "1 · Na mesa"), cartoes,
+      el("div", { class: "eyebrow mesa-rot" }, "2 · O que você faz com ele"), movs, dica, ta, reg,
+      el("div", { class: "acoes" }, el("button", { class: "bt leve", onclick: () => { S.passo--; render(); } }, "Voltar"), envio));
+    atualiza();
   } else {
     put(p, el("div", { class: "progresso" }, Array.from({ length: TOTAL }, () => el("i", { class: "on" }))),
       el("div", { class: "fim" }, el("div", { class: "eu-id" }, window.PixelAvatar ? el("img", { class: "eu-av", src: PixelAvatar.url(S.pid, 4, "#E9EFF7"), alt: "" }) : null, el("span", {}, "Você é ", el("b", {}, apelido(S.pid, S.setor)))),
@@ -210,7 +249,7 @@ function renderBlocos() {
   const vs = Object.values(C.posicoesEstratos), mediaS = vs.reduce((a, v) => a + v, 0) / vs.length;
   const q3 = LACUNAS.map(([k, l]) => { const e = C.esperadoPor[k] || []; return [l, ps.filter(p => p.q3 && p.q3.v === k).length, el("span", { class: "selo sint" }, e.length ? `esperada por ${e.length} estrato${e.length > 1 ? "s" : ""} na R1` : "nenhum estrato esperava")]; }).sort((a, b) => b[1] - a[1]);
   const n3 = q3.reduce((a, x) => a + x[1], 0);
-  const falas = ps.filter(p => p.q4 && p.q4.v && p.q4.v.tx && !S.ocultar.has(p.pid)).map(p => ({ pid: p.pid, sim: p.sim, mv: p.q4.v.mv, tx: p.q4.v.tx, ts: p.q4.ts || 0, setor: p.setor })).sort((a, b) => b.ts - a.ts);
+  const falas = ps.filter(p => p.q4 && p.q4.v && p.q4.v.tx && !S.ocultar.has(p.pid)).map(p => ({ pid: p.pid, sim: p.sim, mv: p.q4.v.mv, tx: p.q4.v.tx, alvo: p.q4.v.alvo, ts: p.q4.ts || 0, setor: p.setor })).sort((a, b) => b.ts - a.ts);
   const cab = (p, t, n) => el("div", { class: "bloco-cab" }, el("span", { class: "p" }, p), el("h2", {}, t), el("span", { class: "n" }, n));
   put($("#blocos"),
     el("section", { class: "bloco" }, cab("P1", "Quem está na sala", ps.length + " pessoas"),
@@ -227,7 +266,7 @@ function renderBlocos() {
     el("section", { class: "bloco largo" }, cab("P5", "O que a sala trouxe para a mesa", falas.length + " contribuições"),
       !S.textos ? el("p", { class: "apoio" }, "Textos ocultos pelo apresentador.") :
       falas.length ? el("div", { class: "mural" }, falas.slice(0, 12).map(f => el("div", { class: "fala " + f.mv },
-        el("span", { class: "m" }, (C.movimentos.find(m => m[0] === f.mv) || ["", ""])[1]), el("p", {}, f.tx),
+        el("span", { class: "m" }, (C.movimentos.find(m => m[0] === f.mv) || ["", ""])[1] + (f.alvo ? " · " + rotuloAlvo(f.alvo) : "")), el("p", {}, f.tx),
         el("small", {}, (C.setores.find(s => s[0] === f.setor) || ["", "sem setor"])[1] + (f.sim ? " · simulado" : "")),
         el("button", { onclick: () => { S.ocultar.add(f.pid); agendar(); } }, "ocultar")))) : el("p", { class: "apoio" }, "As contribuições aparecem aqui assim que chegam.")));
 }

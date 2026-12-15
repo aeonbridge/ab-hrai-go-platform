@@ -87,6 +87,13 @@ main{max-width:1560px;margin:0 auto}
 .polos span:last-child{text-align:right}
 .eixo-input{width:100%;accent-color:var(--latao);height:44px}
 .movs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.mesa{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.mesa-it{align-items:start}.mesa-it .marca-op{margin-top:2px}
+.mesa-it b{display:block;font-weight:600;color:var(--txt);line-height:1.3}
+.mesa-k{display:block;font:500 11px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--txt-3);margin-bottom:3px}
+.mesa-t{display:block;font-size:14px;color:var(--txt-2);margin-top:4px;line-height:1.4}
+.mesa-rot{margin:4px 0 8px}
+.mesa-dica{margin:0 0 10px;font-size:14.5px}
 .mov{border:1px solid var(--linha-forte);background:transparent;border-radius:999px;padding:8px 14px;font-weight:500;font-size:14.5px;color:var(--txt-2)}
 .mov[aria-pressed="true"]{background:var(--txt);color:var(--fundo);border-color:var(--txt)}
 textarea{width:100%;min-height:120px;border:1px solid var(--color-border-control);background:rgba(7,12,22,.6);border-radius:var(--r-sm);padding:12px;font-size:16px;resize:vertical}
