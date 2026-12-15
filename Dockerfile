@@ -25,6 +25,7 @@ WORKDIR /app
 COPY docker/server /app/docker/server
 COPY docker/db /app/docker/db
 COPY docker/entrypoint.sh /app/docker/entrypoint.sh
+RUN chmod 0755 /app/docker/entrypoint.sh
 COPY web /app/web
 COPY --from=inventario /repo/web/inventario /app/web/inventario
 ENV HRAIGO_WEB=/app/web HRAIGO_PORT=8080 HRAIGO_SALA=cin-1712
