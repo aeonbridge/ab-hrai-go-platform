@@ -289,6 +289,7 @@ def build(sala_pc: str | None, sala_vps: str | None, thumbs: bool = True, out: P
         ("Câmara ao vivo: sala cin-1712", "Sala da palestra de 17/12, no site (Supabase).", "../ao-vivo/?sala=cin-1712", "Salas no site"),
         ("Participar: sala cin-1712", "O que a plateia abre no celular, na sala do site.", "../?sala=cin-1712#participar", "Salas no site"),
         ("Participar: sala ai-ethic-br", "O que a plateia abre no celular, na sala anterior.", "../?sala=ai-ethic-br#participar", "Salas no site"),
+        ("Como usar a plataforma (landing)", "O que a plateia faz no celular, o que o telão mostra e como entrar, com demonstração dos cinco passos.", "../plataforma/", "Ferramentas"),
         ("Tour 3D do Shadow Council", "Percurso guiado, com alternativa sem WebGL.", "../camara/", "Ferramentas"),
         ("Comparador de modelos", "Compara as jurisdições por área.", "../comparador/", "Ferramentas"),
         ("Observatório (página inicial do site)", "Participar, painel, conhecimento e monitoramento.", "../", "Ferramentas"),
