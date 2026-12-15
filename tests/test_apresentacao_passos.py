@@ -9,16 +9,39 @@ HTML = (ROOT / "web/apresentacao/index.html").read_text()
 def test_one_detail_slide_per_step_in_order():
     bloco = HTML[HTML.index("const CENAS_PASSOS = ["):HTML.index("/* ================= cenas ================= */")]
     indices = [int(i) for i in re.findall(r"passoCena\((\d),", bloco)]
-    assert indices == list(range(9))                                   # nove passos, na ordem em que foram feitos
+    assert indices == list(range(10))                                  # dez passos, na ordem em que foram feitos
     assert HTML.count("...CENAS_PASSOS,") == 1
     assert HTML.index("...CENAS_PASSOS,") > HTML.index('acao: "fluxo" },')   # entram depois da cena 1
 
 
 def test_scene_indexes_follow_the_insertion():
-    assert "soCena: 16" in HTML                                         # tensões: era a cena de índice 7, agora 7 + 9
+    assert "soCena: 17" in HTML                                         # tensões: era a cena de índice 7, agora 7 + 10
     assert "Ver o slide deste passo" in HTML and "data-passo" in HTML
 
 
 def test_docs_state_the_new_scene_count():
-    assert "23 cenas" in (ROOT / "web/README.md").read_text()
-    assert "23 cenas" in (ROOT / "scripts/build_inventario.py").read_text()
+    assert "24 cenas" in (ROOT / "web/README.md").read_text()
+    assert "24 cenas" in (ROOT / "scripts/build_inventario.py").read_text()
+
+
+def test_polis_step_comes_before_the_council_and_has_real_questions():
+    assert HTML.index("Gerar o contexto no Polis") < HTML.index("Convocar o conselho")      # na ordem em que foi feito
+    polis = (ROOT / "docs/relatorios/perguntas-norteadoras/polis/polis-perguntas-raw.md").read_text()
+    assert "Ativo real: infraestrutura ou capacidade de supervisão?" in HTML and "Ativo real: infraestrutura ou capacidade de supervisão?" in polis
+    assert "SIA sem ANPD no centro de comando?" in HTML and "SIA sem ANPD no centro de comando?" in polis
+    verif = (ROOT / "docs/relatorios/perguntas-norteadoras/polis/verificacao-polis.md").read_text()
+    assert "10 tensões, 13 atores, 105 fontes em 43 domínios" in verif and "31 perguntas, 27 especulativas" in verif
+
+
+def test_ontology_example_matches_the_instance_files():
+    ttl = (ROOT / "ontologies/regulatory/instances/br/HRAI_GO_Regulatory_BR_PL2338.ttl").read_text()
+    assert "82e264056ab6" in ttl and "82e264056ab6" in HTML                                 # hash do instantâneo da fonte
+    assert "Art. 45 · O Poder Executivo é autorizado a estabelecer o Sistema Nacional de Regulação e Governança" in ttl
+    geral = (ROOT / "ontologies/regulatory/HRAI_GO_Regulatory_General.ttl").read_text()
+    for termo in ("LegislativeProposal", "LegalInstrumentVersion", "LegalProvision", "SourceSnapshot",
+                  "hasVersion", "versionContainsProvision", "publishedAtSource"):
+        assert f"hrai:{termo}" in geral and f"hrai:{termo}" in HTML
+
+
+def test_ontology_counts_follow_the_current_release():
+    assert "80 classes" in HTML and "29 regras" in HTML and "66 classes" not in HTML       # v1.2.0, conferido com rdflib

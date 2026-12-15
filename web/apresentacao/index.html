@@ -31,6 +31,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chip{font:500 12px/1 var(--font-mono);padding:7px 11px;border-radius:999px;border:1px solid rgba(214,226,240,.22);color:var(--color-text-secondary);display:inline-flex;gap:7px;align-items:center}
 .chip i{width:10px;height:10px;display:inline-block}
+#texto.denso{width:min(560px,45vw);max-height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:thin;padding:24px 28px 20px}
+#texto.denso h1{font-size:clamp(26px,2.5vw,36px);margin:6px 0 10px}#texto.denso p{font-size:15px;line-height:1.45;margin-bottom:8px}
+#texto.denso .fatos{gap:5px;margin:8px 0 2px}#texto.denso .fatos div{font-size:13.5px;grid-template-columns:88px 1fr;gap:10px}#texto.denso .fatos b{font-size:12px}
+#texto.denso .valor{margin-top:10px;padding:9px 12px}#texto.denso .valor span{margin-bottom:4px}#texto.denso .valor div{font-size:14px;line-height:1.35}
+#texto.denso .refpasso{margin-top:8px;padding:7px 14px;font-size:14px}#texto.denso .ex-blk{margin:8px 0 0;padding:8px 10px 6px}
+.ex-blk{margin:12px 0 2px;border:1px solid rgba(214,226,240,.16);border-radius:12px;padding:10px 12px 8px;background:rgba(7,12,22,.35)}
+.ex-blk>small{display:block;font:500 10.5px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-tone-ochre-fg);margin-bottom:8px}
+.cadeia .no{border-left:2px solid var(--color-text-link);padding:2px 0 2px 10px}
+.cadeia .no small{display:block;font:500 10.5px/1.3 var(--font-mono);color:var(--color-text-link)}
+.cadeia .no b{display:block;font-weight:600;font-size:13px;line-height:1.3;color:#E6ECF5}
+.cadeia .rel{font:500 10.5px/1.5 var(--font-mono);color:var(--color-tone-ochre-fg);padding:0 0 0 10px;border-left:2px dotted rgba(214,226,240,.25)}
+#texto .ex-blk .nota{font-size:12.5px;line-height:1.4;color:#9FB0C6;margin:6px 0 0}
+.barra{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;margin:2px 0 6px}.barra i{display:block}
+.legenda-forca{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:#CBD5E2;margin-bottom:6px}.legenda-forca span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.topicos div{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:5px 0;border-top:1px solid rgba(214,226,240,.1);font-size:13px}
+.topicos b{font-weight:600;color:#E6ECF5}.topicos em{font-style:normal;font:600 11px/1.6 var(--font-mono);color:var(--c)}.topicos small{grid-column:1/-1;font:500 10.5px/1.3 var(--font-mono);color:#8FA2BA}
+.papeis{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:2px 0 4px}
+.papeis span{font-size:12.5px;line-height:1.25;color:#CBD5E2;border-left:3px solid var(--c);padding:1px 0 1px 7px}.papeis span b{color:#E6ECF5;font-weight:600}
 .refpasso{margin-top:12px;border:1px solid rgba(214,226,240,.28);background:transparent;color:var(--color-text-link);border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .refpasso:hover,.refpasso:focus-visible{border-color:var(--color-text-link)}
 .passos .irslide{display:inline-block;margin-top:6px;font-size:13px;color:var(--color-text-link)}
@@ -163,14 +181,15 @@ const nInf = M.components.filter(c => c.basis === "inferred").length;
 const LASTRO = window.HRAIGO_LASTRO || { total: 0, comLastro: 0, semLastro: 1 };
 
 /* ================= passo a passo =================
-   Os números vêm do modelo gerado (M) e da ontologia; nenhum é digitado à mão, exceto 66 classes e 23 regras,
+   Os números vêm do modelo gerado (M) e da ontologia; nenhum é digitado à mão, exceto 80 classes e 29 regras (ontologia v1.2.0, conferidas com tests/verify_regulatory_ontology.py e rdflib),
    que a cena 3 já afirma. Estado: feito (já existe no repositório), ao vivo (acontece nesta sala), demonstração (ilustrativo). */
 const ASSENTOS = M.strata.reduce((a, s) => a + s.seats, 0);
 const PASSOS = [
  { t: "Três perguntas", st: "feito", o: "Tudo parte de três perguntas norteadoras: o que é próprio do Brasil, o que se considera e não deveria, e o que falta e deveria.", r: "A primeira ancora; as outras duas derivam dela." },
  { t: "Reunir as fontes", st: "feito", o: "Leis, planos e normas do Brasil e de outras jurisdições, reunidos como documentos com origem registrada.", r: "Cada fato aponta para o documento de onde veio." },
- { t: "Dar um vocabulário comum", st: "feito", o: "Uma ontologia fixa o que é lei, plano, instituição ou mecanismo, e o que é só proposta.", r: "66 classes · 23 regras" },
+ { t: "Dar um vocabulário comum", st: "feito", o: "Uma ontologia fixa o que é lei, plano, instituição ou mecanismo, e o que é só proposta.", r: "80 classes · 29 regras" },
  { t: "Montar o modelo brasileiro", st: "feito", o: `As peças do arranjo, ligadas às áreas de governança, cada uma com a sua força jurídica. ${nInf} ainda estão a confirmar.`, r: `${M.components.length} peças · ${M.topics.length} áreas` },
+ { t: "Gerar o contexto no Polis", st: "feito", o: "No Polis, o contexto da governança de IA no Brasil gera as tensões e, para cada uma, perguntas do tipo “e se?” que testam a resposta às três perguntas norteadoras. São hipóteses de IA, sem respondentes humanos.", r: "10 tensões · 31 perguntas" },
  { t: "Convocar o conselho", st: "feito", o: `Perspectivas sintéticas em oito estratos, com fontes e pontos cegos declarados. Onde não há fonte, a cadeira fica vazia.`, r: `${ASSENTOS} assentos · ${M.unrep.length} cadeiras vazias` },
  { t: "Perguntar antes de mostrar", st: "feito", o: "Às cegas, cada assento diz o que um arranjo nacional deveria cobrir. Só depois o código cruza isso com o modelo.", r: `${LACUNAS.length} áreas sem nenhum componente` },
  { t: "Achar o conflito real", st: "feito", o: "Tensões em que objetivos legítimos puxam para lados opostos, e não consenso confortável.", r: `${M.seeds.length} tensões-semente` },
@@ -184,7 +203,21 @@ const PASSOS = [
    de docs/ai-regulations (14 PDFs em 5 jurisdições). */
 const fatos = linhas => `<div class="fatos">${linhas.map(([b, t]) => `<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
 const refBtn = i => `<button type="button" class="refpasso" data-passo="${i}">Referências deste passo</button>`;
-const passoCena = (i, o) => ({ ato: `Passo ${i + 1} de 9 · ${PASSOS[i].st}`, t: o.t, h: o.h + refBtn(i), v: o.v, cam: o.cam, camadas: o.camadas, ...(o.acao ? { acao: o.acao } : {}) });
+const FORCA = { inForce: ["em vigor", "#38C2B4"], proposedOnly: ["só proposta", "#A78BFA"], inferredOnly: ["só inferida", "#E8A33D"], none: ["sem cobertura", "#6F7F95"] };
+const cadeia = (nos, nota) => `<div class="ex-blk cadeia"><small>Exemplo real, da ontologia</small>${nos.map((n, k) => (k ? `<div class="rel">${n[2]}</div>` : "") + `<div class="no"><small>${n[0]}</small><b>${n[1]}</b></div>`).join("")}<p class="nota">${nota}</p></div>`;
+const exTaxonomia = () => {
+  const n = M.topics.length, ct = k => M.topics.filter(t => t.strength === k).length;
+  const ordem = ["inForce", "proposedOnly", "inferredOnly", "none"];
+  const amostra = ["risk-classification", "oversight-institutions", "impact-assessment", "compute-infrastructure"].map(id => M.topics.find(t => t.id === id)).filter(Boolean);
+  return `<div class="ex-blk"><small>Exemplo: a taxonomia de áreas (${n})</small>
+    <div class="barra">${ordem.map(k => `<i style="flex:${ct(k)};background:${FORCA[k][1]}"></i>`).join("")}</div>
+    <div class="legenda-forca">${ordem.map(k => `<span style="--c:${FORCA[k][1]}">${ct(k)} ${FORCA[k][0]}</span>`).join("")}</div>
+    <div class="topicos">${amostra.map(t => `<div style="--c:${FORCA[t.strength][1]}"><b>${t.label}</b><em>${FORCA[t.strength][0]}</em><small>${t.id} · ${t.comps.length} peça${t.comps.length === 1 ? "" : "s"} ligada${t.comps.length === 1 ? "" : "s"}</small></div>`).join("")}</div></div>`;
+};
+const exPapeis = () => `<div class="ex-blk"><small>Exemplo: quem ocupa a mesa (${ASSENTOS} assentos)</small>
+    <div class="papeis">${M.strata.map(e => `<span style="--c:${e.id === "regulators" || e.id === "research" || e.id === "publicOperators" ? "#38C2B4" : "#6F7F95"}"><b>${e.label}</b> · ${e.seats}</span>`).join("")}</div>
+    <p class="nota">Verde: modelo de raciocínio profundo; cinza: padrão. Papéis fora dos assentos: <b>crítico</b> (modelo de outro provedor que o autor da tese), <b>sintetizador</b> (descreve as tensões e os próximos passos), <b>curador</b> (agrupa o contexto de cada rodada; nesta execução foi código, não modelo) e <b>revisor humano</b> (decide cada proposta; o conselho só propõe).</p></div>`;
+const passoCena = (i, o) => ({ ato: `Passo ${i + 1} de ${PASSOS.length} · ${PASSOS[i].st}`, t: o.t, h: o.h + refBtn(i), v: o.v, cam: o.cam, camadas: o.camadas, ...(o.acao ? { acao: o.acao } : {}) });
 const CENAS_PASSOS = [
  passoCena(0, { t: "Tudo parte de três perguntas, e uma delas ancora as outras.",
    h: `<p>A primeira pergunta é sobre o país. As outras duas só valem à luz dela, e cada item delas cita a especificidade brasileira em que se apoia.</p>${fatos([
@@ -197,38 +230,52 @@ const CENAS_PASSOS = [
    v: "Dá para conferir qualquer afirmação no documento de origem.", cam: "longe", camadas: ["base"] }),
  passoCena(2, { t: "Depois, um vocabulário que o computador respeita.",
    h: `<p>Uma ontologia define o que é lei, plano, instituição ou mecanismo, e separa o que vincula do que é só proposta. Regras formais dizem o que uma mudança afeta.</p>${fatos([
-     ["66 classes", "os tipos de coisa que existem neste domínio"], ["23 regras", "a lógica que propaga o impacto de uma mudança"], ["Regra-mãe", "proposta nunca parece obrigação"]])}`,
+     ["80 classes", "os tipos de coisa que existem neste domínio"], ["29 regras", "a lógica que propaga o impacto de uma mudança"]])}${cadeia([
+     ["Proposta legislativa · hrai:LegislativeProposal", "PL 2338/2023, marco regulatório da IA"],
+     ["Versão · hrai:LegalInstrumentVersion", "Texto aprovado pelo Senado em 10/12/2024", "hrai:hasVersion"],
+     ["Dispositivo · hrai:LegalProvision", "Art. 45 · autoriza o Poder Executivo a estabelecer o Sistema Nacional de Regulação e Governança de IA (SIA)", "hrai:versionContainsProvision"],
+     ["Fonte · hrai:SourceSnapshot", "PDF do inteiro teor na Câmara, 17/03/2025, com hash SHA-256 82e264056ab6…", "hrai:publishedAtSource (da versão)"]],
+     "Cada fato aponta para a fonte. O tipo “proposta” nunca é lido como lei em vigor.")}`,
    v: "Sem vocabulário comum, cada pessoa e cada modelo entende uma coisa diferente.", cam: "torre", camadas: ["base", "torre", "grafo"] }),
  passoCena(3, { t: "Com o vocabulário, o modelo brasileiro vira algo que se vê.",
    h: `<p>As peças do arranjo (leis, planos, instituições, mecanismos e recursos) ligadas às áreas de governança. A cor diz a força jurídica de cada uma.</p>${fatos([
      [`${M.components.length} peças`, "empilhadas por tipo na torre"], [`${M.topics.length} áreas`, "da taxonomia de governança"], [`${nInf} a confirmar`, "ainda inferidas, sem confirmação"],
-     [`${LASTRO.comLastro} de ${LASTRO.total}`, "já ligadas a indivíduos da ontologia; as demais levam o selo “sem lastro”"]])}`,
+     [`${LASTRO.comLastro} de ${LASTRO.total}`, "já ligadas a indivíduos da ontologia; as demais levam o selo “sem lastro”"]])}${exTaxonomia()}`,
    v: "O modelo deixa de ser texto e passa a ser algo que se pode apontar e contestar.", cam: "torre", camadas: ["base", "torre"] }),
- passoCena(4, { t: "Um conselho sintético questiona o modelo.",
+ passoCena(4, { t: "O contexto sai do Polis: tensões e perguntas.",
+   h: `<p>O Polis recebe o enquadramento da governança de IA e devolve o <b>contexto</b>: atores, fontes e tensões. Para cada tensão, propõe perguntas “e se?” que testam a resposta às três perguntas norteadoras.</p>${fatos([
+     ["10 tensões", "13 atores e 105 fontes, no contexto de 12/12/2026"], ["31 perguntas", "27 “e se?”, em quatro rodadas; 0 respondentes humanos"]])}
+     <div class="ex-blk cadeia"><small>Exemplo real · tensão T2, investimento × governança</small>
+       <div class="no"><small>Pergunta 1</small><b>Ativo real: infraestrutura ou capacidade de supervisão?</b></div>
+       <div class="rel">E se o ativo do PBIA for auditoria e supervisão, não nuvem (R$ 103,25 mi de R$ 23,03 bi)?</div>
+       <div class="no"><small>Pergunta 2</small><b>SIA sem ANPD no centro de comando?</b></div>
+       <div class="rel">E se reguladores setoriais liderassem e a ANPD arbitrasse?</div></div>`,
+   v: "Hipóteses de IA para testar o modelo, não opinião de pessoas. O modo “Completo” do Polis não rodou, e várias perguntas fogem da tensão.", cam: "arcos", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos"] }),
+ passoCena(5, { t: "Um conselho sintético questiona o modelo.",
    h: `<p>Vinte assentos em oito estratos: reguladores, poder público, empresas, pesquisa, sociedade civil, trabalhadores, grupos afetados e infraestrutura. Cada um é uma perspectiva documentada, com fontes e pontos cegos declarados.</p>${fatos([
-     [`${ASSENTOS} assentos`, `em ${M.strata.length} estratos, sobre 8 modelos de 4 provedores`], [`${M.unrep.length} vazias`, "sem fonte suficiente, a cadeira fica vazia"], ["Limite", "perspectivas geradas por modelos; não representam pessoas, órgãos ou grupos reais"]])}`,
+     [`${ASSENTOS} assentos`, `em ${M.strata.length} estratos, sobre 8 modelos de 4 provedores`], [`${M.unrep.length} vazias`, "sem fonte suficiente, a cadeira fica vazia"], ["Limite", "perspectivas geradas por modelos; não representam pessoas, órgãos ou grupos reais"]])}${exPapeis()}`,
    v: "Pluralidade barata e rápida para testar o modelo antes de levá-lo a pessoas. Não as substitui.", cam: "anel", camadas: ["base", "torre", "assentos", "vazias"] }),
- passoCena(5, { t: "O conselho responde às cegas, antes de ver o modelo.",
+ passoCena(6, { t: "O conselho responde às cegas, antes de ver o modelo.",
    h: `<p>Na rodada 1, cada assento diz o que um arranjo nacional deveria cobrir, sem ver o modelo. Só depois o código cruza essas expectativas com o que o modelo cobre.</p>${fatos([
      ["R1", "20 assentos, 20 turnos, sem ver o modelo"], [`${LACUNAS.length} lacunas`, "áreas sem nenhum componente"], ["Quem cruza", "o código, não um modelo de linguagem"]])}`,
    v: "As lacunas aparecem sem viés de ancoragem: ninguém viu o modelo antes de dizer o que faltava.", cam: "cupula", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas"], acao: "r1" }),
- passoCena(6, { t: "O que importa é onde há conflito de verdade.",
+ passoCena(7, { t: "O que importa é onde há conflito de verdade.",
    h: `<p>Tensões em que objetivos legítimos puxam para lados opostos, como continuidade do plano versus supervisão. O debate gasta tempo onde há disputa, não onde há consenso confortável.</p>${fatos([
      [`${M.seeds.length} tensões`, "semente, ligadas às áreas"], ["R3", "38 contestações e 29 apoios entre os assentos"], ["R4", "12 teses revistas, nenhuma retirada"],
      ["Ao fim", "uma tensão aberta: ciência aberta para modelos em português contra a falta de estimativa de capacidade, energia e custeio"]])}`,
    v: "Tempo de decisão gasto no que está em disputa, não no que é consenso confortável.", cam: "arcos", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos"] }),
- passoCena(7, { t: "Então a sala entra, ao lado do conselho.",
+ passoCena(8, { t: "Então a sala entra, ao lado do conselho.",
    h: `<p>Cada pessoa entra pelo QR code e marca a tensão e a lacuna mais urgentes. Humanos ficam ao lado dos agentes, sem somar.</p>${fatos([
      ["5 perguntas", "uma por tela, no celular, sem cadastro"], [`${SETORES.length} setores`, "cada um com o seu arco na plateia"], ["Pauta", "onde sala e conselho divergem"]])}`,
    v: "Participação que se vê acontecer. Humanos ao lado dos agentes, nunca somados a eles.", cam: "sala", camadas: ["base", "torre", "assentos", "vazias", "cupula", "lacunas", "arcos", "humanos"] }),
- passoCena(8, { t: "O fim não é um relatório: o modelo reabre quando o mundo muda.",
+ passoCena(9, { t: "O fim não é um relatório: o modelo reabre quando o mundo muda.",
    h: `<p>Demonstração do ciclo, não de um evento real: o evento normativo é detectado, as regras marcam o que reler, o conselho reavalia e uma pessoa ratifica, com nome.</p><div class="ciclo" id="ciclo"><div><b>Detectar</b>fonte oficial</div><div><b>Reabrir</b>regras marcam</div><div><b>Reler</b>conselho reavalia</div><div class="humano"><b>Ratificar</b>pessoa decide</div><div><b>Publicar</b>nova versão</div></div>`,
    v: "Conclusões com prazo de validade. Nada muda de status sem revisão humana registrada.", cam: "evento", camadas: ["base", "torre", "grafo", "assentos", "vazias"], acao: "evento" })
 ];
 
 /* ================= cenas ================= */
 const CENAS = [
- { ato: "Passo a passo", t: "Nove passos, da pergunta à sala.",
+ { ato: "Passo a passo", t: "Dez passos, da pergunta à sala.",
    h: `<p>O que foi feito, na ordem em que foi feito. Clique num passo para abri-lo. Tudo está no <a href="../inventario/" style="color:var(--color-text-link)">inventário</a>.</p><ol class="passos" id="passos">${PASSOS.map((p, i) => `<li data-i="${i}"><button type="button" aria-expanded="false"><span class="num">${i + 1}</span><span>${esc(p.t)}</span><span class="st">${esc(p.st)}</span></button><div class="det"><div><p>${p.o}</p><span class="res">${p.r}</span><a class="irslide" href="#cena-${i + 2}" data-ir="${i + 1}">Ver o slide deste passo →</a></div></div></li>`).join("")}</ol>`,
    v: "Cada passo deixa algo que se pode abrir e conferir. Nada aqui é caixa-preta.", cam: "fluxo", camadas: ["base", "fluxo"], acao: "fluxo" },
  ...CENAS_PASSOS,
@@ -241,8 +288,8 @@ const CENAS = [
  { ato: "Ato 1 · O objeto", t: LASTRO.semLastro === 0 ? "Por trás da imagem, uma ontologia que raciocina." : "Por trás da imagem, uma ontologia em construção.",
    /* RF-15: o texto segue o contador de lastro (web/assets/lastro.js), para dizer o que é verdade em cada versão publicada. */
    h: LASTRO.semLastro === 0
-     ? `<p>Cada peça é um indivíduo da ontologia regulatória HRAI-GO, que tem <b>66 classes</b> e regras que dizem o que uma mudança afeta, de onde vem cada fato e o que ainda é só proposta.${LASTRO.sementes ? ` Das ${LASTRO.total} peças, ${LASTRO.sementes} ainda são <b>sementes</b>: vieram de documentos do projeto e aguardam revisão humana, com o selo na ficha.` : ""}</p><p>Nenhuma regra declara alguém conforme ou não conforme. Isso é decisão de gente.</p>`
-     : `<p>A ontologia regulatória HRAI-GO tem <b>66 classes</b> e <b>23 regras</b> que dizem o que uma mudança afeta, de onde vem cada fato e o que ainda é só proposta. Das <b>${LASTRO.total} peças</b> desta câmara, <b>${LASTRO.comLastro}</b> já são indivíduos da ontologia; as outras ${LASTRO.semLastro} aparecem com o selo “sem lastro” na ficha, até entrarem no grafo.</p><p>Nenhuma regra declara alguém conforme ou não conforme. Isso é decisão de gente.</p>`,
+     ? `<p>Cada peça é um indivíduo da ontologia regulatória HRAI-GO, que tem <b>80 classes</b> e regras que dizem o que uma mudança afeta, de onde vem cada fato e o que ainda é só proposta.${LASTRO.sementes ? ` Das ${LASTRO.total} peças, ${LASTRO.sementes} ainda são <b>sementes</b>: vieram de documentos do projeto e aguardam revisão humana, com o selo na ficha.` : ""}</p><p>Nenhuma regra declara alguém conforme ou não conforme. Isso é decisão de gente.</p>`
+     : `<p>A ontologia regulatória HRAI-GO tem <b>80 classes</b> e <b>29 regras</b> que dizem o que uma mudança afeta, de onde vem cada fato e o que ainda é só proposta. Das <b>${LASTRO.total} peças</b> desta câmara, <b>${LASTRO.comLastro}</b> já são indivíduos da ontologia; as outras ${LASTRO.semLastro} aparecem com o selo “sem lastro” na ficha, até entrarem no grafo.</p><p>Nenhuma regra declara alguém conforme ou não conforme. Isso é decisão de gente.</p>`,
    v: "Toda conclusão tem um caminho até a fonte. Dá para perguntar “por quê?” e receber a cadeia inteira.", cam: "torre", camadas: ["base", "torre", "grafo"] },
  { ato: "Ato 2 · O conselho", t: "Vinte perspectivas sintéticas questionam o modelo.",
    h: `<p>Oito estratos: reguladores, poder público, empresas, pesquisa, sociedade civil, trabalhadores, grupos afetados e infraestrutura. Cada assento é uma perspectiva documentada, com fontes e pontos cegos declarados, e diferentes famílias de modelos de IA.</p>`,
@@ -376,7 +423,7 @@ if (tem3D) {
     const curva = new THREE.QuadraticBezierCurve3(p1, meio, p2);
     const m = basica(COR.brass, .32); const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, 80, .05, 8, false), m); arc.add(tubo);
     arcos[s.id] = { m, topo: curva.getPoint(.5), votos: 0 };
-    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 16 });
+    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 17 });
   });
   grupo("humanos");
 
@@ -466,10 +513,11 @@ function acaoFluxo() {
 /* Resumo do passo, com as referências lidas do inventário (web/inventario/inventario.js, gerado a cada publicação). */
 const NOME_TIPO = { pdf: "PDF", web: "página", zip: "ZIP", ontologia: "ontologia", consulta: "SPARQL", texto: "texto", codigo: "código" };
 const REFS = [
-  it => it.codigo === "RT-VIS-03" || it.grupo === "Respostas" || it.grupo === "Polis",
+  it => it.codigo === "RT-VIS-03" || it.grupo === "Respostas",
   it => it.secao === "corpus" || it.grupo === "Referências",
   it => it.codigo === "RT-ONT-01" || it.codigo === "ESP-ONT-02" || it.grupo === "Núcleo regulatório" || (it.secao === "docs" && it.grupo === "Ontologias"),
   it => (it.secao === "dados" && /Modelo brasileiro/.test(it.titulo)) || (it.grupo === "Instâncias por jurisdição" && /^Brasil/.test(it.titulo)) || /^Comparador/.test(it.titulo),
+  it => it.grupo === "Polis" || /Polis/.test(it.titulo),
   it => it.codigo === "ESP-SCSE-01" || it.grupo === "SCSE e conselho" || it.grupo === "Simulador (SCSE)" || /^Tour 3D/.test(it.titulo),
   it => it.grupo === "Conselho GOV-BR-001" || /^PC4/.test(it.titulo),
   it => /tens(ão|ões)/i.test(it.titulo + " " + it.descricao) && it.secao !== "corpus",
@@ -529,7 +577,7 @@ function ir(i) {
   tx.classList.add("saindo");
   setTimeout(() => {
     tx.innerHTML = `<div class="ato">${esc(c.ato)}</div><h1>${esc(c.t)}</h1>${c.h}<div class="valor"><span>Valor</span><div>${esc(c.v)}</div></div>`;
-    tx.classList.remove("saindo");
+    tx.classList.remove("saindo"); tx.classList.toggle("denso", !!tx.querySelector(".ex-blk"));
     const bp = tx.querySelector("[data-passo]"); if (bp) bp.onclick = () => abrirCartao(+bp.dataset.passo);
     tx.querySelectorAll("[data-ir]").forEach(l => l.onclick = e => { e.preventDefault(); ir(+l.dataset.ir); });
   }, REDUZ ? 0 : 280);
