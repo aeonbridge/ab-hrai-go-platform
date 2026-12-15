@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "web/inventario"
 REPO = "https://github.com/aeonbridge/ab-hrai-go-platform"
 BRANCH = "main"
-MAX_COPY = 2_000_000  # bytes; larger files only get a GitHub link
+MAX_COPY = 5_000_000  # bytes; larger files only get a GitHub link (all current PDFs fit, so the drawer viewer opens them)
 ROOM_URL = re.compile(
     r"https://(?:[a-z0-9-]+\.)+(?:trycloudflare\.com|aeonbridge\.io|aeonbridge\.com)"
     r"|http://(?:localhost|127\.0\.0\.1)(?::\d{2,5})?"
