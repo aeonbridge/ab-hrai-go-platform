@@ -162,6 +162,8 @@ body.participante #gaveta{display:flex}
 .grupo h3{font:700 16px/1.2 var(--font-display);margin:0 0 4px}
 .grupo .dica{margin:0 0 10px;font-size:13px;color:var(--color-text-secondary)}
 .ops{display:flex;flex-wrap:wrap;gap:6px}
+.ops.sobre{flex-direction:column;margin-bottom:10px}.ops.sobre .op{width:100%}.op .sd{display:block;font-size:12.5px;font-weight:400;opacity:.8;margin-top:3px}
+.sobre-rot{font:500 11.5px/1.3 var(--font-mono);color:var(--color-text-tertiary);margin:2px 0 4px}
 .op{font-size:13.5px;font-weight:500;text-align:left;border-radius:14px;line-height:1.25}
 .op small{display:block;font:500 10.5px/1 var(--font-mono);opacity:.8;margin-bottom:3px}
 .polos{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--color-text-secondary);margin-top:4px}
@@ -499,7 +501,7 @@ function toast(txt) { const d = document.createElement("div"); d.className = "to
 const MOV = Object.fromEntries(C.movimentos);
 function mostrarFala(pid, v, setor, sim) {
   const d = document.createElement("div"); d.className = "fala vidro " + (v.mv || "");
-  d.innerHTML = `<div class="m"><img class="av sm" src="${PixelAvatar.url(pid, 3)}" alt=""> ${esc(L.rotulo(pid, setor))} · ${esc(MOV[v.mv] || "Contribuição")}${sim ? " · simulada" : ""}</div><p>${esc(v.tx)}</p><div class="m" data-cont="${esc(pid)}"></div>`;
+  d.innerHTML = `<div class="m"><img class="av sm" src="${PixelAvatar.url(pid, 3)}" alt=""> ${esc(L.rotulo(pid, setor))} · ${esc(MOV[v.mv] || "Contribuição")}${v.alvo ? " · " + esc(rotuloSobre(v.alvo)) : ""}${sim ? " · simulada" : ""}</div><p>${esc(v.tx)}</p><div class="m" data-cont="${esc(pid)}"></div>`;
   $("#falas").prepend(d); while ($("#falas").children.length > 2) $("#falas").lastChild.remove();
 }
 
@@ -672,7 +674,7 @@ function renderMesa() {
     const { c: n, minha } = reacoesDe(c.pid, ps), meu = c.pid === eu;
     return `<article class="card ${esc(c.v.mv || "")}${meu ? " meu" : ""}">
       <div class="quem" data-pid="${esc(c.pid)}" role="button" tabindex="0" style="cursor:pointer"><img class="av" src="${PixelAvatar.url(c.pid, 3)}" alt=""><b>${esc(meu ? "Você" : L.rotulo(c.pid, c.setor))}</b>${c.sim ? " · simulada" : ""}<span class="mv">${esc(MOV[c.v.mv] || "Contribuição")}</span></div>
-      <p>${esc(c.v.tx)}</p>
+      ${c.v.alvo ? `<div class="sobre-rot">${esc(rotuloSobre(c.v.alvo))}</div>` : ""}<p>${esc(c.v.tx)}</p>
       <div class="reacoes" role="group" aria-label="Reagir">${REACOES.map(([k, rot, , ic]) => `<button class="${k}" data-alvo="${esc(c.pid)}" data-r="${k}" aria-pressed="${minha === k}" ${meu || !pode ? "disabled" : ""} aria-label="${rot}: ${n[k]}">${ic} ${rot} <b>${n[k]}</b></button>`).join("")}${meu ? "<small>sua contribuição</small>" : ""}</div>
     </article>`;
   }).join("");
@@ -682,6 +684,22 @@ $("#abaMesa").addEventListener("click", e => {
   const ligado = b.getAttribute("aria-pressed") === "true";
   mandar("r:" + b.dataset.alvo, ligado ? "nenhuma" : b.dataset.r, ligado ? "reação retirada" : "a sala viu sua reação");
 });
+/* Alvo de uma contribuição: a tensão (q1:T#), a lacuna (q3:id) ou a fala de outra pessoa (fala:pid). */
+function rotuloSobre(a) {
+  if (!a) return "";
+  const t = a.slice(0, a.indexOf(":")), id = a.slice(a.indexOf(":") + 1);
+  if (t === "q1") { const x = SEMENTES.find(z => z.id === id); return x ? "sobre " + x.id + " · " + x.title : ""; }
+  if (t === "q3") { const x = LACUNAS.find(z => z.id === id); return x ? "sobre a lacuna " + x.label : ""; }
+  if (t === "fala") return "responde a " + (id === L.eu() ? "você" : quem(id));
+  return "";
+}
+function itensMesa(r) {
+  const out = [], s = r.q1 && SEMENTES.find(x => x.id === r.q1.v), t = r.q3 && LACUNAS.find(x => x.id === r.q3.v);
+  if (s) out.push(["q1:" + s.id, "Tensão " + s.id, s.title, s.desc]);
+  if (t) out.push(["q3:" + t.id, "Lacuna", t.label, "Nenhum componente do modelo brasileiro cobre esta área."]);
+  contribuicoes().filter(c => c.pid !== L.eu()).slice(0, 3).forEach(c => out.push(["fala:" + c.pid, "Fala de " + quem(c.pid), corta(c.v.tx, 140), null]));
+  return out;
+}
 function meuRegistro() { const id = L.eu(); return L.participantes().find(p => p.pid === id) || {}; }
 function renderMinhas() {
   const box = $("#abaMinhas");
@@ -696,7 +714,10 @@ function renderMinhas() {
     <div class="polos"><span>${esc(polos[0])}</span><span>${esc(polos[1])}</span></div></div>
   <div class="grupo"><h3>O que falta no modelo?</h3><p class="dica">Áreas sem nenhum componente. Sua escolha acende o anel na cúpula.</p>
     <div class="ops" data-k="q3">${LACUNAS.map(t => `<button class="op" data-v="${t.id}" aria-pressed="${q3 === t.id}">${esc(t.label)}</button>`).join("")}</div></div>
-  <div class="grupo"><h3>Sua contribuição para a mesa</h3><p class="dica">Aparece na Mesa de todos e no telão, com seu avatar. Os outros podem apoiar, contestar ou pedir fonte.</p>
+  <div class="grupo"><h3>Sua contribuição para a mesa</h3><p class="dica">Primeiro escolha sobre o quê: a tensão e a lacuna que você marcou acima, ou uma fala recente da sala. Depois diga o que faz com ela. Aparece na Mesa de todos e no telão, com seu avatar.</p>
+    ${(() => { const its = itensMesa(r), sel = its.some(x => x[0] === q4.alvo) ? q4.alvo : (its[0] || [])[0];
+      return its.length ? `<div class="ops sobre" data-sobre-grupo>${its.map(([id, k, t, d]) => `<button class="op" data-sobre="${esc(id)}" aria-pressed="${id === sel}"><small>${esc(k)}</small>${esc(t)}${d ? `<span class="sd">${esc(d)}</span>` : ""}</button>`).join("")}</div>`
+        : `<p class="dica"><b>Escolha uma tensão ou uma lacuna acima</b> para ter o que levar à mesa.</p>`; })()}
     <div class="ops" data-mv>${C.movimentos.map(([k, rot]) => `<button class="op" data-mv="${k}" aria-pressed="${(q4.mv || "support") === k}">${esc(rot)}</button>`).join("")}</div>
     <textarea id="q4tx" maxlength="280" placeholder="Uma frase objetiva. Ex.: quem fiscaliza a auditoria?">${esc(q4.tx || "")}</textarea>
     <div class="linha"><small id="q4n">${(q4.tx || "").length}/280</small><button class="bt prim" id="publicar">${q4.tx ? "Atualizar" : "Publicar"}</button></div></div>`;
@@ -704,12 +725,17 @@ function renderMinhas() {
 $("#abaMinhas").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   const grupo = b.closest("[data-k]");
-  if (grupo && b.dataset.v) { grupo.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); await mandar(grupo.dataset.k, b.dataset.v); return; }
-  if (b.dataset.mv) { b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); return; }
+  if (grupo && b.dataset.v) { grupo.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); await mandar(grupo.dataset.k, b.dataset.v);
+    /* a tensão e a lacuna escolhidas entram na mesa da contribuição: redesenha sem perder o texto em edição */
+    if (grupo.dataset.k === "q1" || grupo.dataset.k === "q3") { const tx = ($("#q4tx") || {}).value, y = scrollY; renderMinhas(); if (tx != null) { $("#q4tx").value = tx; $("#q4n").textContent = tx.length + "/280"; } scrollTo(0, y); }
+    return; }
+  if (b.dataset.mv || b.dataset.sobre) { b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); return; }
   if (b.id === "publicar") {
     const tx = $("#q4tx").value.trim(); if (tx.length < 3) { $("#q4tx").focus(); toastAv(null, "Escreva ao menos uma frase.", "mal"); return; }
     const mv = ($("#abaMinhas [data-mv][aria-pressed=true]") || {}).dataset?.mv || "support";
-    b.disabled = true; if (await mandar("q4", { mv, tx }, "publicado na mesa e no telão")) { b.textContent = "Atualizar"; abrirAba("mesa"); } b.disabled = false;
+    const alvo = ($("#abaMinhas [data-sobre][aria-pressed=true]") || {}).dataset?.sobre;
+    if (!alvo) { toastAv(null, "Escolha antes sobre o quê: uma tensão, uma lacuna ou uma fala.", "mal"); return; }
+    b.disabled = true; if (await mandar("q4", { mv, tx, alvo }, "publicado na mesa e no telão")) { b.textContent = "Atualizar"; abrirAba("mesa"); } b.disabled = false;
   }
 });
 $("#abaMinhas").addEventListener("change", e => {
