@@ -154,6 +154,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 #apr[hidden]{display:none}
 #apr h2{margin:0;font-size:20px}#apr p{margin:0;font-size:14.5px;line-height:1.5;color:#CBD5E2}
 #apr .qr{width:min(240px,64vw);align-self:center}
+.apr-url{display:flex;gap:8px;align-items:center}
+#aprUrl{flex:1;min-width:0;max-height:3.6em;overflow:auto;word-break:break-all;font:500 11px/1.35 var(--font-mono);color:#9FB0C6;background:rgba(214,226,240,.06);border-radius:8px;padding:6px 8px;user-select:all;-webkit-user-select:all}
+.apr-url .nb{padding:8px 12px;font-size:13px}
 .apr-av{font-size:12.5px!important;color:#9FB0C6!important}
 .apr-est{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
 .apr-est i,#aprChip i{width:10px;height:10px;border-radius:50%;background:#7C8CA3;flex:none}
@@ -198,6 +201,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h2 id="aprT">Modo apresentador</h2>
   <p>Aponte a câmera do <b>seu</b> celular para o QR code. Ele vira o controle remoto: avança, volta, pula de cena e mostra o tempo.</p>
   <div class="qr" id="aprQr" role="img" aria-label="QR code do controle remoto"></div>
+  <div class="apr-url"><code id="aprUrl" tabindex="0" aria-label="Endereço do controle remoto"></code><button class="nb" id="aprCopia" type="button">Copiar</button></div>
   <div id="aprEst" class="apr-est" role="status" aria-live="polite"><i></i><span>Abrindo o canal…</span></div>
   <p class="apr-av">Quem tiver este QR controla a apresentação. Mostre-o só a você: feche este quadro antes de projetar (tecla P).</p>
   <button class="nb" id="aprFecha">Fechar</button>
@@ -772,6 +776,7 @@ async function aprIniciar() {
   apr = guardado && guardado.canal ? guardado : { canal: aprAleatorio(), k: aprAleatorio() };
   try { sessionStorage.setItem("hraigo-apr", JSON.stringify(apr)); } catch (e) {}
   const url = new URL(location.pathname.replace(/\/?(index\.html)?$/, "/") + "controle/", location.origin); /* vale também quando o endereço vem sem a barra final (/apresentacao) */ url.hash = "c=" + apr.canal + "&k=" + apr.k;
+  apr.url = url.toString(); $("#aprUrl").textContent = apr.url;
   const qq = qrcode(0, "M"); qq.addData(url.toString()); qq.make(); $("#aprQr").innerHTML = qq.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
   aprLigar();
 }
@@ -786,7 +791,8 @@ async function aprLigar() {
   es.onmessage = ev => {
     let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
     if (m.de !== "fone" || !m.msg) return;
-    apr.visto = Date.now(); aprSelo("ok", "Celular conectado");
+    const novo = !apr.visto; apr.visto = Date.now(); aprSelo("ok", "Celular conectado");
+    if (novo && !$("#apr").hidden) setTimeout(() => { if (apr.visto) aprAlterna(false); }, 900); /* pareou: o QR já cumpriu o papel, libera o telão */
     const a = m.msg.a, nav = () => { if (gavetaAberta()) fecharGaveta(); };
     if (a === "prox" && atual < CENAS.length - 1) { nav(); ir(atual + 1); }
     else if (a === "ant") { nav(); ir(atual - 1); }
@@ -805,6 +811,7 @@ function aprAlterna(ligar) {
   p.hidden = !abrir; $("#apresentador").setAttribute("aria-expanded", String(abrir));
   if (abrir) { aprIniciar(); $("#aprFecha").focus(); } else $("#apresentador").focus();
 }
+$("#aprCopia").onclick = async () => { const b = $("#aprCopia"); try { await navigator.clipboard.writeText(apr.url); b.textContent = "Copiado"; } catch (e) { const r = document.createRange(); r.selectNodeContents($("#aprUrl")); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado"; } setTimeout(() => b.textContent = "Copiar", 1800); };
 aprObserva(); $("#apresentador").onclick = () => aprAlterna(); $("#aprFecha").onclick = () => aprAlterna(false);
 function ir(i) {
   i = Math.max(0, Math.min(CENAS.length - 1, i)); if (i === atual) return;
