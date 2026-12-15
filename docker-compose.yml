@@ -1,0 +1,47 @@
+# docker compose up -d --build           → http://localhost:8080
+# Variáveis úteis em um arquivo .env ao lado deste (não vai para o git): veja docker/README.md
+services:
+  hraigo:
+    build:
+      context: .
+      args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
+        BUILD_BRANCH: ${BUILD_BRANCH:-}
+        SALA_VPS_URL: ${HRAIGO_PUBLIC_URL:-}
+    image: hraigo
+    container_name: hraigo
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "${HRAIGO_BIND:-127.0.0.1}:${HRAIGO_PORTA:-8080}:8080"
+    environment:
+      HRAIGO_SALA: ${HRAIGO_SALA:-cin-1712}
+      HRAIGO_PUBLIC_URL: ${HRAIGO_PUBLIC_URL:-}
+      HRAIGO_TRUST_PROXY: ${HRAIGO_TRUST_PROXY:-}
+      HRAIGO_SECRET: ${HRAIGO_SECRET:-}
+    volumes:
+      - hraigo-pg:/var/lib/postgresql/data
+      - hraigo-seg:/var/lib/hraigo
+
+  # HTTPS público: docker compose --profile tls up -d --build   (precisa de HRAIGO_DOMAIN apontando para este servidor)
+  caddy:
+    image: caddy:2
+    profiles: ["tls"]
+    container_name: hraigo-caddy
+    restart: unless-stopped
+    depends_on: [hraigo]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      HRAIGO_DOMAIN: ${HRAIGO_DOMAIN:-}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-dados:/data
+      - caddy-config:/config
+volumes:
+  hraigo-pg:
+  hraigo-seg:
+  caddy-dados:
+  caddy-config:

@@ -18,9 +18,13 @@ Visual: tema `camara` do design system v2 (`design-system/docs/07-camara.md`). `
   - **Dois modos.** No celular (ou com `?modo=participante`, ou num aparelho que já participou) a câmara abre em **modo participante**: avatar e apelido da pessoa no topo, a própria luz destacada, e um painel com **Mesa** (contribuições da sala, com Apoio, Contesto e Falta fonte), **Minhas escolhas** (tensão, posição no eixo T5, lacuna e contribuição, que podem ser mudadas a qualquer momento) e **Agora** (o que a sala está fazendo). Tudo o que a pessoa faz vira feixe na câmara e aviso com avatar no telão.
   - **Telão do apresentador:** abra com `?telao=1` (a apresentação já faz isso na última cena). Sem esse parâmetro, um notebook que já participou abre como participante.
   - **Avatares:** cada pessoa recebe um avatar em pixel derivado do seu identificador anônimo (porte de pixel-avatar-lib, Apache 2.0), igual em todos os aparelhos, sem gravar nada a mais.
+- `plataforma/`: **landing de uso**, do ponto de vista de quem participa: demonstração interativa dos cinco passos do celular (nada é enviado), o que a sala vê no telão, a mesa, três jeitos de entrar, dúvidas e possibilidades. Aceita `?sala=` e leva essa sala aos links de entrada. O hero 3D usa three.js puro e para fora da tela.
 - `inventario/`: **índice de tudo o que o projeto produziu**, em 8 seções: palestra e salas ao vivo, relatórios técnicos (pré-visualização e download do PDF e do LaTeX), perguntas norteadoras e conselho, ontologias (.ttl/.owl) e consultas, cenários e esquemas, documentação, corpus regulatório e código. Tem busca e filtro por tipo. A página é estática; os dados e as cópias para download são **gerados** por `python3 scripts/build_inventario.py` (o fluxo do Pages e o deploy da VPS rodam o script; nada gerado é versionado). O endereço da sala no notebook (túnel, que muda a cada execução) pode ser informado na própria página, por `?pc=https://…` ou pela variável do repositório `SALA_PC_URL`; a sala da VPS, por `SALA_VPS_URL`. Só são aceitos endereços `https` em `trycloudflare.com`, `aeonbridge.io` ou `aeonbridge.com` (ou `localhost`).
 - `camara/`: tour 3D guiado do Shadow Council, com alternativa sem WebGL.
 A sala vem do parâmetro `?sala=`; o QR code já inclui a sala.
+
+## Sem Supabase: contêiner
+`docker compose up -d --build` sobe o site, uma API e o Postgres num só contêiner, com o mesmo código do site (`vendor/hraigo-db.js` faz o papel do `supabase-js`). Ver `docker/README.md`, que também traz a avaliação Supabase × Postgres.
 
 ## Publicar
 1. **Supabase**: criar projeto (região São Paulo, `sa-east-1`), rodar `supabase/migrations/20261117000000_respostas_demo.sql` no SQL Editor e ativar *Authentication > Sign In / Providers > Allow anonymous sign-ins*.

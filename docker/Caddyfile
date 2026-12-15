@@ -1,0 +1,9 @@
+# HTTPS automático (Let's Encrypt) na frente do contêiner hraigo. O domínio vem de HRAIGO_DOMAIN.
+{$HRAIGO_DOMAIN} {
+	# o tempo real (SSE) não pode ser comprimido nem retido em buffer
+	@estatico not path /api/*
+	encode @estatico zstd gzip
+	reverse_proxy hraigo:8080 {
+		flush_interval -1
+	}
+}
