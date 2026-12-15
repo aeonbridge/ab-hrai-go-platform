@@ -59,3 +59,13 @@ def test_polis_brief_download_is_linked_and_registered():
 def test_sources_scene_has_a_3d_layer_with_the_corpus_counts():
     assert 'cam: "fontes", camadas: ["base", "fontes"]' in HTML and 'grupo("fontes")' in HTML
     assert sum(int(n) for n in re.findall(r'\["[^"]+", (\d), 0x[0-9A-F]+\]', HTML[HTML.index("const CORPUS"):HTML.index("const COR =")])) == 16
+
+
+def test_inventory_references_open_in_a_side_drawer():
+    """Reference items open a drawer (PDF viewer + download, or details + download) instead of leaving the deck."""
+    html = (ROOT / "web/apresentacao/index.html").read_text(encoding="utf-8")
+    assert 'id="gaveta"' in html and "function abrirGaveta" in html and "function fecharGaveta" in html
+    assert "<iframe" in html and "Baixar" in html  # PDF viewer and download
+    assert 'class="abre"' in html
+    assert 'target="_blank" rel="noopener">${esc(it.titulo)}' not in html  # the card items no longer leave the page
+    assert "if (gavetaAberta())" in html  # arrow keys do not change scene while the drawer is open

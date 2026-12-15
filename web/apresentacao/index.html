@@ -49,6 +49,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topicos b{font-weight:600;color:#E6ECF5}.topicos em{font-style:normal;font:600 11px/1.6 var(--font-mono);color:var(--c)}.topicos small{grid-column:1/-1;font:500 10.5px/1.3 var(--font-mono);color:#8FA2BA}
 .papeis{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:2px 0 4px}
 .papeis span{font-size:12.5px;line-height:1.25;color:#CBD5E2;border-left:3px solid var(--c);padding:1px 0 1px 7px}.papeis span b{color:#E6ECF5;font-weight:600}
+#gavetaFundo{position:fixed;inset:0;z-index:19;background:rgba(3,6,12,.55);opacity:0;transition:opacity .3s}#gavetaFundo.on{opacity:1}
+#gaveta{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);z-index:20;display:flex;flex-direction:column;background:rgba(9,15,27,.97);border-left:1px solid rgba(214,226,240,.2);box-shadow:-24px 0 60px rgba(0,0,0,.45);transform:translateX(104%);transition:transform .38s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+#gaveta.on{transform:none;visibility:visible}
+#gaveta .gv-cab{padding:20px 64px 12px 24px;border-bottom:1px solid rgba(214,226,240,.12);position:relative}
+#gaveta .gv-cab .sel{font:500 11px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--color-tone-ochre-fg)}
+#gaveta h2{font:700 21px/1.2 var(--font-display);margin:8px 0 6px}#gaveta .gv-cab p{margin:0;font-size:14.5px;color:#CBD5E2}
+#gaveta .gv-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(214,226,240,.3);background:none;color:inherit;font-size:16px;cursor:pointer}
+#gaveta .gv-corpo{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;padding:14px 24px 22px;gap:12px}
+#gaveta dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:13.5px}#gaveta dt{color:var(--color-text-tertiary);font:500 11px/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}#gaveta dd{margin:0}
+#gaveta .gv-arq{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:9px 0;border-top:1px solid rgba(214,226,240,.1);font-size:14px}
+#gaveta .gv-arq b{flex:1 1 140px}#gaveta .gv-arq small{color:var(--color-text-tertiary);font:500 11px/1 var(--font-mono)}
+#gaveta .gv-bt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(214,226,240,.3);color:var(--color-text-primary);text-decoration:none;font-size:14px;background:none;cursor:pointer;font-family:inherit}
+#gaveta .gv-bt.pri{background:var(--color-action-primary-bg);color:var(--color-action-primary-fg);border-color:transparent;font-weight:600}
+#gaveta .gv-bt[aria-pressed=true]{border-color:var(--color-action-primary-bg);color:var(--color-action-primary-bg)}
+#gaveta iframe{flex:1;min-height:52vh;width:100%;border:1px solid rgba(214,226,240,.2);border-radius:10px;background:#fff}
+#gaveta .gv-aviso{font-size:13px;color:#CBD5E2;border:1px dashed rgba(214,226,240,.3);border-radius:10px;padding:10px 12px}
+#gaveta .gv-rod{padding:12px 24px;border-top:1px solid rgba(214,226,240,.12);font-size:13px}
+#noCard li button.abre{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 8px;border-radius:9px;color:var(--color-text-primary);font-size:14px;line-height:1.3;width:100%}
+#noCard li button.abre:hover,#noCard li button.abre:focus-visible{background:rgba(232,163,61,.12)}#noCard li button.abre:focus-visible{outline:2px solid var(--color-action-primary-bg)}
+#noCard .mais{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:13.5px;color:var(--color-text-link)}
 .baixar{display:inline-block;margin-top:10px;font:600 13.5px/1 var(--font-sans);color:var(--color-text-link);border-bottom:1px solid currentColor;padding-bottom:2px;text-decoration:none}.baixar:before{content:"↓ "}.baixar.abrir{margin-left:14px}.baixar.abrir:before{content:"↗ "}
 .refpasso{margin-top:12px;border:1px solid rgba(214,226,240,.28);background:transparent;color:var(--color-text-link);border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
 .refpasso:hover,.refpasso:focus-visible{border-color:var(--color-text-link)}
@@ -140,6 +160,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <button class="nb" id="simular">Simular chegada</button>
 </aside>
 <aside id="noCard" class="vidro" role="dialog" aria-labelledby="noTitulo" aria-live="polite"></aside>
+<div id="gavetaFundo" hidden></div>
+<aside id="gaveta" role="dialog" aria-modal="true" aria-labelledby="gvTitulo" aria-hidden="true"></aside>
 <aside id="comparar" class="vidro" aria-live="polite">
   <div class="ato">Lente Q1 · omissão</div>
   <h2>A sala e o conselho, lado a lado</h2>
@@ -563,10 +585,63 @@ function abrirCartao(i) {
     if (!inv) { alvo.innerHTML = `<span class="vazio">O inventário não foi carregado neste ambiente.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
     const achados = inv.itens.filter(REFS[i]), mostra = achados.slice(0, 6);
     if (!achados.length) { alvo.innerHTML = `<span class="vazio">Sem item correspondente no inventário.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
-    alvo.innerHTML = `<ul>${mostra.map(it => `<li><a href="../inventario/?ver=${encodeURIComponent(it.id)}" target="_blank" rel="noopener"><span>${esc(it.titulo)}</span><small>${esc(it.codigo || NOME_TIPO[it.tipo] || it.tipo)}</small></a></li>`).join("")}</ul>` +
-      `<a class="todos" href="../inventario/?ver=${achados.map(x => encodeURIComponent(x.id)).join(",")}" target="_blank" rel="noopener">${achados.length > mostra.length ? `Ver os ${achados.length} itens` : "Ver no inventário"} →</a>`;
+    const lista = tudo => `<ul>${(tudo ? achados : mostra).map(it => `<li><button type="button" class="abre" data-id="${esc(it.id)}"><span>${esc(it.titulo)}</span><small>${esc(it.codigo || NOME_TIPO[it.tipo] || it.tipo)}</small></button></li>`).join("")}</ul>`;
+    const pinta = tudo => {
+      alvo.innerHTML = lista(tudo) + (achados.length > mostra.length && !tudo ? `<button type="button" class="mais">Ver os ${achados.length} itens</button>` : "");
+      alvo.querySelectorAll("button.abre").forEach(b => b.onclick = () => abrirGaveta(inv.itens.find(x => x.id === b.dataset.id), b));
+      const m = alvo.querySelector(".mais"); if (m) m.onclick = () => pinta(true);
+    };
+    pinta(false);
   });
 }
+/* gaveta: PDF abre num visualizador lateral; os demais itens abrem os detalhes. Nada leva o público para fora da apresentação. */
+const gaveta = $("#gaveta"), gvFundo = $("#gavetaFundo"); let gvVolta = null;
+const KB = b => b >= 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const urlInv = (inv, href, externo) => externo ? href : new URL(href, new URL("../inventario/", location.href)).href;
+function gavetaAberta() { return gaveta.classList.contains("on"); }
+function fecharGaveta() {
+  if (!gavetaAberta()) return;
+  gaveta.classList.remove("on"); gaveta.setAttribute("aria-hidden", "true"); gvFundo.classList.remove("on"); setTimeout(() => { gvFundo.hidden = true; gaveta.querySelector(".gv-corpo") && (gaveta.innerHTML = ""); }, 400);
+  if (gvVolta && document.contains(gvVolta)) gvVolta.focus(); gvVolta = null;
+}
+function abrirGaveta(it, origem) {
+  if (!it) return; gvVolta = origem || document.activeElement;
+  const inv = window.INVENTARIO, secao = inv && (inv.secoes.find(x => x.id === it.secao) || {}).titulo;
+  const arqs = it.arquivos || [], pdfs = arqs.filter(a => a.tipo === "pdf" && !a.externo);
+  const det = [["Código", it.codigo], ["Versão", it.versao], ["Seção", secao], ["Grupo", it.grupo], ["Tipo", NOME_TIPO[it.tipo] || it.tipo]].filter(x => x[1]);
+  gaveta.innerHTML = `<div class="gv-cab"><span class="sel">${esc(it.codigo || NOME_TIPO[it.tipo] || it.tipo)}</span><h2 id="gvTitulo">${esc(it.titulo)}</h2><p>${esc(it.descricao || "")}</p>
+      <button class="gv-x" type="button" aria-label="Fechar">✕</button></div>
+    <div class="gv-corpo">${pdfs.length ? `<div id="gvVisor"></div>` : ""}
+      <dl>${det.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <div class="gv-arqs">${arqs.map((a, k) => `<div class="gv-arq"><b>${esc(a.rotulo)}</b><small>${esc(a.tipo.toUpperCase())} · ${KB(a.bytes)}</small>
+        ${a.tipo === "pdf" && !a.externo ? `<button type="button" class="gv-bt" data-ver="${k}" aria-pressed="false">Ver aqui</button>` : ""}
+        <a class="gv-bt pri" href="${esc(urlInv(inv, a.href, a.externo))}" ${a.externo ? 'target="_blank" rel="noopener"' : "download"}>${a.externo ? "Abrir" : "Baixar"}</a>
+        <a class="gv-bt" href="${esc(a.github)}" target="_blank" rel="noopener">GitHub</a></div>`).join("")}</div>
+      ${(it.links || []).length ? `<div class="gv-arqs">${it.links.map(l => `<div class="gv-arq"><b>${esc(l.rotulo || "Abrir")}</b><a class="gv-bt pri" href="${esc(new URL(l.href, new URL("../inventario/", location.href)).href)}" target="_blank" rel="noopener">Abrir em nova aba</a></div>`).join("")}</div>` : ""}
+      ${!arqs.length && !(it.links || []).length ? `<div class="gv-aviso">Este item não tem arquivo para baixar.</div>` : ""}</div>
+    <div class="gv-rod"><a href="../inventario/?ver=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Ver no inventário completo →</a></div>`;
+  const mostraPdf = k => {
+    const a = arqs[k], v = $("#gvVisor"); if (!v) return;
+    v.innerHTML = `<iframe title="${esc(it.titulo)} (PDF)" src="${esc(urlInv(inv, a.href, a.externo))}#view=FitH"></iframe><div class="gv-aviso" style="margin-top:8px">Se o visualizador não abrir neste aparelho, use Baixar.</div>`;
+    gaveta.querySelectorAll("[data-ver]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.ver === k)));
+  };
+  gaveta.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => mostraPdf(+b.dataset.ver));
+  if (pdfs.length) mostraPdf(arqs.indexOf(pdfs[0]));
+  gaveta.querySelector(".gv-x").onclick = fecharGaveta;
+  gvFundo.hidden = false; requestAnimationFrame(() => { gaveta.classList.add("on"); gvFundo.classList.add("on"); });
+  gaveta.setAttribute("aria-hidden", "false"); setTimeout(() => gaveta.querySelector(".gv-x").focus(), 60);
+}
+gvFundo.onclick = fecharGaveta;
+/* links de download da apresentação (ex.: Context Brief do Polis) abrem na gaveta quando o item está no inventário */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a.baixar[download]"); if (!a || e.metaKey || e.ctrlKey) return;
+  const caminho = decodeURIComponent(new URL(a.getAttribute("href"), location.href).pathname.replace(/^.*\/inventario\/arquivos\//, ""));
+  e.preventDefault();
+  carregaInventario().then(inv => {
+    const it = inv && inv.itens.find(x => (x.arquivos || []).some(f => decodeURIComponent(f.href || "").endsWith("arquivos/" + caminho)));
+    if (it) abrirGaveta(it, a); else location.href = a.href;
+  });
+});
 function escolherPasso(i) { paraFluxo(); passoFluxo(i, true); abrirCartao(i); }
 $("#texto").addEventListener("click", e => {
   const b = e.target.closest && e.target.closest("#passos button"); if (!b) return;
@@ -617,6 +692,7 @@ function ir(i) {
 $("#prox").onclick = () => atual === CENAS.length - 1 ? (location.href = "../conselho/#conselho") /* sala real do GOV-BR-001: replay da execução completa de 14/12/2026, com o relógio real */ : ir(atual + 1);
 $("#ant").onclick = () => ir(atual - 1);
 addEventListener("keydown", e => {
+  if (gavetaAberta()) { if (e.key === "Escape") fecharGaveta(); return; } /* a gaveta tem o foco: setas e espaço não trocam de cena */
   if ([" ", "Enter"].includes(e.key) && e.target.closest && e.target.closest("#passos")) return; /* o botão do passo trata a tecla */
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
   if (e.key === "Escape") fecharCartao();
@@ -625,7 +701,7 @@ addEventListener("keydown", e => {
   if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.().catch(() => {});
 });
 let toque = null;
-addEventListener("touchstart", e => { toque = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchstart", e => { toque = gavetaAberta() ? null : e.touches[0].clientX; }, { passive: true });
 addEventListener("touchend", e => { if (toque == null) return; const dx = e.changedTouches[0].clientX - toque; if (Math.abs(dx) > 60) ir(atual + (dx < 0 ? 1 : -1)); toque = null; });
 
 /* QR */
