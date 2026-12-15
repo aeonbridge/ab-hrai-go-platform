@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -19,6 +20,50 @@ ROUNDS = ["R1", "R2", "R3", "R4", "R5", "R6", "R7"]
 LENSES = ["omission", "excess", "advantage"]
 VERDICTS = {"extrapolatesSources": "extrapola as fontes", "groundedInSources": "fundamentada nas fontes"}
 CORE, CRITIC = -1, -2  # positions in the 3D room that are not seats
+PROVIDERS = ["anthropic", "gemini", "openai", "xai"]
+COUNCIL_TTL = ROOT / "ontologies/scse/conselho/GOV-BR-001.ttl"
+ONTO_CLASSES = ["ScenarioDefinition", "ShadowCouncil", "StakeholderStratum", "CouncilSeat", "PolicyTension",
+                "CoverageGap", "ScenarioBranch"]
+
+
+def ts(value: str) -> float:
+    from datetime import datetime
+    return datetime.fromisoformat(value).timestamp()
+
+
+def ontology_counts() -> dict:
+    """Individuals per SCSE class in the instantiated council of the scenario (the TTL is the source of the room)."""
+    text = COUNCIL_TTL.read_text(encoding="utf-8")
+    found = Counter(re.findall(r"a owl:NamedIndividual , scse:([A-Za-z]+)", text))
+    return {"file": str(COUNCIL_TTL.relative_to(ROOT)), "n": {k: found.get(k, 0) for k in ONTO_CLASSES}}
+
+
+def http_calls(rep: Path, t0: float, idx: dict, windows: list) -> list:
+    """One row per OpenRouter call, from the run's own HTTP trace: start and end in seconds since the run began,
+    provider, seat (or the critic), phase, tokens and cost. Bodies are read only for these fields."""
+    trace = rep / "http" / "openrouter-http.jsonl"
+    if not trace.exists():
+        return []
+    rows = [json.loads(x) for x in trace.read_text(encoding="utf-8").splitlines()]
+    reqs = {r["exchangeId"]: r for r in rows if r["event"] == "request"}
+    calls = []
+    for r in rows:
+        if r["event"] != "response" or r["exchangeId"] not in reqs:
+            continue
+        q, body = reqs[r["exchangeId"]], json.loads(r.get("bodyText") or "{}")
+        sent = json.loads(q["bodyText"])
+        prompt = " ".join(m["content"] for m in sent["messages"] if isinstance(m.get("content"), str))
+        agent = re.search(r"agent:[A-Za-z]+-\d+", prompt)
+        start, end = ts(q["recordedAt"]) - t0, ts(r["recordedAt"]) - t0
+        phase = next((i for i, (a, b) in enumerate(windows) if a <= start < b), len(windows))
+        usage = body.get("usage") or {}
+        vendor = sent["model"].split("/")[0].replace("x-ai", "xai").replace("google", "gemini")
+        calls.append([round(start, 1), round(end, 1), PROVIDERS.index(vendor) if vendor in PROVIDERS else -1,
+                      idx.get(agent.group(0), CORE) if agent else CRITIC, phase,
+                      usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0),
+                      round(usage.get("cost", 0.0), 5), int(r.get("statusCode") == 200), sent["model"].split("/")[-1]])
+    calls.sort(key=lambda c: c[0])
+    return calls
 
 
 def clip(text: str | None, limit: int = 118) -> str:
@@ -48,6 +93,11 @@ def build(run_dir: Path, cap: float | None) -> dict:
     idx = {a: i for i, a in enumerate(seats)}
     label = lambda c: clip(c.get("title") or c["text"])  # noqa: E731
 
+    t0 = ts(events[0]["timestamp"])
+    starts = {e["roundId"]: ts(e["timestamp"]) - t0 for e in events if e["type"] == "round.started"}
+    ends = {e["roundId"]: ts(e["timestamp"]) - t0 for e in events if e["type"] == "round.completed"}
+    windows = [(starts[r], ends[r]) for r in ROUNDS]
+    calls = http_calls(rep, t0, idx, windows)
     ev, actions, verdicts = [], Counter(), Counter()
     for e in events:
         r = ROUNDS.index(e["roundId"]) if e.get("roundId") in ROUNDS else None
@@ -91,6 +141,27 @@ def build(run_dir: Path, cap: float | None) -> dict:
             elif kind == "submitMinorityOpinion":
                 ev.append([r, "m", a, CORE, -1, f"opinião minoritária: {label(c)}", cid])
 
+    # When each event becomes visible: the actions of a turn land when that seat's call in that round returns;
+    # the critic's reviews are spread over the critic's own calls; anything else lands at the end of its round.
+    seat_end = {}
+    for c in calls:
+        if c[3] >= 0 and c[4] < len(ROUNDS):
+            seat_end[(c[3], c[4])] = max(seat_end.get((c[3], c[4]), 0), c[1])
+    critic_ends = [c[1] for c in calls if c[3] == CRITIC]
+    n_reviews, k_seen = sum(e[1] == "k" for e in ev), 0
+    for e in ev:
+        r, kind, a, b = e[0], e[1], e[2], e[3]
+        if kind == "k" and critic_ends:
+            t = critic_ends[min(len(critic_ends) - 1, k_seen * len(critic_ends) // max(n_reviews, 1))]
+            k_seen += 1
+        elif r is not None and (a, r) in seat_end:
+            t = seat_end[(a, r)]
+        elif r is not None and kind == "b" and (b, r) in seat_end:
+            t = seat_end[(b, r)]
+        else:
+            t = windows[r][1] if r is not None else windows[-1][1]
+        e.append(round(t, 1))
+
     ok, bad, seat_fail = defaultdict(int), defaultdict(int), Counter()
     for t in stats:
         (ok if t["schemaValid"] else bad)[t["roundId"]] += 1
@@ -124,6 +195,14 @@ def build(run_dir: Path, cap: float | None) -> dict:
                 "reps": 1, "models": len(usage), "intact": manifest["ledgerIntact"],
                 "curator": curator.get("mode", "off")},
         "ctx": contexts,
+        "rt": [[round(a, 1), round(b, 1)] for a, b in windows],
+        "calls": calls,
+        "snap": manifest["snapshotHash"],
+        "gov": {k: manifest["governance"].get(k) for k in ("modelId", "modelVersion", "contextId", "taxonomyId",
+                                                             "taxonomyVersion", "seedTensions", "blindFirstRound")},
+        "onto": ontology_counts(),
+        "mdl": [{"pv": k.split(":")[0], "m": k.split(":")[1].split("/")[-1], "n": u["calls"], "cost": round(u["cost_usd"], 2),
+                 "tin": u["input_tokens"], "tout": u["output_tokens"]} for k, u in sorted(usage.items(), key=lambda x: -x[1]["cost_usd"])],
         # seats that were given a turn in each round: the engine's send between rounds reaches only them
         "to": [sorted({idx[t["agentId"]] for t in stats if t["roundId"] == r}) for r in ROUNDS],
         "part": [[ok[r], bad[r]] for r in ROUNDS],

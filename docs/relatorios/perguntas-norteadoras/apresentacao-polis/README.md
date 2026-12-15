@@ -15,7 +15,7 @@ Para a turma participar pelo celular, siga `ao-vivo/README.md`: o servidor acres
 | `index.html` | Página, com 34 seções em rolagem vertical (4 criadas por `app.js`) |
 | `app.js` | Interação, gráficos e sala 3D do conselho |
 | `data.js` | Perguntas e tensões do Polis (snapshot público do contexto, v 1136ca4e, 14/12/2026) e dados do mundo fictício |
-| `council.js` | Resultado consolidado e eventos da execução `20261214T174641Z-curador-det` (fonte: `../conselho-GOV-BR-001/`); gerado por `scripts/build_apresentacao_conselho.py`, não edite à mão |
+| `council.js` | Resultado consolidado e eventos da execução `20261214T174641Z-curador-det` (fonte: `../conselho-GOV-BR-001/`); gerado por `scripts/build_apresentacao_conselho.py`, não edite à mão. Inclui as 129 chamadas do registro HTTP (horário, provedor, assento, tokens e custo; nunca cabeçalhos nem textos enviados) e as contagens de indivíduos de `ontologies/scse/conselho/GOV-BR-001.ttl` |
 | `ao-vivo/` | Sala ao vivo: telão, celular e moderação (servidor em `scripts/ao_vivo/servidor.py`) |
 | `vendor/qrcode.js` | qrcode-generator 2.0.4, Kazuhiko Arase, licença MIT |
 
