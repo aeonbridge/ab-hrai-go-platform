@@ -23,6 +23,25 @@ services:
     volumes:
       - hraigo-pg:/var/lib/postgresql/data
       - hraigo-seg:/var/lib/hraigo
+
+  # HTTPS público: docker compose --profile tls up -d --build   (precisa de HRAIGO_DOMAIN apontando para este servidor)
+  caddy:
+    image: caddy:2
+    profiles: ["tls"]
+    container_name: hraigo-caddy
+    restart: unless-stopped
+    depends_on: [hraigo]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      HRAIGO_DOMAIN: ${HRAIGO_DOMAIN:-}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-dados:/data
+      - caddy-config:/config
 volumes:
   hraigo-pg:
   hraigo-seg:
+  caddy-dados:
+  caddy-config:
