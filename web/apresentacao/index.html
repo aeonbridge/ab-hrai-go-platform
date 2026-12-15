@@ -771,7 +771,7 @@ async function aprIniciar() {
   let guardado = null; try { guardado = JSON.parse(sessionStorage.getItem("hraigo-apr")); } catch (e) {}
   apr = guardado && guardado.canal ? guardado : { canal: aprAleatorio(), k: aprAleatorio() };
   try { sessionStorage.setItem("hraigo-apr", JSON.stringify(apr)); } catch (e) {}
-  const url = new URL("controle/", location.href); url.hash = "c=" + apr.canal + "&k=" + apr.k;
+  const url = new URL(location.pathname.replace(/\/?(index\.html)?$/, "/") + "controle/", location.origin); /* vale também quando o endereço vem sem a barra final (/apresentacao) */ url.hash = "c=" + apr.canal + "&k=" + apr.k;
   const qq = qrcode(0, "M"); qq.addData(url.toString()); qq.make(); $("#aprQr").innerHTML = qq.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
   aprLigar();
 }
