@@ -583,8 +583,8 @@ const NOME_TIPO = { pdf: "PDF", web: "página", zip: "ZIP", ontologia: "ontologi
 const REFS = [
   it => it.codigo === "RT-VIS-03" || it.grupo === "Respostas",
   it => it.secao === "corpus" || it.grupo === "Referências",
-  it => it.codigo === "RT-ONT-01" || it.codigo === "ESP-ONT-02" || it.grupo === "Núcleo regulatório" || (it.secao === "docs" && it.grupo === "Ontologias"),
-  it => (it.secao === "dados" && /Modelo brasileiro/.test(it.titulo)) || (it.grupo === "Instâncias por jurisdição" && /^Brasil/.test(it.titulo)) || /^Comparador/.test(it.titulo),
+  it => /^Comparing Apples to Oranges/.test(it.titulo) || it.codigo === "RT-ONT-01" || it.codigo === "ESP-ONT-02" || it.grupo === "Núcleo regulatório" || (it.secao === "docs" && it.grupo === "Ontologias"),
+  it => /^Comparing Apples to Oranges/.test(it.titulo) || (it.secao === "dados" && /Modelo brasileiro/.test(it.titulo)) || (it.grupo === "Instâncias por jurisdição" && /^Brasil/.test(it.titulo)) || /^Comparador/.test(it.titulo),
   it => it.grupo === "Polis" || /Polis/.test(it.titulo),
   it => it.codigo === "ESP-SCSE-01" || it.grupo === "SCSE e conselho" || it.grupo === "Simulador (SCSE)" || /^Tour 3D/.test(it.titulo),
   it => it.grupo === "Conselho GOV-BR-001" || /^PC4/.test(it.titulo),
@@ -608,7 +608,7 @@ function abrirCartao(i) {
     if (cartaoPasso !== i) return;
     const alvo = card.querySelector(".refs");
     if (!inv) { alvo.innerHTML = `<span class="vazio">O inventário não foi carregado neste ambiente.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
-    const achados = inv.itens.filter(REFS[i]), mostra = achados.slice(0, 6);
+    const achados = inv.itens.filter(REFS[i]).sort((x, y) => /^Comparing Apples/.test(y.titulo) - /^Comparing Apples/.test(x.titulo)) /* o artigo da taxonomia vem primeiro */, mostra = achados.slice(0, 6);
     if (!achados.length) { alvo.innerHTML = `<span class="vazio">Sem item correspondente no inventário.</span><br><a class="todos" href="../inventario/" target="_blank" rel="noopener">Abrir o inventário →</a>`; return; }
     const lista = tudo => `<ul>${(tudo ? achados : mostra).map(it => `<li><button type="button" class="abre" data-id="${esc(it.id)}"><span>${esc(it.titulo)}</span><small>${esc(it.codigo || NOME_TIPO[it.tipo] || it.tipo)}</small></button></li>`).join("")}</ul>`;
     const pinta = tudo => {

@@ -77,3 +77,9 @@ def test_three_guiding_questions_have_a_3d_layer():
     assert 'grupo("perguntas")' in html and 'cam: "perguntas", camadas: ["base", "perguntas"]' in html
     for rotulo in ("QN1 · o que é próprio do Brasil", "QN2 · considerado e não deveria", "QN3 · não considerado e deveria"):
         assert rotulo in html
+
+
+def test_taxonomy_paper_is_referenced_by_the_vocabulary_and_model_steps():
+    """The paper the taxonomy comes from (Alanoca et al.) must show in the references of steps 3 and 4."""
+    html = (ROOT / "web/apresentacao/index.html").read_text(encoding="utf-8")
+    assert html.count("/^Comparing Apples to Oranges/.test(it.titulo)") == 2
