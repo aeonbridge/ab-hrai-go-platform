@@ -42,6 +42,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .principios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .principios div{border-left:3px solid var(--color-action-primary-bg);padding:4px 0 4px 10px;font-size:14.5px;color:#CBD5E2}
 .principios b{display:block;color:var(--color-text-primary);font-size:15px}
+.passos{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.passos li{opacity:0;transform:translateX(-14px);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.passos li.on{opacity:1;transform:none}
+.passos li:not(.on){pointer-events:none}
+.passos button{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:3px 8px;color:#CBD5E2;font:600 14.5px/1.25 var(--font-sans);transition:background .3s,color .3s}
+.passos .num{width:22px;height:22px;border-radius:50%;border:1px solid rgba(214,226,240,.3);display:grid;place-items:center;font:600 11.5px/1 var(--font-mono);transition:background .3s,border-color .3s,color .3s}
+.passos .st{font:500 10px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-tertiary)}
+.passos li.foco button{background:rgba(232,163,61,.09);color:var(--color-text-primary)}
+.passos li.foco .num{background:var(--color-action-primary-bg);border-color:var(--color-action-primary-bg);color:var(--color-action-primary-fg)}
+.passos .det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.passos li.foco .det{grid-template-rows:1fr}
+.passos .det>div{overflow:hidden;padding:0 8px 0 42px}
+#texto .passos .det p{margin:4px 0 3px;font-size:14px;line-height:1.4}
+.passos .res{display:block;margin:0 0 6px;font:500 12.5px/1.35 var(--font-mono);color:var(--color-text-link)}
+.rot3d.passo3d{color:var(--color-text-primary);border-color:rgba(232,163,61,.5);padding:3px 8px}
+.rot3d.passo3d span{display:none}
+.rot3d.passo3d.foco{background:rgba(232,163,61,.92);color:var(--color-action-primary-fg);border-color:transparent}
+.rot3d.passo3d.foco span{display:inline}
 #qrBox{position:fixed;right:max(28px,4vw);top:50%;transform:translateY(-50%) scale(.96);width:300px;padding:22px;z-index:5;display:flex;flex-direction:column;gap:12px;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s}
 #qrBox.on{opacity:1;pointer-events:auto;transform:translateY(-50%) scale(1)}
 .qr{background:#fff;border-radius:12px;padding:10px}.qr svg{display:block;width:100%;height:auto}
@@ -126,8 +144,27 @@ const LACUNAS = M.topics.filter(t => t.strength === "none");
 const nInf = M.components.filter(c => c.basis === "inferred").length;
 const LASTRO = window.HRAIGO_LASTRO || { total: 0, comLastro: 0, semLastro: 1 };
 
+/* ================= passo a passo =================
+   Os números vêm do modelo gerado (M) e da ontologia; nenhum é digitado à mão, exceto 66 classes e 23 regras,
+   que a cena 3 já afirma. Estado: feito (já existe no repositório), ao vivo (acontece nesta sala), demonstração (ilustrativo). */
+const ASSENTOS = M.strata.reduce((a, s) => a + s.seats, 0);
+const PASSOS = [
+ { t: "Três perguntas", st: "feito", o: "Tudo parte de três perguntas norteadoras: o que é próprio do Brasil, o que se considera e não deveria, e o que falta e deveria.", r: "A primeira ancora; as outras duas derivam dela." },
+ { t: "Reunir as fontes", st: "feito", o: "Leis, planos e normas do Brasil e de outras jurisdições, reunidos como documentos com origem registrada.", r: "Cada fato aponta para o documento de onde veio." },
+ { t: "Dar um vocabulário comum", st: "feito", o: "Uma ontologia fixa o que é lei, plano, instituição ou mecanismo, e o que é só proposta.", r: "66 classes · 23 regras" },
+ { t: "Montar o modelo brasileiro", st: "feito", o: `As peças do arranjo, ligadas às áreas de governança, cada uma com a sua força jurídica. ${nInf} ainda estão a confirmar.`, r: `${M.components.length} peças · ${M.topics.length} áreas` },
+ { t: "Convocar o conselho", st: "feito", o: `Perspectivas sintéticas em oito estratos, com fontes e pontos cegos declarados. Onde não há fonte, a cadeira fica vazia.`, r: `${ASSENTOS} assentos · ${M.unrep.length} cadeiras vazias` },
+ { t: "Perguntar antes de mostrar", st: "feito", o: "Às cegas, cada assento diz o que um arranjo nacional deveria cobrir. Só depois o código cruza isso com o modelo.", r: `${LACUNAS.length} áreas sem nenhum componente` },
+ { t: "Achar o conflito real", st: "feito", o: "Tensões em que objetivos legítimos puxam para lados opostos, e não consenso confortável.", r: `${M.seeds.length} tensões-semente` },
+ { t: "Trazer a sala", st: "ao vivo", o: "Cada pessoa entra pelo QR code e marca a tensão e a lacuna mais urgentes. Humanos ficam ao lado dos agentes, sem somar.", r: "Onde sala e conselho divergem, está a pauta." },
+ { t: "Reabrir quando o mundo muda", st: "demonstração", o: "Um evento normativo é detectado, as regras marcam o que reler, o conselho reavalia e uma pessoa ratifica, com nome.", r: "Nada muda de status sem revisão humana." }
+];
+
 /* ================= cenas ================= */
 const CENAS = [
+ { ato: "Passo a passo", t: "Nove passos, da pergunta à sala.",
+   h: `<p>O que foi feito, na ordem em que foi feito. Clique num passo para abri-lo. Tudo está no <a href="../inventario/" style="color:var(--color-text-link)">inventário</a>.</p><ol class="passos" id="passos">${PASSOS.map((p, i) => `<li data-i="${i}"><button type="button" aria-expanded="false"><span class="num">${i + 1}</span><span>${esc(p.t)}</span><span class="st">${esc(p.st)}</span></button><div class="det"><div><p>${p.o}</p><span class="res">${p.r}</span></div></div></li>`).join("")}</ol>`,
+   v: "Cada passo deixa algo que se pode abrir e conferir. Nada aqui é caixa-preta.", cam: "fluxo", camadas: ["base", "fluxo"], acao: "fluxo" },
  { ato: "Abertura", t: "O Brasil investe em IA mais rápido do que consegue avaliar o próprio modelo de governança.",
    h: `<div class="fatos"><div><b>R$ 23 bi</b>Plano Brasileiro de IA, 2024–2028, em cinco eixos</div><div><b>dez/2024</b>PL 2338 aprovado no Senado; ainda sem parecer na Câmara</div><div><b>jul/2026</b>A UE, referência do PL, adia suas regras de alto risco</div></div><p>Enquanto isso, a avaliação continua sendo relatório: lido uma vez, desatualizado em meses.</p>`,
    v: "Uma pergunta que ninguém responde hoje: o modelo brasileiro ainda faz sentido, agora?", cam: "longe", camadas: [] },
@@ -176,7 +213,7 @@ const CENAS = [
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true }); } catch (e) {}
 const tem3D = !!renderer;
-let scene, camera, composer, bloom, camadas = {}, alvoCam, posCam, olharCam, olhar, assentosArr = [], cupula = {}, arcos = {}, rotulos = [], pessoas = new Map(), feixes = [], blocos = [], onda = null, topoTorre;
+let scene, camera, composer, bloom, camadas = {}, alvoCam, posCam, olharCam, olhar, assentosArr = [], cupula = {}, arcos = {}, rotulos = [], pessoas = new Map(), feixes = [], blocos = [], onda = null, topoTorre, nosFluxo = [], segsFluxo = [], rotFluxo = [], fluxoVis = -1, fluxoFoco = -1;
 const porSetor = Object.fromEntries(SETORES.map(s => [s, 0]));
 const CAMS = {
   longe: [new THREE.Vector3(0, 18, 44), new THREE.Vector3(0, 6, 0)],
@@ -185,7 +222,8 @@ const CAMS = {
   cupula: [new THREE.Vector3(0, 5, 27), new THREE.Vector3(0, 11, 0)],
   arcos: [new THREE.Vector3(0, 9, 30), new THREE.Vector3(0, 8, 0)],
   sala: [new THREE.Vector3(0, 30, 26), new THREE.Vector3(0, 0, 0)],
-  evento: [new THREE.Vector3(0, 9, 19), new THREE.Vector3(0, 3.4, 0)]
+  evento: [new THREE.Vector3(0, 9, 19), new THREE.Vector3(0, 3.4, 0)],
+  fluxo: [new THREE.Vector3(0, 19, 23), new THREE.Vector3(0, 5.6, 0)]
 };
 if (tem3D) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
@@ -271,9 +309,21 @@ if (tem3D) {
     const curva = new THREE.QuadraticBezierCurve3(p1, meio, p2);
     const m = basica(COR.brass, .32); const tubo = new THREE.Mesh(new THREE.TubeGeometry(curva, 80, .05, 8, false), m); arc.add(tubo);
     arcos[s.id] = { m, topo: curva.getPoint(.5), votos: 0 };
-    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 6 });
+    const el = document.createElement("div"); el.className = "rot3d tensao"; el.textContent = s.id + " · " + s.title; document.body.appendChild(el); rotulos.push({ el, pos: curva.getPoint(.5), camada: "arcos", soCena: 7 });
   });
   grupo("humanos");
+
+  /* fluxo: uma hélice de nove nós, um por passo. Acende na ordem e leva um feixe de um nó ao seguinte. */
+  const flu = grupo("fluxo");
+  const ptsF = PASSOS.map((p, i) => new THREE.Vector3(Math.cos(i * .82) * 6.5, 1.2 + i * 1.25, Math.sin(i * .82) * 6.5));
+  flu.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsF), 160, .025, 6, false), basica(COR.cinza, .35)));
+  ptsF.forEach((pt, i) => {
+    const viva = PASSOS[i].st !== "feito", cor = viva ? COR.teal : COR.brass;
+    const n = new THREE.Mesh(new THREE.SphereGeometry(.42, 24, 16), mat(cor, 1, { emissiveIntensity: .05 })); n.position.copy(pt); n.scale.setScalar(.55); flu.add(n); nosFluxo.push(n);
+    if (i) { const sg = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(ptsF[i - 1], pt), 12, .07, 8, false), basica(COR.brass2, 0)); sg.material.userData.base = 0; flu.add(sg); segsFluxo[i] = sg; }
+    const el = document.createElement("div"); el.className = "rot3d passo3d"; el.innerHTML = (i + 1) + "<span> · " + esc(PASSOS[i].t) + "</span>"; document.body.appendChild(el); rotFluxo.push(el);
+    rotulos.push({ el, pos: pt.clone().add(new THREE.Vector3(0, .85, 0)), camada: "fluxo", ok: () => i <= fluxoVis });
+  });
   addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.setSize(innerWidth, innerHeight); });
 }
 
@@ -331,6 +381,24 @@ function acaoR1() {
     [...alvos, extra].forEach((t, k) => cupula[t] && feixe(a.position, cupula[t].position, ESTRATO[a.userData.estrato], () => { if (cupula[t].userData.alvo !== undefined) cupula[t].userData.flash = 1; }, i * 90 + k * 200));
   });
 }
+let fluxoTimer = [];
+function paraFluxo() { fluxoTimer.forEach(clearTimeout); fluxoTimer = []; }
+function passoFluxo(i, calado) {
+  fluxoVis = Math.max(fluxoVis, i); fluxoFoco = i;
+  document.querySelectorAll("#passos li").forEach((li, k) => { li.classList.toggle("on", k <= fluxoVis); li.classList.toggle("foco", k === i); li.querySelector("button").setAttribute("aria-expanded", k === i ? "true" : "false"); });
+  rotFluxo.forEach((el, k) => el.classList.toggle("foco", k === i));
+  if (tem3D && !calado && !REDUZ && i > 0) feixe(nosFluxo[i - 1].position, nosFluxo[i].position, COR.brass2);
+}
+function acaoFluxo() {
+  paraFluxo(); fluxoVis = -1; fluxoFoco = -1;
+  /* o texto da cena entra depois da transição; os passos esperam por ele */
+  if (REDUZ) { fluxoTimer.push(setTimeout(() => PASSOS.forEach((_, i) => passoFluxo(i, true)), 30)); return; }
+  PASSOS.forEach((_, i) => fluxoTimer.push(setTimeout(() => passoFluxo(i), 700 + i * 1900)));
+}
+$("#texto").addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#passos button"); if (!b) return;
+  paraFluxo(); passoFluxo(+b.closest("li").dataset.i, true);
+});
 let cicloTimer = [];
 function acaoEvento() {
   cicloTimer.forEach(clearTimeout); cicloTimer = [];
@@ -359,6 +427,7 @@ function ir(i) {
   $("#qrBox").classList.toggle("on", !!c.qr); $("#comparar").classList.toggle("on", !!c.comparar);
   if (c.qr && !pessoas.size && !L.participantes().length) setTimeout(() => { if (atual === i && !pessoas.size) simular(10); }, 9000);
   if (tem3D) { for (const [n, g] of Object.entries(camadas)) g.userData.alvo = c.camadas.includes(n) ? 1 : 0; alvoCam = CAMS[c.cam]; }
+  if (c.acao === "fluxo") acaoFluxo(); else { paraFluxo(); fluxoVis = -1; fluxoFoco = -1; }
   if (c.acao === "r1") setTimeout(acaoR1, 900);
   if (c.acao === "evento") acaoEvento(); else { $("#evento").classList.remove("on"); }
   try { history.replaceState(null, "", "#cena-" + (i + 1)); } catch (e) {}
@@ -366,6 +435,7 @@ function ir(i) {
 $("#prox").onclick = () => atual === CENAS.length - 1 ? (location.href = "../ao-vivo/?sala=" + encodeURIComponent(L.sala) + "&camada=tudo&telao=1") : ir(atual + 1);
 $("#ant").onclick = () => ir(atual - 1);
 addEventListener("keydown", e => {
+  if ([" ", "Enter"].includes(e.key) && e.target.closest && e.target.closest("#passos")) return; /* o botão do passo trata a tecla */
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
   if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
   if (e.key === "s" || e.key === "S") simular(12);
@@ -396,6 +466,11 @@ if (tem3D) {
     const aAss = camadas.assentos.userData.alfa;
     assentosArr.forEach(a => { const k = Math.max(0, Math.min(1, aAss * 1.6 - a.userData.ordem / assentosArr.length * .6)); a.scale.setScalar(.001 + k); a.rotation.y = t * .6 + a.userData.fase; a.position.y = 1.1 + Math.sin(t * 1.3 + a.userData.fase) * .12; });
     camadas.torre.rotation.y = t * .08;
+    /* fluxo: nós e trechos acendem conforme o passo */
+    if (camadas.fluxo.visible) {
+      nosFluxo.forEach((n, i) => { const on = i <= fluxoVis, foco = i === fluxoFoco; n.scale.setScalar(n.scale.x + ((foco ? 1.4 : on ? 1 : .55) - n.scale.x) * .1); n.material.emissiveIntensity += ((foco ? .8 : on ? .22 : .05) - n.material.emissiveIntensity) * .1; });
+      segsFluxo.forEach((sg, i) => { if (!sg) return; const m = sg.material; m.userData.base += ((i <= fluxoVis ? .85 : 0) - m.userData.base) * .08; m.opacity = m.userData.base * camadas.fluxo.userData.alfa; });
+    }
     /* onda do evento */
     if (onda) { const k = (now - onda.t0) / 2600; const y = topoTorre.y - k * (topoTorre.y + .5);
       blocos.forEach(b => { const d = Math.abs(b.position.y - y); b.material.emissiveIntensity = b.userData.emiss + Math.max(0, 1.6 - d * 2.2); });
@@ -411,7 +486,7 @@ if (tem3D) {
     posCam.lerp(rot, .035); olharCam.lerp(alvo, .045); camera.position.copy(posCam); camera.lookAt(olharCam);
     /* rótulos */
     for (const r of rotulos) {
-      const cam = camadas[r.camada].userData.alfa; let vis = cam > .5 && (!r.soCena || atual === r.soCena);
+      const cam = camadas[r.camada].userData.alfa; let vis = cam > .5 && (!r.soCena || atual === r.soCena) && (!r.ok || r.ok());
       if (vis) { v.copy(r.pos).project(camera); vis = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1; if (vis) { r.el.style.left = ((v.x + 1) / 2 * innerWidth) + "px"; r.el.style.top = ((1 - v.y) / 2 * innerHeight) + "px"; } }
       r.el.style.opacity = vis ? 1 : 0;
     }

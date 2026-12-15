@@ -283,7 +283,7 @@ def build(sala_pc: str | None, sala_vps: str | None, thumbs: bool = True, out: P
 
     # --- palestra: pages and rooms that exist on the site ---
     site = [
-        ("Apresentação em 13 cenas (3D)", "Storytelling do conceito à iteração contínua; a câmara se monta camada por camada.",
+        ("Apresentação em 14 cenas (3D)", "Storytelling do conceito à iteração contínua; a câmara se monta camada por camada.",
          "../apresentacao/", "Apresentações"),
         ("Câmara ao vivo: sala ai-ethic-br", "Telão 3D da sala anterior, no site (Supabase).", "../ao-vivo/?sala=ai-ethic-br", "Salas no site"),
         ("Câmara ao vivo: sala cin-1712", "Sala da palestra de 17/12, no site (Supabase).", "../ao-vivo/?sala=cin-1712", "Salas no site"),
