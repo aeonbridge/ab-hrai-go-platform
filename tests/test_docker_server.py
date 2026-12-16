@@ -172,3 +172,10 @@ def test_deck_and_phone_pages_speak_the_channel_protocol():
     for trecho in ("api/controle/stream", "api/controle/enviar", "location.hash", 'a: "prox"', 'a: "ant"', 'a: "ir"'):
         assert trecho in fone, trecho
     assert 'url.hash = "c="' in deck and 'searchParams.set("k"' not in deck     # o segredo vai no fragmento do QR, nunca na query
+
+
+def test_live_chamber_can_be_moved_by_touch():
+    html = (ROOT / "web/ao-vivo/index.html").read_text()
+    for trecho in ('"pointermove"', "setPointerCapture", "pointercancel", "resetaVista", "stopImmediatePropagation"):
+        assert trecho in html
+    assert "#gl{touch-action:none}" in html
